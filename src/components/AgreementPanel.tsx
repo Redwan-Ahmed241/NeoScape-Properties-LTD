@@ -24,6 +24,14 @@ interface AgreementPanelProps {
   channelId: number;
 }
 
+const signatureSvgToDataUrl = (svg: string): string => {
+  let normalized = svg.trim().replace(/currentColor/gi, "#ffffff");
+  if (!/xmlns\s*=/i.test(normalized)) {
+    normalized = normalized.replace(/<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+  }
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(normalized)}`;
+};
+
 // Simple Markdown to HTML formatter to render the contract beautifully
 const renderMarkdown = (text: string) => {
   if (!text) return "";
@@ -307,10 +315,13 @@ export default function AgreementPanel({ channelId }: AgreementPanelProps) {
                 <span className="text-[10px] text-white/40 uppercase tracking-wider font-semibold">Tenant Signature</span>
                 {agreement.tenant_signed && agreement.tenant_signature_svg ? (
                   <div className="space-y-2">
-                    <div 
-                      className="h-16 w-full flex items-center justify-center text-white p-2 rounded-lg bg-black/45 border border-white/5"
-                      dangerouslySetInnerHTML={{ __html: agreement.tenant_signature_svg }}
-                    />
+                    <div className="h-16 w-full flex items-center justify-center p-2 rounded-lg bg-black/45 border border-white/5">
+                      <img
+                        src={signatureSvgToDataUrl(agreement.tenant_signature_svg)}
+                        alt="Tenant signature"
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    </div>
                     <p className="text-[9px] text-emerald-400 font-medium">Signed at {new Date(agreement.tenant_signed_at!).toLocaleString()}</p>
                   </div>
                 ) : (
@@ -325,10 +336,13 @@ export default function AgreementPanel({ channelId }: AgreementPanelProps) {
                 <span className="text-[10px] text-white/40 uppercase tracking-wider font-semibold">Landlord Signature</span>
                 {agreement.admin_signed && agreement.admin_signature_svg ? (
                   <div className="space-y-2">
-                    <div 
-                      className="h-16 w-full flex items-center justify-center text-white p-2 rounded-lg bg-black/45 border border-white/5"
-                      dangerouslySetInnerHTML={{ __html: agreement.admin_signature_svg }}
-                    />
+                    <div className="h-16 w-full flex items-center justify-center p-2 rounded-lg bg-black/45 border border-white/5">
+                      <img
+                        src={signatureSvgToDataUrl(agreement.admin_signature_svg)}
+                        alt="Landlord signature"
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    </div>
                     <p className="text-[9px] text-emerald-400 font-medium">Signed at {new Date(agreement.admin_signed_at!).toLocaleString()}</p>
                   </div>
                 ) : (
