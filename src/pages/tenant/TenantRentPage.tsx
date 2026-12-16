@@ -42,18 +42,24 @@ export default function TenantRentPage() {
 
   const handlePayNow = async (paymentId: number) => {
     setPayingId(paymentId);
+    let redirecting = false;
     try {
       const currentUrl = window.location.origin + window.location.pathname;
       const successUrl = `${currentUrl}?stripe_session_id={CHECKOUT_SESSION_ID}`;
       const cancelUrl = currentUrl;
       const res = await stripeApi.createCheckoutSession(paymentId, successUrl, cancelUrl);
       if (res.checkout_url) {
+        redirecting = true;
         window.location.href = res.checkout_url;
+        return;
       }
+      toast.error("Could not start payment checkout.");
     } catch (err: any) {
       toast.error(err.message || "Could not start payment.");
     } finally {
-      setPayingId(null);
+      if (!redirecting) {
+        setPayingId(null);
+      }
     }
   };
 
@@ -198,7 +204,7 @@ export default function TenantRentPage() {
                     {(!isPaid) && (
                       <button
                         onClick={() => handlePayNow(payment.id)}
-                        disabled={payingId === payment.id}
+                        disabled={payingId !== null}
                         className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-50 shrink-0"
                       >
                         {payingId === payment.id ? (
@@ -206,7 +212,7 @@ export default function TenantRentPage() {
                         ) : (
                           <PoundSterling className="w-3.5 h-3.5" />
                         )}
-                        Pay Now
+                        {payingId === payment.id ? "Redirecting…" : "Pay Now"}
                       </button>
                     )}
                   </div>
