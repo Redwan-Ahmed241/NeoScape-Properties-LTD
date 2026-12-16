@@ -17,7 +17,7 @@ const ProfilePage: React.FC = () => {
     setMessage(null);
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
-        redirectTo: window.location.origin + "/admin/login",
+        redirectTo: window.location.origin + "/reset-password",
       });
       if (error) {
         setStatus("error");
