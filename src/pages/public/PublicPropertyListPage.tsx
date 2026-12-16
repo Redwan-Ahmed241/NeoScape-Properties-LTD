@@ -3,7 +3,7 @@
 import type React from "react";
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Building2, Search, ArrowRight, PoundSterling, Home, Key, LogIn, Sparkles } from "lucide-react";
+import { Building2, Search, ArrowRight, PoundSterling, Home, Key, LogIn, Sparkles, Menu, X } from "lucide-react";
 import { publicApi } from "../../lib/tenantApi";
 import BackgroundVideo from "../../components/BackgroundVideo";
 
@@ -23,6 +23,7 @@ export default function PublicPropertyListPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -73,27 +74,62 @@ export default function PublicPropertyListPage() {
                 </span>
               </Link>
               
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2 sm:gap-4">
                 <button
                   onClick={() => navigate("/tenant/login")}
-                  className="hidden sm:inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors"
+                  className="hidden sm:inline-flex min-h-[44px] items-center gap-2 px-2 text-sm text-white/75 hover:text-white transition-colors"
                 >
                   <LogIn className="w-4 h-4" /> Tenant Portal
                 </button>
                 <button
                   onClick={() => navigate("/admin/login")}
-                  className="hidden sm:inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors"
+                  className="hidden sm:inline-flex min-h-[44px] items-center gap-2 px-2 text-sm text-white/75 hover:text-white transition-colors"
                 >
                   <Key className="w-4 h-4" /> Admin Login
                 </button>
                 <button
                   onClick={() => navigate("/")}
-                  className="px-4 py-2 bg-white/5 border border-white/10 hover:bg-white/10 text-white rounded-xl text-xs font-semibold transition-all"
+                  className="hidden sm:inline-flex min-h-[44px] items-center px-4 py-2.5 bg-white/5 border border-white/10 hover:bg-white/10 text-white rounded-xl text-xs font-semibold transition-all"
                 >
                   Home
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen((v) => !v)}
+                  aria-expanded={mobileMenuOpen}
+                  aria-controls="properties-mobile-menu"
+                  aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                  className="sm:hidden inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white hover:bg-white/10 transition-colors"
+                >
+                  {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                </button>
               </div>
             </div>
+            {mobileMenuOpen && (
+              <div id="properties-mobile-menu" className="sm:hidden border-t border-white/10 py-3 space-y-1">
+                <button
+                  type="button"
+                  onClick={() => { setMobileMenuOpen(false); navigate("/"); }}
+                  className="w-full min-h-[44px] px-3 rounded-lg text-left text-sm font-medium text-white hover:bg-white/10 transition-colors flex items-center gap-2"
+                >
+                  <Home className="w-4 h-4" /> Home
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setMobileMenuOpen(false); navigate("/tenant/login"); }}
+                  className="w-full min-h-[44px] px-3 rounded-lg text-left text-sm font-medium text-white hover:bg-white/10 transition-colors flex items-center gap-2"
+                >
+                  <LogIn className="w-4 h-4" /> Tenant Portal
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setMobileMenuOpen(false); navigate("/admin/login"); }}
+                  className="w-full min-h-[44px] px-3 rounded-lg text-left text-sm font-medium text-white hover:bg-white/10 transition-colors flex items-center gap-2"
+                >
+                  <Key className="w-4 h-4" /> Admin Login
+                </button>
+              </div>
+            )}
           </div>
         </header>
 

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import BackgroundVideo from "../components/BackgroundVideo";
 
@@ -135,6 +136,7 @@ function AnimatedChar({ delay, children }: AnimatedCharProps) {
 
 export default function HeroPage() {
   const navigate = useNavigate();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <div className="relative min-h-screen bg-black text-white flex flex-col overflow-hidden">
@@ -151,10 +153,10 @@ export default function HeroPage() {
       {/* ── All content above video ── */}
       <div className="relative z-10 flex flex-col min-h-screen">
         {/* ── Navbar ── */}
-        <div className="px-6 md:px-12 lg:px-16 pt-6">
-          <div className="liquid-glass rounded-xl px-4 py-2 flex items-center justify-between">
+        <div className="px-4 sm:px-6 md:px-12 lg:px-16 pt-6">
+          <div className="liquid-glass rounded-xl px-4 py-2 flex items-center justify-between gap-3">
             {/* Logo */}
-            <span className="text-2xl font-semibold tracking-tight text-white">
+            <span className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
               NeoScape Properties
             </span>
 
@@ -162,32 +164,75 @@ export default function HeroPage() {
             <nav className="hidden md:flex items-center gap-8 text-sm text-white">
               <button
                 onClick={() => navigate("/properties")}
-                className="hover:text-gray-300 transition-colors duration-300"
+                className="min-h-[44px] inline-flex items-center hover:text-gray-300 transition-colors duration-300"
               >
                 Browse Properties
               </button>
               <button
                 onClick={() => navigate("/tenant/login")}
-                className="hover:text-gray-300 transition-colors duration-300"
+                className="min-h-[44px] inline-flex items-center hover:text-gray-300 transition-colors duration-300"
               >
                 Tenant Portal
               </button>
               <button
                 onClick={() => navigate("/admin/login")}
-                className="hover:text-gray-300 transition-colors duration-300"
+                className="min-h-[44px] inline-flex items-center hover:text-gray-300 transition-colors duration-300"
               >
                 Admin Management
               </button>
             </nav>
 
-            {/* CTA */}
-            <button
-              onClick={() => navigate("/properties")}
-              className="bg-white text-black px-6 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
-            >
-              View Listings
-            </button>
+            <div className="flex items-center gap-2">
+              {/* CTA */}
+              <button
+                onClick={() => navigate("/properties")}
+                className="hidden sm:inline-flex items-center justify-center min-h-[44px] bg-white text-black px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
+              >
+                View Listings
+              </button>
+
+              {/* Mobile Menu Toggle */}
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((v) => !v)}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="hero-mobile-menu"
+                aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                className="md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg border border-white/15 bg-white/10 text-white hover:bg-white/20 transition-colors"
+              >
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+            </div>
           </div>
+
+          {mobileMenuOpen && (
+            <div
+              id="hero-mobile-menu"
+              className="md:hidden mt-2 rounded-xl border border-white/15 bg-black/90 backdrop-blur-xl p-3 space-y-1"
+            >
+              <button
+                type="button"
+                onClick={() => { setMobileMenuOpen(false); navigate("/properties"); }}
+                className="w-full min-h-[44px] px-3 rounded-lg text-left text-sm font-medium text-white hover:bg-white/10 transition-colors"
+              >
+                Browse Properties
+              </button>
+              <button
+                type="button"
+                onClick={() => { setMobileMenuOpen(false); navigate("/tenant/login"); }}
+                className="w-full min-h-[44px] px-3 rounded-lg text-left text-sm font-medium text-white hover:bg-white/10 transition-colors"
+              >
+                Tenant Portal
+              </button>
+              <button
+                type="button"
+                onClick={() => { setMobileMenuOpen(false); navigate("/admin/login"); }}
+                className="w-full min-h-[44px] px-3 rounded-lg text-left text-sm font-medium text-white hover:bg-white/10 transition-colors"
+              >
+                Admin Management
+              </button>
+            </div>
+          )}
         </div>
 
         {/* ── Hero Content ── */}
@@ -215,13 +260,13 @@ export default function HeroPage() {
                 <div className="flex flex-col sm:flex-row gap-4">
                   <button
                     onClick={() => navigate("/properties")}
-                    className="bg-white text-black px-6 sm:px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors"
+                    className="min-h-[44px] bg-white text-black px-6 sm:px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors"
                   >
                     Explore Properties
                   </button>
                   <button
                     onClick={() => navigate("/tenant/login")}
-                    className="liquid-glass border border-white/20 text-white px-6 sm:px-8 py-3 rounded-lg font-medium hover:bg-white hover:text-black transition-colors duration-300"
+                    className="min-h-[44px] liquid-glass border border-white/20 text-white px-6 sm:px-8 py-3 rounded-lg font-medium hover:bg-white hover:text-black transition-colors duration-300"
                   >
                     Tenant Portal
                   </button>

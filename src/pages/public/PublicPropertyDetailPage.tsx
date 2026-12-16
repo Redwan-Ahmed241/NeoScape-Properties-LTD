@@ -117,7 +117,7 @@ export default function PublicPropertyDetailPage() {
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex justify-between items-center h-16">
-              <Link to="/properties" className="flex items-center gap-2 text-white/70 hover:text-white transition-colors">
+              <Link to="/properties" className="min-h-[44px] inline-flex items-center gap-2 text-white/75 hover:text-white transition-colors">
                 <ArrowLeft className="w-4 h-4" />
                 <span className="text-sm font-semibold">Back to Properties</span>
               </Link>
@@ -188,14 +188,14 @@ export default function PublicPropertyDetailPage() {
                           <>
                             <button
                               onClick={() => handlePrevImage(room.id, room.images.length)}
-                              className="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-black/60 hover:bg-black/80 rounded-full border border-white/10 text-white transition-colors"
+                              className="absolute left-3 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-black/60 hover:bg-black/80 rounded-full border border-white/10 text-white transition-colors"
                               aria-label="Previous image"
                             >
                               <ChevronLeft className="w-4 h-4" />
                             </button>
                             <button
                               onClick={() => handleNextImage(room.id, room.images.length)}
-                              className="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-black/60 hover:bg-black/80 rounded-full border border-white/10 text-white transition-colors"
+                              className="absolute right-3 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-black/60 hover:bg-black/80 rounded-full border border-white/10 text-white transition-colors"
                               aria-label="Next image"
                             >
                               <ChevronRight className="w-4 h-4" />

@@ -507,7 +507,7 @@ const RoomDetailPage: React.FC = () => {
                     </div>
                     <p className="text-xs text-white/65 mb-4">Due day: {schedule.dueDay} · Since: {formatDate(schedule.startDate)}</p>
                     {schedule.paymentHistory.length > 0 && (
-                      <div className="rounded-xl overflow-hidden mb-4" style={{ border: "1px solid var(--border-subtle)" }}>
+                      <div className="rounded-xl overflow-x-auto mb-4" style={{ border: "1px solid var(--border-subtle)" }}>
                         <table className="w-full text-sm">
                           <thead style={{ background: "var(--surface-3)" }}>
                             <tr>

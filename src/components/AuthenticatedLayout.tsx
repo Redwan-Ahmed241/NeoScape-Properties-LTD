@@ -25,7 +25,7 @@ import Navbar from "./Navbar";
  */
 const AuthenticatedLayout: React.FC = () => {
     return (
-        <div className="relative min-h-screen bg-black text-white overflow-hidden">
+        <div className="relative min-h-screen bg-black text-white overflow-x-clip">
 
             {/* ── Persistent background video — same as landing page ── */}
             <BackgroundVideo

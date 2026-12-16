@@ -196,7 +196,7 @@ const Navbar: React.FC = () => {
                   setIsBellOpen((o) => !o);
                   setIsMenuOpen(false);
                 }}
-                className="relative p-2 rounded-lg text-white/50 hover:text-white hover:bg-white/5 transition-colors"
+                className="relative inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition-colors"
                 aria-label="Notifications"
               >
                 <Bell className="w-4 h-4" />
@@ -214,7 +214,7 @@ const Navbar: React.FC = () => {
                     onClick={() => setIsBellOpen(false)}
                   />
                   <div
-                    className="absolute right-0 top-full mt-2 w-80 rounded-xl shadow-2xl z-50 overflow-hidden"
+                    className="absolute right-0 top-full mt-2 w-[calc(100vw-2rem)] sm:w-80 rounded-xl shadow-2xl z-50 overflow-hidden"
                     style={{
                       background: "var(--surface-2)",
                       border: "1px solid var(--border-default)",
@@ -294,7 +294,7 @@ const Navbar: React.FC = () => {
                             </button>
                             <button
                               onClick={() => handleDismiss(n.id)}
-                              className="shrink-0 text-white/65 hover:text-white/50 transition-colors mt-0.5"
+                              className="shrink-0 inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-white/65 hover:text-white transition-colors"
                               aria-label="Dismiss"
                             >
                               <X className="w-3.5 h-3.5" />
@@ -326,7 +326,7 @@ const Navbar: React.FC = () => {
             {/* User Menu */}
             <div className="relative">
               <button
-                className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-white/60 hover:text-white hover:bg-white/5 transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] rounded-lg px-2.5 py-2 text-white/75 hover:text-white hover:bg-white/5 transition-colors"
                 onClick={() => {
                   setIsMenuOpen((o) => !o);
                   setIsBellOpen(false);
@@ -375,21 +375,21 @@ const Navbar: React.FC = () => {
                       <Link
                         to="/admin"
                         onClick={() => setIsMenuOpen(false)}
-                        className="block px-3 py-2 text-sm text-white/60 hover:text-white hover:bg-white/5 transition-colors"
+                        className="flex items-center min-h-[44px] px-3 py-2 text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors"
                       >
                         Properties
                       </Link>
                       <Link
                         to="/admin/management"
                         onClick={() => setIsMenuOpen(false)}
-                        className="block px-3 py-2 text-sm text-white/60 hover:text-white hover:bg-white/5 transition-colors"
+                        className="flex items-center min-h-[44px] px-3 py-2 text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors"
                       >
                         Management
                       </Link>
                       <Link
                         to="/admin/tenants"
                         onClick={() => setIsMenuOpen(false)}
-                        className="block px-3 py-2 text-sm text-white/60 hover:text-white hover:bg-white/5 transition-colors"
+                        className="flex items-center min-h-[44px] px-3 py-2 text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors"
                       >
                         Tenant Management
                       </Link>
@@ -397,7 +397,7 @@ const Navbar: React.FC = () => {
                     <Link
                       to="/admin/profile"
                       onClick={() => setIsMenuOpen(false)}
-                      className="block px-3 py-2 text-sm text-white/60 hover:text-white hover:bg-white/5 transition-colors"
+                      className="flex items-center min-h-[44px] px-3 py-2 text-sm text-white/80 hover:text-white hover:bg-white/5 transition-colors"
                     >
                       My Profile
                     </Link>
@@ -406,7 +406,7 @@ const Navbar: React.FC = () => {
                         setIsMenuOpen(false);
                         handleLogout();
                       }}
-                      className="w-full text-left px-3 py-2 text-sm text-red-400 hover:text-red-300 hover:bg-red-500/5 flex items-center gap-2 transition-colors"
+                      className="w-full min-h-[44px] text-left px-3 py-2 text-sm text-red-400 hover:text-red-300 hover:bg-red-500/5 flex items-center gap-2 transition-colors"
                     >
                       <LogOut className="w-3.5 h-3.5" />
                       Sign Out

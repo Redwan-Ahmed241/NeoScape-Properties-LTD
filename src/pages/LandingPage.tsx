@@ -13,7 +13,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Building2, Home, ArrowRight, ChevronDown } from "lucide-react";
+import { Building2, Home, ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { publicApi } from "../lib/tenantApi";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import BackgroundVideo from "../components/BackgroundVideo";
@@ -252,9 +252,9 @@ function RoomCard({
               type="button"
               onClick={prevImg}
               aria-label="Previous room photo"
-              className="absolute top-0 bottom-0 left-0 w-10 z-20 flex items-center justify-start pl-2 opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute top-0 bottom-0 left-0 w-11 min-w-[44px] min-h-[44px] z-20 flex items-center justify-start pl-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 transition-opacity"
             >
-              <span className="w-6 h-6 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center text-xs backdrop-blur">
+              <span className="w-8 h-8 rounded-full bg-black/60 border border-white/30 text-white flex items-center justify-center text-sm backdrop-blur">
                 ‹
               </span>
             </button>
@@ -262,9 +262,9 @@ function RoomCard({
               type="button"
               onClick={nextImg}
               aria-label="Next room photo"
-              className="absolute top-0 bottom-0 right-0 w-10 z-20 flex items-center justify-end pr-2 opacity-0 group-hover:opacity-100 transition-opacity"
+              className="absolute top-0 bottom-0 right-0 w-11 min-w-[44px] min-h-[44px] z-20 flex items-center justify-end pr-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 transition-opacity"
             >
-              <span className="w-6 h-6 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center text-xs backdrop-blur">
+              <span className="w-8 h-8 rounded-full bg-black/60 border border-white/30 text-white flex items-center justify-center text-sm backdrop-blur">
                 ›
               </span>
             </button>
@@ -333,7 +333,7 @@ function RoomCard({
           </span>
           <button
             onClick={() => onEnquire(room)}
-            className="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-emerald-500 hover:text-black text-white text-xs font-semibold transition-all duration-200"
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-white/10 hover:bg-emerald-500 hover:text-black text-white text-xs font-semibold transition-all duration-200"
           >
             Enquire Room
           </button>
@@ -354,6 +354,7 @@ export default function LandingPage() {
   const [filter, setFilter] = useState<"all" | "available" | "occupied">("all");
   const [headerSolid, setHeaderSolid] = useState(false);
   const [selectedPropertyFilter, setSelectedPropertyFilter] = useState<string>("ALL");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Interest Modal state
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -500,8 +501,7 @@ export default function LandingPage() {
             padding: "12px clamp(16px, 4vw, 26px)",
             display: "flex",
             alignItems: "center",
-            gap: 16,
-            flexWrap: "wrap",
+            gap: 12,
           }}
         >
           {/* Logo */}
@@ -519,7 +519,7 @@ export default function LandingPage() {
           </a>
 
           {/* Nav links */}
-          <nav className="hidden md:flex" style={{ gap: 4, flex: "none" }}>
+          <nav className="hidden md:flex items-center" style={{ gap: 4, flex: "none" }}>
             {[
               { label: "Apartments", href: "#apartments" },
               { label: "About", href: "#why" },
@@ -529,13 +529,13 @@ export default function LandingPage() {
               <a
                 key={link.label}
                 href={link.href}
-                className="hover:bg-white/10 transition-colors"
+                className="inline-flex items-center min-h-[44px] hover:bg-white/10 transition-colors"
                 style={{
                   textDecoration: "none",
-                  color: "rgba(244,239,230,0.75)",
+                  color: "rgba(244,239,230,0.85)",
                   fontWeight: 600,
                   fontSize: "13.5px",
-                  padding: "7px 12px",
+                  padding: "10px 14px",
                   borderRadius: 999,
                 }}
               >
@@ -544,19 +544,19 @@ export default function LandingPage() {
             ))}
           </nav>
 
-          <div className="flex-1 hidden md:block" />
+          <div className="flex-1" />
 
           {/* Auth buttons */}
-          <div className="flex items-center gap-2.5 flex-none ml-auto md:ml-0">
+          <div className="hidden sm:flex items-center gap-2.5 flex-none">
             <button
               onClick={() => navigate("/tenant/login")}
-              className="hover:opacity-90 transition-opacity cursor-pointer shadow-lg shadow-emerald-500/20"
+              className="inline-flex items-center justify-center min-h-[44px] hover:opacity-90 transition-opacity cursor-pointer shadow-lg shadow-emerald-500/20"
               style={{
                 border: "none",
                 background: "#10b981",
                 color: "#052e16",
                 borderRadius: 999,
-                padding: "9px 18px",
+                padding: "10px 18px",
                 fontWeight: 700,
                 fontSize: "13.5px",
               }}
@@ -565,13 +565,13 @@ export default function LandingPage() {
             </button>
             <button
               onClick={() => navigate("/admin/login")}
-              className="hover:bg-white/10 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center min-h-[44px] hover:bg-white/10 transition-colors cursor-pointer"
               style={{
                 border: "1px solid rgba(244,239,230,0.3)",
                 background: "rgba(244,239,230,0.08)",
                 color: "#f4efe6",
                 borderRadius: 999,
-                padding: "8px 16px",
+                padding: "10px 18px",
                 fontWeight: 600,
                 fontSize: "13px",
               }}
@@ -579,7 +579,66 @@ export default function LandingPage() {
               Admin
             </button>
           </div>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="landing-mobile-menu"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl border border-white/15 bg-white/5 text-[#f4efe6] hover:bg-white/10 transition-colors"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
+
+        {/* Mobile Menu Panel */}
+        {mobileMenuOpen && (
+          <div
+            id="landing-mobile-menu"
+            className="md:hidden border-t border-white/10 px-4 py-4 space-y-2"
+            style={{ background: "rgba(10,10,10,0.96)" }}
+          >
+            {[
+              { label: "Apartments", href: "#apartments" },
+              { label: "About", href: "#why" },
+              { label: "How it works", href: "#how" },
+              { label: "FAQ", href: "#faq" },
+            ].map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center min-h-[44px] px-3 rounded-xl text-sm font-semibold text-[#f4efe6] hover:bg-white/10 transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+            <div className="sm:hidden pt-2 border-t border-white/10 flex flex-col gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  navigate("/tenant/login");
+                }}
+                className="w-full min-h-[44px] rounded-full bg-[#10b981] text-[#052e16] font-bold text-sm px-4 py-2.5"
+              >
+                Tenant Login
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  navigate("/admin/login");
+                }}
+                className="w-full min-h-[44px] rounded-full border border-white/25 bg-white/5 text-[#f4efe6] font-semibold text-sm px-4 py-2.5"
+              >
+                Admin
+              </button>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* ═════════════════════════════════════════════════════════════════════
@@ -832,10 +891,7 @@ export default function LandingPage() {
           padding: "130px clamp(16px, 4vw, 26px) 110px",
         }}
       >
-        <div
-          className="grid gap-8"
-          style={{ gridTemplateColumns: "minmax(120px, 220px) 1fr" }}
-        >
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(120px,220px)_1fr] gap-8">
           <div
             className="hidden md:block"
             style={{
@@ -1111,11 +1167,11 @@ export default function LandingPage() {
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className="cursor-pointer transition-all duration-200"
+                className="inline-flex items-center justify-center min-h-[44px] cursor-pointer transition-all duration-200"
                 style={{
                   whiteSpace: "nowrap",
                   borderRadius: 999,
-                  padding: "7px 16px",
+                  padding: "10px 18px",
                   fontSize: "13px",
                   fontWeight: 600,
                   border: "none",
@@ -1132,9 +1188,10 @@ export default function LandingPage() {
           {propertyGroups.length > 1 && (
             <div className="relative">
               <select
+                aria-label="Filter by apartment"
                 value={selectedPropertyFilter}
                 onChange={(e) => setSelectedPropertyFilter(e.target.value)}
-                className="appearance-none bg-white/5 border border-white/10 rounded-full px-4 py-2 pr-9 text-xs font-semibold text-white/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus:border-emerald-500"
+                className="min-h-[44px] appearance-none bg-white/5 border border-white/10 rounded-full px-4 py-2.5 pr-9 text-xs font-semibold text-white/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus:border-emerald-500"
               >
                 <option value="ALL" className="bg-neutral-900 text-white">All Apartments ({propertyGroups.length})</option>
                 {propertyGroups.map((g) => (
