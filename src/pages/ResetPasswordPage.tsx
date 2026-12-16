@@ -47,7 +47,7 @@ const ResetPasswordPage: React.FC = () => {
     // extraction automatically — we wait briefly, surface errors immediately,
     // and fall back to an invalid/expired state instead of spinning forever.
     useEffect(() => {
-        let settled = false;
+        let timeoutId: number | undefined;
         const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
         const searchParams = new URLSearchParams(window.location.search);
         const urlError =
@@ -68,9 +68,10 @@ const ResetPasswordPage: React.FC = () => {
             hashParams.get("type") === "recovery" ||
             searchParams.get("type") === "recovery";
 
+        // A slow link can finish verifying after the timeout, so success
+        // always wins over the "invalid" fallback.
         const markReady = () => {
-            if (settled) return;
-            settled = true;
+            window.clearTimeout(timeoutId);
             setLinkStatus("ready");
         };
 
@@ -88,12 +89,9 @@ const ResetPasswordPage: React.FC = () => {
         });
 
         const timeoutMs = hasRecoveryParams ? 6000 : 1500;
-        const timeoutId = window.setTimeout(() => {
-            if (!settled) {
-                settled = true;
-                setLinkStatus("invalid");
-                setLinkError("This password reset link is invalid or has expired. Please request a new one.");
-            }
+        timeoutId = window.setTimeout(() => {
+            setLinkStatus("invalid");
+            setLinkError("This password reset link is invalid or has expired. Please request a new one.");
         }, timeoutMs);
 
         return () => {
@@ -120,7 +118,10 @@ const ResetPasswordPage: React.FC = () => {
             setError(result.error || "Failed to update password.");
         } else {
             setDone(true);
-            setTimeout(() => navigate("/admin/login"), 3000);
+            // Routing hint only; access is still decided by the route guards.
+            const { data } = await supabase.auth.getUser();
+            const loginPath = data.user?.user_metadata?.role === "tenant" ? "/tenant/login" : "/admin/login";
+            setTimeout(() => navigate(loginPath), 3000);
         }
     };
 
@@ -177,24 +178,17 @@ const ResetPasswordPage: React.FC = () => {
                             <div className="flex flex-col sm:flex-row gap-3">
                                 <button
                                     type="button"
+                                    onClick={() => navigate("/admin/forgot-password?from=tenant")}
+                                    className="min-h-[44px] px-5 py-2.5 rounded-xl bg-white text-black text-sm font-semibold hover:bg-white/90 transition-colors"
+                                >
+                                    New tenant reset link
+                                </button>
+                                <button
+                                    type="button"
                                     onClick={() => navigate("/admin/forgot-password")}
-                                    className="px-5 py-2.5 rounded-xl bg-white text-black text-sm font-semibold hover:bg-white/90 transition-colors"
+                                    className="min-h-[44px] px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-white text-sm font-medium hover:bg-white/10 transition-colors"
                                 >
-                                    Request a New Reset Link
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={() => navigate("/admin/login")}
-                                    className="px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-white text-sm font-medium hover:bg-white/10 transition-colors"
-                                >
-                                    Admin Sign In
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={() => navigate("/tenant/login")}
-                                    className="px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-white text-sm font-medium hover:bg-white/10 transition-colors"
-                                >
-                                    Tenant Sign In
+                                    New admin reset link
                                 </button>
                             </div>
                         </div>
