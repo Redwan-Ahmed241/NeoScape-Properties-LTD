@@ -1,7 +1,9 @@
 import type React from "react";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import { referencingApi, type ReferencingApplication } from "../../lib/api";
+import SignatureCanvas from "../../components/SignatureCanvas";
 import { 
     Loader2, 
     FileText, 
@@ -33,10 +35,8 @@ const TenantReferencingForm: React.FC = () => {
     const [uploadedDocs, setUploadedDocs] = useState<{ file_url: string; file_name: string }[]>([]);
     const [uploading, setUploading] = useState(false);
 
-    // Signature Pad Ref & logic
-    const canvasRef = useRef<HTMLCanvasElement | null>(null);
-    const [isDrawing, setIsDrawing] = useState(false);
-    const [hasSigned, setHasSigned] = useState(false);
+    // Signature SVG state
+    const [signatureSvg, setSignatureSvg] = useState<string | null>(null);
 
     useEffect(() => {
         const fetchApp = async () => {
@@ -67,73 +67,26 @@ const TenantReferencingForm: React.FC = () => {
             const res = await referencingApi.upload(file);
             if (res.success) {
                 setUploadedDocs((prev) => [...prev, { file_url: res.file_url, file_name: res.file_name }]);
+                toast.success("Document uploaded.");
             }
         } catch (err: any) {
-            alert(err.message || "Failed to upload document.");
+            toast.error(err.message || "Failed to upload document.");
         } finally {
             setUploading(false);
         }
     };
 
-    // Signature Canvas logic
-    const startDrawing = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
-
-        const rect = canvas.getBoundingClientRect();
-        const x = ("touches" in e) ? e.touches[0].clientX - rect.left : e.clientX - rect.left;
-        const y = ("touches" in e) ? e.touches[0].clientY - rect.top : e.clientY - rect.top;
-
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        setIsDrawing(true);
-        setHasSigned(true);
-    };
-
-    const draw = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
-        if (!isDrawing) return;
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
-
-        const rect = canvas.getBoundingClientRect();
-        const x = ("touches" in e) ? e.touches[0].clientX - rect.left : e.clientX - rect.left;
-        const y = ("touches" in e) ? e.touches[0].clientY - rect.top : e.clientY - rect.top;
-
-        ctx.lineTo(x, y);
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 2.5;
-        ctx.lineCap = "round";
-        ctx.stroke();
-    };
-
-    const stopDrawing = () => {
-        setIsDrawing(false);
-    };
-
-    const clearSignature = () => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        setHasSigned(false);
-    };
-
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!token) return;
-        if (!hasSigned) {
-            alert("Please draw your signature to proceed.");
+        if (!signatureSvg) {
+            toast.error("Please draw your signature to proceed.");
             return;
         }
 
         try {
             setSubmitting(true);
-            const signatureDataUrl = canvasRef.current?.toDataURL() || "";
+            const signatureDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(signatureSvg)}`;
             const payload = {
                 address_history: addressHistory,
                 current_landlord_name: currentLandlordName,
@@ -145,10 +98,11 @@ const TenantReferencingForm: React.FC = () => {
             };
 
             await referencingApi.submitPublic(token, payload, uploadedDocs);
+            toast.success("Referencing application submitted.");
             setStep(4); // Success step
         } catch (err: any) {
             console.error(err);
-            alert(err.message || "Failed to submit referencing application.");
+            toast.error(err.message || "Failed to submit referencing application.");
         } finally {
             setSubmitting(false);
         }
@@ -369,41 +323,22 @@ const TenantReferencingForm: React.FC = () => {
 
                             {/* Signature canvas */}
                             <div>
-                                <div className="flex items-center justify-between mb-1.5">
-                                    <label className="text-xs text-white/40 uppercase tracking-wider">Draw Your Signature</label>
-                                    {hasSigned && (
-                                        <button type="button" onClick={clearSignature} className="text-xs text-white/30 hover:text-white/60 transition-colors underline">Clear</button>
-                                    )}
-                                </div>
-                                <div className="border border-white/10 rounded-2xl overflow-hidden bg-black/40">
-                                    <canvas
-                                        ref={canvasRef}
-                                        width={480}
-                                        height={180}
-                                        onMouseDown={startDrawing}
-                                        onMouseMove={draw}
-                                        onMouseUp={stopDrawing}
-                                        onMouseLeave={stopDrawing}
-                                        onTouchStart={startDrawing}
-                                        onTouchMove={draw}
-                                        onTouchEnd={stopDrawing}
-                                        className="w-full cursor-crosshair"
-                                    />
-                                </div>
+                                <p className="text-xs text-white/60 uppercase tracking-wider mb-1.5">Draw Your Signature</p>
+                                <SignatureCanvas mode="inline" onChange={setSignatureSvg} />
                             </div>
 
                             <div className="pt-4 flex justify-between gap-3">
                                 <button
                                     type="button"
                                     onClick={() => setStep(2)}
-                                    className="px-6 py-2.5 bg-white/5 hover:bg-white/10 text-white/70 text-sm font-semibold rounded-xl transition-all"
+                                    className="px-6 py-2.5 bg-white/5 hover:bg-white/10 text-white/80 text-sm font-semibold rounded-xl transition-all"
                                 >
                                     Back
                                 </button>
                                 <button
                                     type="submit"
-                                    disabled={submitting || !hasSigned}
-                                    className="px-6 py-2.5 bg-white hover:bg-white/95 text-black text-sm font-semibold rounded-xl transition-all flex items-center gap-2"
+                                    disabled={submitting || !signatureSvg}
+                                    className="px-6 py-2.5 bg-white hover:bg-white/95 text-black text-sm font-semibold rounded-xl transition-all flex items-center gap-2 disabled:opacity-50"
                                 >
                                     {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : "Submit Application"}
                                 </button>

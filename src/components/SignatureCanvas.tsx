@@ -2,11 +2,18 @@ import React, { useRef, useState, useEffect } from "react";
 import { X, Check } from "lucide-react";
 
 interface SignatureCanvasProps {
-  onSave: (svgContent: string) => void;
-  onCancel: () => void;
+  onSave?: (svgContent: string) => void;
+  onCancel?: () => void;
+  onChange?: (svgContent: string | null) => void;
+  mode?: "modal" | "inline";
 }
 
-export default function SignatureCanvas({ onSave, onCancel }: SignatureCanvasProps) {
+export default function SignatureCanvas({
+  onSave,
+  onCancel,
+  onChange,
+  mode = "modal",
+}: SignatureCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [isDrawing, setIsDrawing] = useState(false);
   const [points, setPoints] = useState<{ x: number; y: number }[]>([]);
@@ -81,11 +88,33 @@ export default function SignatureCanvas({ onSave, onCancel }: SignatureCanvasPro
     ctx.stroke();
   };
 
+  const buildSvg = (allStrokes: { x: number; y: number }[][]): string => {
+    let pathD = "";
+    allStrokes.forEach((stroke) => {
+      if (stroke.length === 0) return;
+      pathD += `M ${stroke[0].x.toFixed(1)} ${stroke[0].y.toFixed(1)} `;
+      if (stroke.length === 1) {
+        pathD += `L ${(stroke[0].x + 0.1).toFixed(1)} ${(stroke[0].y + 0.1).toFixed(1)} `;
+      } else {
+        for (let i = 1; i < stroke.length; i++) {
+          pathD += `L ${stroke[i].x.toFixed(1)} ${stroke[i].y.toFixed(1)} `;
+        }
+      }
+    });
+
+    const canvasWidth = canvasRef.current?.width || 500;
+    const canvasHeight = canvasRef.current?.height || 200;
+
+    return `<svg viewBox="0 0 ${canvasWidth} ${canvasHeight}" xmlns="http://www.w3.org/2000/svg" style="fill:none;stroke:#ffffff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"><path d="${pathD.trim()}" /></svg>`;
+  };
+
   const stopDrawing = () => {
     if (!isDrawing) return;
     setIsDrawing(false);
     if (points.length > 0) {
-      setStrokes((prev) => [...prev, points]);
+      const nextStrokes = [...strokes, points];
+      setStrokes(nextStrokes);
+      onChange?.(buildSvg(nextStrokes));
     }
     setPoints([]);
   };
@@ -99,27 +128,12 @@ export default function SignatureCanvas({ onSave, onCancel }: SignatureCanvasPro
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     setStrokes([]);
     setPoints([]);
+    onChange?.(null);
   };
 
   const handleConfirm = () => {
     if (strokes.length === 0) return;
-    
-    // Construct SVG elements string
-    let pathD = "";
-    strokes.forEach((stroke) => {
-      if (stroke.length === 0) return;
-      pathD += `M ${stroke[0].x.toFixed(1)} ${stroke[0].y.toFixed(1)} `;
-      for (let i = 1; i < stroke.length; i++) {
-        pathD += `L ${stroke[i].x.toFixed(1)} ${stroke[i].y.toFixed(1)} `;
-      }
-    });
-
-    const canvasWidth = canvasRef.current?.width || 500;
-    const canvasHeight = canvasRef.current?.height || 200;
-
-    const svgContent = `<svg viewBox="0 0 ${canvasWidth} ${canvasHeight}" xmlns="http://www.w3.org/2000/svg" style="fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"><path d="${pathD.trim()}" /></svg>`;
-    
-    onSave(svgContent);
+    onSave?.(buildSvg(strokes));
   };
 
   return (
@@ -147,31 +161,35 @@ export default function SignatureCanvas({ onSave, onCancel }: SignatureCanvasPro
         <button
           type="button"
           onClick={clearCanvas}
-          className="px-4 py-2 border border-white/10 text-white/60 hover:text-white hover:bg-white/5 text-xs font-semibold rounded-lg transition-all"
+          className="px-4 py-2 border border-white/10 text-white/70 hover:text-white hover:bg-white/5 text-xs font-semibold rounded-lg transition-all"
         >
           Clear Pad
         </button>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onCancel}
-            className="flex items-center gap-1.5 px-4 py-2 border border-white/10 text-white hover:bg-white/5 text-xs font-semibold rounded-lg transition-all"
-          >
-            <X className="w-3.5 h-3.5" /> Cancel
-          </button>
-          <button
-            type="button"
-            onClick={handleConfirm}
-            disabled={strokes.length === 0}
-            className={`flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition-all ${
-              strokes.length > 0 
-                ? "bg-emerald-500 hover:bg-emerald-600 text-white cursor-pointer" 
-                : "bg-white/5 text-white/20 cursor-not-allowed"
-            }`}
-          >
-            <Check className="w-3.5 h-3.5" /> Confirm Signature
-          </button>
-        </div>
+        {mode === "modal" && (
+          <div className="flex items-center gap-2">
+            {onCancel && (
+              <button
+                type="button"
+                onClick={onCancel}
+                className="flex items-center gap-1.5 px-4 py-2 border border-white/10 text-white hover:bg-white/5 text-xs font-semibold rounded-lg transition-all"
+              >
+                <X className="w-3.5 h-3.5" /> Cancel
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={handleConfirm}
+              disabled={strokes.length === 0}
+              className={`flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition-all ${
+                strokes.length > 0 
+                  ? "bg-emerald-500 hover:bg-emerald-600 text-white cursor-pointer" 
+                  : "bg-white/5 text-white/30 cursor-not-allowed"
+              }`}
+            >
+              <Check className="w-3.5 h-3.5" /> Confirm Signature
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
