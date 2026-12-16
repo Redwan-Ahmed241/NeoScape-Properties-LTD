@@ -182,8 +182,8 @@ export default function SignatureCanvas({
               disabled={strokes.length === 0}
               className={`flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition-all ${
                 strokes.length > 0 
-                  ? "bg-emerald-500 hover:bg-emerald-600 text-white cursor-pointer" 
-                  : "bg-white/5 text-white/30 cursor-not-allowed"
+                  ? "bg-emerald-500 hover:bg-emerald-400 text-[#052e16] cursor-pointer" 
+                  : "bg-white/5 text-white/65 cursor-not-allowed"
               }`}
             >
               <Check className="w-3.5 h-3.5" /> Confirm Signature

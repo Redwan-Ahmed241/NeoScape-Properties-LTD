@@ -59,7 +59,7 @@ export default function ChatAndAgreementPage() {
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center space-y-3">
           <Loader2 className="animate-spin h-10 w-10 border-b-2 border-emerald-500 mx-auto" />
-          <p className="text-sm text-white/40">Opening secure workspace…</p>
+          <p className="text-sm text-white/70">Opening secure workspace…</p>
         </div>
       </div>
     );
@@ -73,7 +73,7 @@ export default function ChatAndAgreementPage() {
           <MessageSquare className="w-7 h-7 text-emerald-400" />
           Tenant Workspace
         </h1>
-        <p className="text-white/40 text-xs mt-1">
+        <p className="text-white/70 text-xs mt-1">
           Chat with the property administrator, upload agreement terms, and sign your tenancy contract digitally.
         </p>
       </div>
@@ -85,7 +85,7 @@ export default function ChatAndAgreementPage() {
         >
           <Home className="w-10 h-10 text-white/10 mx-auto mb-3" />
           <h3 className="text-base font-medium text-white/60">No Active Property Assignment</h3>
-          <p className="text-sm text-white/30 mt-2 leading-relaxed">
+          <p className="text-sm text-white/65 mt-2 leading-relaxed">
             You must be assigned to an active property/room before a lease chat and agreement workspace can be opened. 
             Please contact the administration to assign your tenancy.
           </p>

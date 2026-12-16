@@ -354,7 +354,7 @@ export default function TenantManagementPage() {
             <UserCheck className="w-8 h-8 text-emerald-400 animate-pulse" />
             Tenant Management
           </h1>
-          <p className="text-white/40 text-sm mt-1">
+          <p className="text-white/70 text-sm mt-1">
             Assign rooms, verify tenant documents, and configure platform roles.
           </p>
         </div>
@@ -414,7 +414,7 @@ export default function TenantManagementPage() {
               className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all ${
                 activeTab === "assignments"
                   ? "bg-white/10 text-white shadow-sm"
-                  : "text-white/40 hover:text-white"
+                  : "text-white/70 hover:text-white"
               }`}
             >
               <Building className="w-4 h-4" /> Assignments
@@ -427,7 +427,7 @@ export default function TenantManagementPage() {
               className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all ${
                 activeTab === "documents"
                   ? "bg-white/10 text-white shadow-sm"
-                  : "text-white/40 hover:text-white"
+                  : "text-white/70 hover:text-white"
               }`}
             >
               <FileText className="w-4 h-4" /> Documents Review
@@ -445,7 +445,7 @@ export default function TenantManagementPage() {
               className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all ${
                 activeTab === "users"
                   ? "bg-white/10 text-white shadow-sm"
-                  : "text-white/40 hover:text-white"
+                  : "text-white/70 hover:text-white"
               }`}
             >
               <Users className="w-4 h-4" /> User Directory
@@ -454,13 +454,13 @@ export default function TenantManagementPage() {
 
           {/* Search Input */}
           <div className="relative max-w-md w-full">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/35" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/65" />
             <input
               type="text"
               placeholder={`Search ${activeTab}...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-10 w-full pl-10 pr-4 bg-white/[0.04] border border-white/[0.08] hover:border-white/20 focus:border-emerald-500/50 rounded-xl text-sm text-white placeholder:text-white/25 focus:outline-none transition-all duration-200"
+              className="h-10 w-full pl-10 pr-4 bg-white/[0.04] border border-white/[0.08] hover:border-white/20 focus:border-emerald-500/50 rounded-xl text-sm text-white placeholder:text-white/50 focus:outline-none transition-all duration-200"
             />
           </div>
         </div>
@@ -469,7 +469,7 @@ export default function TenantManagementPage() {
         {loading ? (
           <div className="py-24 text-center">
             <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-emerald-500 mx-auto mb-4" />
-            <p className="text-white/40 text-sm">Loading data...</p>
+            <p className="text-white/70 text-sm">Loading data...</p>
           </div>
         ) : (
           <>
@@ -478,7 +478,7 @@ export default function TenantManagementPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-sm">
                   <thead>
-                    <tr className="border-b border-white/[0.05] text-white/35 text-xs font-semibold uppercase tracking-wider">
+                    <tr className="border-b border-white/[0.05] text-white/65 text-xs font-semibold uppercase tracking-wider">
                       <th className="py-3 px-4">Tenant</th>
                       <th className="py-3 px-4">Room & Property</th>
                       <th className="py-3 px-4">Rent / Deposit</th>
@@ -492,7 +492,7 @@ export default function TenantManagementPage() {
                       <tr>
                         <td
                           colSpan={6}
-                          className="py-12 text-center text-white/35"
+                          className="py-12 text-center text-white/65"
                         >
                           No room assignments found. Click "Assign Tenant" to
                           make your first assignment.
@@ -515,7 +515,7 @@ export default function TenantManagementPage() {
                               a.tenantUsername,
                               a.tenantEmail,
                             ) && (
-                              <div className="text-white/40 text-xs mt-0.5">
+                              <div className="text-white/70 text-xs mt-0.5">
                                 {getTenantSecondaryLabel(
                                   a.tenantUsername,
                                   a.tenantEmail,
@@ -527,7 +527,7 @@ export default function TenantManagementPage() {
                             <div className="font-medium text-white">
                               {a.roomName}
                             </div>
-                            <div className="text-white/40 text-xs mt-0.5">
+                            <div className="text-white/70 text-xs mt-0.5">
                               {a.property_name}
                             </div>
                           </td>
@@ -535,13 +535,13 @@ export default function TenantManagementPage() {
                             <div className="font-medium text-white">
                               ${a.monthly_rent}/mo
                             </div>
-                            <div className="text-white/40 text-xs mt-0.5">
+                            <div className="text-white/70 text-xs mt-0.5">
                               Deposit: ${a.deposit}
                             </div>
                           </td>
                           <td className="py-4 px-4">
                             <div className="text-white/70">{a.start_date}</div>
-                            <div className="text-white/30 text-xs mt-0.5">
+                            <div className="text-white/65 text-xs mt-0.5">
                               to {a.end_date || "Present"}
                             </div>
                           </td>
@@ -552,7 +552,7 @@ export default function TenantManagementPage() {
                                   ? "bg-emerald-500/10 text-emerald-400"
                                   : a.status === "pending"
                                     ? "bg-amber-500/10 text-amber-400"
-                                    : "bg-white/5 text-white/40"
+                                    : "bg-white/5 text-white/70"
                               }`}
                             >
                               {a.status.toUpperCase()}
@@ -567,7 +567,7 @@ export default function TenantManagementPage() {
                                   <>
                                     <button
                                       onClick={() => handleOpenChat(a)}
-                                      className="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg text-xs font-semibold transition-all"
+                                      className="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-[#052e16] rounded-lg text-xs font-semibold transition-all"
                                     >
                                       Chat & Agreement
                                     </button>
@@ -595,7 +595,7 @@ export default function TenantManagementPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-sm">
                   <thead>
-                    <tr className="border-b border-white/[0.05] text-white/35 text-xs font-semibold uppercase tracking-wider">
+                    <tr className="border-b border-white/[0.05] text-white/65 text-xs font-semibold uppercase tracking-wider">
                       <th className="py-3 px-4">Tenant</th>
                       <th className="py-3 px-4">Document Details</th>
                       <th className="py-3 px-4">Uploaded At</th>
@@ -608,7 +608,7 @@ export default function TenantManagementPage() {
                       <tr>
                         <td
                           colSpan={5}
-                          className="py-12 text-center text-white/35"
+                          className="py-12 text-center text-white/65"
                         >
                           No tenant documents found.
                         </td>
@@ -630,7 +630,7 @@ export default function TenantManagementPage() {
                               d.tenantUsername,
                               d.tenantEmail,
                             ) && (
-                              <div className="text-white/40 text-xs mt-0.5">
+                              <div className="text-white/70 text-xs mt-0.5">
                                 {getTenantSecondaryLabel(
                                   d.tenantUsername,
                                   d.tenantEmail,
@@ -640,14 +640,14 @@ export default function TenantManagementPage() {
                           </td>
                           <td className="py-4 px-4">
                             <div className="font-medium text-white flex items-center gap-1.5">
-                              <FileText className="w-4 h-4 text-white/30" />
+                              <FileText className="w-4 h-4 text-white/65" />
                               {d.name}
                             </div>
-                            <div className="text-white/40 text-xs mt-0.5">
+                            <div className="text-white/70 text-xs mt-0.5">
                               Type: {d.type}
                             </div>
                             {d.description && (
-                              <p className="text-white/30 text-xs italic mt-1">
+                              <p className="text-white/65 text-xs italic mt-1">
                                 {d.description}
                               </p>
                             )}
@@ -670,7 +670,7 @@ export default function TenantManagementPage() {
                               {d.status.toUpperCase()}
                             </span>
                             {d.admin_notes && (
-                              <p className="text-white/40 text-[10px] mt-1 max-w-[150px] truncate">
+                              <p className="text-white/70 text-[10px] mt-1 max-w-[150px] truncate">
                                 Note: {d.admin_notes}
                               </p>
                             )}
@@ -712,7 +712,7 @@ export default function TenantManagementPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-sm">
                   <thead>
-                    <tr className="border-b border-white/[0.05] text-white/35 text-xs font-semibold uppercase tracking-wider">
+                    <tr className="border-b border-white/[0.05] text-white/65 text-xs font-semibold uppercase tracking-wider">
                       <th className="py-3 px-4">Name</th>
                       <th className="py-3 px-4">Email</th>
                       <th className="py-3 px-4">Phone</th>
@@ -725,7 +725,7 @@ export default function TenantManagementPage() {
                       <tr>
                         <td
                           colSpan={5}
-                          className="py-12 text-center text-white/35"
+                          className="py-12 text-center text-white/65"
                         >
                           No users found matching your search.
                         </td>
@@ -748,13 +748,13 @@ export default function TenantManagementPage() {
                               )}
                             </span>
                             {getUserSecondary(u) && (
-                              <div className="text-white/40 text-xs">
+                              <div className="text-white/70 text-xs">
                                 {getUserSecondary(u)}
                               </div>
                             )}
                           </td>
                           <td className="py-4 px-4 text-white/70">{u.email}</td>
-                          <td className="py-4 px-4 text-white/40">
+                          <td className="py-4 px-4 text-white/70">
                             {u.phone || "—"}
                           </td>
                           <td className="py-4 px-4">
@@ -877,7 +877,7 @@ export default function TenantManagementPage() {
               </h3>
               <button
                 onClick={() => setShowAssignModal(false)}
-                className="text-white/40 hover:text-white transition-colors"
+                className="text-white/70 hover:text-white transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -886,7 +886,7 @@ export default function TenantManagementPage() {
             <form onSubmit={handleAssignSubmit} className="p-6 space-y-4">
               {/* Select Tenant User */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium text-white/40 uppercase">
+                <label className="text-xs font-medium text-white/70 uppercase">
                   Select Tenant User
                 </label>
                 <select
@@ -897,7 +897,7 @@ export default function TenantManagementPage() {
                   required
                   className="h-11 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                 >
-                  <option value="" className="bg-[#111] text-white/40">
+                  <option value="" className="bg-[#111] text-white/70">
                     -- Choose User --
                   </option>
                   {users.map((u) => (
@@ -914,7 +914,7 @@ export default function TenantManagementPage() {
 
               {/* Select Room */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium text-white/40 uppercase">
+                <label className="text-xs font-medium text-white/70 uppercase">
                   Select Room
                 </label>
                 <select
@@ -925,7 +925,7 @@ export default function TenantManagementPage() {
                   required
                   className="h-11 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                 >
-                  <option value="" className="bg-[#111] text-white/40">
+                  <option value="" className="bg-[#111] text-white/70">
                     -- Choose Room --
                   </option>
                   {rooms.map((r) => (
@@ -943,7 +943,7 @@ export default function TenantManagementPage() {
               {/* Rent & Deposit details */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-medium text-white/40 uppercase">
+                  <label className="text-xs font-medium text-white/70 uppercase">
                     Monthly Rent (£)
                   </label>
                   <input
@@ -961,7 +961,7 @@ export default function TenantManagementPage() {
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-medium text-white/40 uppercase">
+                  <label className="text-xs font-medium text-white/70 uppercase">
                     Deposit (£)
                   </label>
                   <input
@@ -980,7 +980,7 @@ export default function TenantManagementPage() {
               {/* Dates */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-medium text-white/40 uppercase">
+                  <label className="text-xs font-medium text-white/70 uppercase">
                     Start Date
                   </label>
                   <input
@@ -997,7 +997,7 @@ export default function TenantManagementPage() {
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-medium text-white/40 uppercase">
+                  <label className="text-xs font-medium text-white/70 uppercase">
                     End Date (Optional)
                   </label>
                   <input
@@ -1013,7 +1013,7 @@ export default function TenantManagementPage() {
 
               {/* Notes */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium text-white/40 uppercase">
+                <label className="text-xs font-medium text-white/70 uppercase">
                   Notes / Special Agreements
                 </label>
                 <textarea
@@ -1061,7 +1061,7 @@ export default function TenantManagementPage() {
               </h3>
               <button
                 onClick={() => setSelectedDoc(null)}
-                className="text-white/40 hover:text-white transition-colors"
+                className="text-white/70 hover:text-white transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1069,7 +1069,7 @@ export default function TenantManagementPage() {
 
             <div className="p-6 space-y-4">
               <div>
-                <div className="text-xs font-medium text-white/40 uppercase">
+                <div className="text-xs font-medium text-white/70 uppercase">
                   Document Name
                 </div>
                 <div className="text-white text-sm font-medium mt-0.5">
@@ -1078,7 +1078,7 @@ export default function TenantManagementPage() {
               </div>
 
               <div>
-                <div className="text-xs font-medium text-white/40 uppercase">
+                <div className="text-xs font-medium text-white/70 uppercase">
                   Tenant Details
                 </div>
                 <div className="text-white text-sm font-medium mt-0.5">
@@ -1087,7 +1087,7 @@ export default function TenantManagementPage() {
               </div>
 
               <div>
-                <div className="text-xs font-medium text-white/40 uppercase">
+                <div className="text-xs font-medium text-white/70 uppercase">
                   Uploaded File
                 </div>
                 <a
@@ -1101,7 +1101,7 @@ export default function TenantManagementPage() {
               </div>
 
               <div className="flex flex-col gap-1.5 pt-2">
-                <label className="text-xs font-medium text-white/40 uppercase">
+                <label className="text-xs font-medium text-white/70 uppercase">
                   Review Notes / Reason (Optional)
                 </label>
                 <textarea
@@ -1126,7 +1126,7 @@ export default function TenantManagementPage() {
                   type="button"
                   onClick={() => handleDocumentReviewSubmit("approved")}
                   disabled={isReviewing}
-                  className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-sm font-semibold transition-all"
+                  className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-[#052e16] rounded-xl text-sm font-semibold transition-all"
                 >
                   Approve Document
                 </button>
@@ -1153,7 +1153,7 @@ export default function TenantManagementPage() {
                   setActiveChatChannelId(null);
                   setChatTenantUsername("");
                 }}
-                className="text-white/40 hover:text-white transition-colors"
+                className="text-white/70 hover:text-white transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>

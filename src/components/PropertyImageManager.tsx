@@ -107,7 +107,7 @@ const PropertyImageManager: React.FC<Props> = ({ propertyName }) => {
     return (
       <div className="rounded-2xl py-14 text-center" style={{ background: "var(--surface-2)", border: "1px solid var(--border-default)" }}>
         <ImageIcon className="w-8 h-8 text-white/10 mx-auto mb-3" />
-        <p className="text-white/30 text-sm">Select a property to manage images.</p>
+        <p className="text-white/65 text-sm">Select a property to manage images.</p>
       </div>
     );
   }
@@ -130,19 +130,19 @@ const PropertyImageManager: React.FC<Props> = ({ propertyName }) => {
       {/* Upload area */}
       <label className="cursor-pointer block">
         <input type="file" accept="image/*" multiple className="hidden" onChange={handleUpload} disabled={uploading} />
-        <div className={`flex items-center justify-center gap-2 px-4 py-6 border border-dashed rounded-2xl text-sm font-medium transition-all ${uploading ? "border-white/10 text-white/20" : "border-white/15 text-white/40 hover:border-white/30 hover:text-white/60"}`}>
+        <div className={`flex items-center justify-center gap-2 px-4 py-6 border border-dashed rounded-2xl text-sm font-medium transition-all ${uploading ? "border-white/10 text-white/65" : "border-white/15 text-white/70 hover:border-white/30 hover:text-white/60"}`}>
           {uploading ? <><Loader2 className="w-4 h-4 animate-spin" /> Uploading…</> : <><Upload className="w-4 h-4" /> Upload Property Images (JPG, PNG, WebP)</>}
         </div>
       </label>
 
       {/* Loading */}
       {loading ? (
-        <div className="text-center py-10"><Loader2 className="w-6 h-6 animate-spin text-white/20 mx-auto" /></div>
+        <div className="text-center py-10"><Loader2 className="w-6 h-6 animate-spin text-white/65 mx-auto" /></div>
       ) : images.length === 0 ? (
         <div className="rounded-2xl py-14 text-center" style={{ background: "var(--surface-2)", border: "1px solid var(--border-default)" }}>
           <ImageIcon className="w-8 h-8 text-white/10 mx-auto mb-3" />
-          <p className="text-white/30 text-sm">No property images yet.</p>
-          <p className="text-white/20 text-xs mt-1">Upload images to showcase this property.</p>
+          <p className="text-white/65 text-sm">No property images yet.</p>
+          <p className="text-white/65 text-xs mt-1">Upload images to showcase this property.</p>
         </div>
       ) : (
         /* Image grid */

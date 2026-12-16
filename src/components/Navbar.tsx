@@ -230,7 +230,7 @@ const Navbar: React.FC = () => {
                       {visible.length > 0 && (
                         <button
                           onClick={handleClearAll}
-                          className="text-xs text-white/30 hover:text-white/60 transition-colors"
+                          className="text-xs text-white/65 hover:text-white/60 transition-colors"
                         >
                           Clear all
                         </button>
@@ -240,7 +240,7 @@ const Navbar: React.FC = () => {
                     {visible.length === 0 ? (
                       <div className="px-4 py-8 text-center">
                         <Bell className="w-7 h-7 text-white/10 mx-auto mb-2" />
-                        <p className="text-sm text-white/30">
+                        <p className="text-sm text-white/65">
                           No new notifications
                         </p>
                       </div>
@@ -271,7 +271,7 @@ const Navbar: React.FC = () => {
                               n.type === "rent_overdue" ? (
                                 <PoundSterling className="w-3.5 h-3.5 text-amber-400" />
                               ) : (
-                                <FileText className="w-3.5 h-3.5 text-white/40" />
+                                <FileText className="w-3.5 h-3.5 text-white/70" />
                               )}
                             </div>
                             <div
@@ -287,13 +287,13 @@ const Navbar: React.FC = () => {
                               <p className="text-xs font-medium text-white/80 truncate">
                                 {n.title}
                               </p>
-                              <p className="text-xs text-white/45 mt-0.5 leading-relaxed">
+                              <p className="text-xs text-white/70 mt-0.5 leading-relaxed">
                                 {n.body}
                               </p>
                             </div>
                             <button
                               onClick={() => handleDismiss(n.id)}
-                              className="shrink-0 text-white/20 hover:text-white/50 transition-colors mt-0.5"
+                              className="shrink-0 text-white/65 hover:text-white/50 transition-colors mt-0.5"
                               aria-label="Dismiss"
                             >
                               <X className="w-3.5 h-3.5" />
@@ -312,7 +312,7 @@ const Navbar: React.FC = () => {
                           setIsBellOpen(false);
                           navigate("/admin/management?tab=interests");
                         }}
-                        className="text-xs text-white/40 hover:text-white transition-colors font-medium"
+                        className="text-xs text-white/70 hover:text-white transition-colors font-medium"
                       >
                         View all in Management →
                       </button>
@@ -339,7 +339,7 @@ const Navbar: React.FC = () => {
                 <span className="hidden sm:inline text-xs">
                   {user?.email || "Admin"}
                 </span>
-                <ChevronDown className="h-3 w-3 text-white/30" />
+                <ChevronDown className="h-3 w-3 text-white/65" />
               </button>
 
               {isMenuOpen && (
@@ -362,7 +362,7 @@ const Navbar: React.FC = () => {
                       <p className="text-xs font-medium text-white truncate">
                         {user?.username || "Admin"}
                       </p>
-                      <p className="text-xs text-white/30 truncate mt-0.5">
+                      <p className="text-xs text-white/65 truncate mt-0.5">
                         {user?.email}
                       </p>
                     </div>

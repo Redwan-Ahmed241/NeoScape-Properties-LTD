@@ -44,11 +44,11 @@ const ProfilePage: React.FC = () => {
         <h1 className="text-2xl font-semibold text-white mb-4">My Profile</h1>
         <div className="text-sm text-white/60 space-y-3">
           <div>
-            <div className="text-xs text-white/40">Name</div>
+            <div className="text-xs text-white/70">Name</div>
             <div className="text-white mt-1">{user?.username || "—"}</div>
           </div>
           <div>
-            <div className="text-xs text-white/40">Email</div>
+            <div className="text-xs text-white/70">Email</div>
             <div className="text-white mt-1">{user?.email || "—"}</div>
           </div>
         </div>

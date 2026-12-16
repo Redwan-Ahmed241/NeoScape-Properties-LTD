@@ -130,7 +130,7 @@ const TenantLayout: React.FC = () => {
                         <div className="flex items-center justify-between px-4 py-3" style={{ borderBottom: "1px solid var(--border-subtle)" }}>
                           <span className="text-sm font-semibold text-white">Notifications</span>
                           {unread.length > 0 && (
-                            <button onClick={handleMarkAllRead} className="text-xs text-white/30 hover:text-white/60 transition-colors">
+                            <button onClick={handleMarkAllRead} className="text-xs text-white/65 hover:text-white/60 transition-colors">
                               Mark all read
                             </button>
                           )}
@@ -138,7 +138,7 @@ const TenantLayout: React.FC = () => {
                         {unread.length === 0 ? (
                           <div className="px-4 py-8 text-center">
                             <Bell className="w-7 h-7 text-white/10 mx-auto mb-2" />
-                            <p className="text-sm text-white/30">No new notifications</p>
+                            <p className="text-sm text-white/65">No new notifications</p>
                           </div>
                         ) : (
                           <ul className="max-h-72 overflow-y-auto divide-y" style={{ borderColor: "var(--border-subtle)" }}>
@@ -146,11 +146,11 @@ const TenantLayout: React.FC = () => {
                               <li key={n.id} className="flex items-start gap-3 px-4 py-3 hover:bg-white/[0.03] transition-colors">
                                 <div className="flex-1 min-w-0">
                                   <p className="text-xs font-medium text-white/80 truncate">{n.title}</p>
-                                  <p className="text-xs text-white/40 mt-0.5 leading-relaxed">{n.message}</p>
+                                  <p className="text-xs text-white/70 mt-0.5 leading-relaxed">{n.message}</p>
                                 </div>
                                 <button
                                   onClick={() => handleDismiss(n.id)}
-                                  className="shrink-0 text-white/20 hover:text-white/50 transition-colors mt-0.5"
+                                  className="shrink-0 text-white/65 hover:text-white/50 transition-colors mt-0.5"
                                   aria-label="Dismiss"
                                 >
                                   <X className="w-3.5 h-3.5" />
@@ -176,7 +176,7 @@ const TenantLayout: React.FC = () => {
                       </span>
                     </div>
                     <span className="hidden sm:inline text-xs">{user?.email || "Tenant"}</span>
-                    <ChevronDown className="h-3 w-3 text-white/30" />
+                    <ChevronDown className="h-3 w-3 text-white/65" />
                   </button>
 
                   {isMenuOpen && (
@@ -188,7 +188,7 @@ const TenantLayout: React.FC = () => {
                       >
                         <div className="px-3 py-2.5" style={{ borderBottom: "1px solid var(--border-subtle)" }}>
                           <p className="text-xs font-medium text-white truncate">{user?.username || "Tenant"}</p>
-                          <p className="text-xs text-white/30 truncate mt-0.5">{user?.email}</p>
+                          <p className="text-xs text-white/65 truncate mt-0.5">{user?.email}</p>
                           <span className="inline-block mt-1 text-[10px] font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
                             Tenant
                           </span>

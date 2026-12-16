@@ -19,7 +19,7 @@ const heroItem: Variants = {
 function StepItem({ number, text, active = false }: { number: number; text: string; active?: boolean }) {
     return (
         <div className={`flex items-center gap-3 rounded-2xl px-4 py-3 transition-all duration-300 ${active ? "bg-white text-black border border-white" : "bg-[#1A1A1A] text-white"}`}>
-            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${active ? "bg-black text-white" : "bg-white/10 text-white/40"}`}>
+            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${active ? "bg-black text-white" : "bg-white/10 text-white/70"}`}>
                 {active ? <Check className="h-3 w-3" strokeWidth={3} /> : number}
             </span>
             <span className="text-sm font-medium">{text}</span>
@@ -76,13 +76,13 @@ const ForgotPasswordPage: React.FC = () => {
             {/* Right Column */}
             <div className="flex flex-1 flex-col items-center justify-center py-12 lg:py-6 px-4 sm:px-12 lg:px-16 xl:px-24 overflow-y-auto lg:overflow-hidden">
                 <motion.div className="w-full max-w-xl space-y-8 lg:space-y-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, ease: "easeOut" }}>
-                    <button onClick={() => navigate(loginPath)} className="flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors">
+                    <button onClick={() => navigate(loginPath)} className="flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors">
                         <ArrowLeft className="h-4 w-4" /> Back to Sign In
                     </button>
 
                     <div className="space-y-1.5">
                         <h2 className="text-3xl font-medium tracking-tight text-white">Forgot Password</h2>
-                        <p className="text-sm text-white/40">Enter your email and we'll send you a reset link.</p>
+                        <p className="text-sm text-white/70">Enter your email and we'll send you a reset link.</p>
                     </div>
 
                     {sent ? (
@@ -92,7 +92,7 @@ const ForgotPasswordPage: React.FC = () => {
                             </div>
                             <div>
                                 <p className="text-white font-medium">Check your inbox</p>
-                                <p className="text-sm text-white/40 mt-1">A password reset link has been sent to <span className="text-white/70">{email}</span>.</p>
+                                <p className="text-sm text-white/70 mt-1">A password reset link has been sent to <span className="text-white/70">{email}</span>.</p>
                             </div>
                             <button onClick={() => navigate(loginPath)} className="mt-2 text-sm font-medium text-white hover:text-white/80 transition-colors">
                                 Return to Sign In
@@ -110,7 +110,7 @@ const ForgotPasswordPage: React.FC = () => {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     autoComplete="email"
-                                    className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all duration-200"
+                                    className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all duration-200"
                                 />
                             </div>
 

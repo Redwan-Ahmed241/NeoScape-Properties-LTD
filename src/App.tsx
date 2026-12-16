@@ -69,7 +69,7 @@ const AdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       <VideoShell>
         <div className="text-center space-y-3">
           <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-white/40 mx-auto" />
-          <p className="text-sm text-white/40">Verifying access…</p>
+          <p className="text-sm text-white/70">Verifying access…</p>
         </div>
       </VideoShell>
     );
@@ -87,7 +87,7 @@ const AdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         <div className="text-center max-w-md mx-auto px-4">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-white/5 rounded-2xl mb-4 border border-white/10">
             <svg
-              className="w-8 h-8 text-white/40"
+              className="w-8 h-8 text-white/65"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -103,7 +103,7 @@ const AdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           <h2 className="text-xl font-semibold text-white mb-2">
             Access Denied
           </h2>
-          <p className="text-white/40 text-sm mb-6">
+          <p className="text-white/70 text-sm mb-6">
             This system is restricted to administrators only.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -144,7 +144,7 @@ const TenantRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       <VideoShell>
         <div className="text-center space-y-3">
           <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-white/40 mx-auto" />
-          <p className="text-sm text-white/40">Verifying access…</p>
+          <p className="text-sm text-white/70">Verifying access…</p>
         </div>
       </VideoShell>
     );
@@ -162,7 +162,7 @@ const TenantRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         <div className="text-center max-w-md mx-auto px-4">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-white/5 rounded-2xl mb-4 border border-white/10">
             <svg
-              className="w-8 h-8 text-white/45"
+              className="w-8 h-8 text-white/65"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -178,14 +178,14 @@ const TenantRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           <h2 className="text-xl font-semibold text-white mb-2">
             Access Denied
           </h2>
-          <p className="text-white/40 text-sm mb-6">
+          <p className="text-white/70 text-sm mb-6">
             This system is restricted to verified tenants only.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => navigate(portalPath, { replace: true })}
-              className="w-full sm:w-auto px-6 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-sm font-semibold transition-colors"
+              className="w-full sm:w-auto px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-[#052e16] rounded-xl text-sm font-semibold transition-colors"
             >
               {portalLabel}
             </button>

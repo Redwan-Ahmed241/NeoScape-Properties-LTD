@@ -243,8 +243,8 @@ const RoomDetailPage: React.FC = () => {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center space-y-3">
-          <Loader2 className="w-8 h-8 animate-spin text-white/30 mx-auto" />
-          <p className="text-white/30 text-sm">Loading room details…</p>
+          <Loader2 className="w-8 h-8 animate-spin text-white/65 mx-auto" />
+          <p className="text-white/65 text-sm">Loading room details…</p>
         </div>
       </div>
     );
@@ -253,9 +253,9 @@ const RoomDetailPage: React.FC = () => {
   if (!room) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-16 text-center">
-        <AlertCircle className="w-10 h-10 text-white/20 mx-auto mb-4" />
+        <AlertCircle className="w-10 h-10 text-white/65 mx-auto mb-4" />
         <h2 className="text-lg font-medium text-white/60">Room not found</h2>
-        <button onClick={() => navigate("/admin")} className="mt-4 px-4 py-2 rounded-xl text-sm text-white/40 hover:text-white hover:bg-white/5 transition-colors" style={{ border: "1px solid var(--border-subtle)" }}>
+        <button onClick={() => navigate("/admin")} className="mt-4 px-4 py-2 rounded-xl text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors" style={{ border: "1px solid var(--border-subtle)" }}>
           Back to Properties
         </button>
       </div>
@@ -282,7 +282,7 @@ const RoomDetailPage: React.FC = () => {
         }}
       >
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs text-white/30 mb-6 flex-wrap">
+        <div className="flex items-center gap-2 text-xs text-white/65 mb-6 flex-wrap">
           <button onClick={() => navigate("/admin")} className="flex items-center gap-1 hover:text-white/60 transition-colors">
             <Building2 className="w-3 h-3" /> Properties
           </button>
@@ -296,12 +296,12 @@ const RoomDetailPage: React.FC = () => {
 
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
-          <button onClick={() => navigate(`/admin/villa/${encodeURIComponent(room.location)}`)} className="p-2 rounded-xl text-white/40 hover:text-white hover:bg-white/5 transition-colors">
+          <button onClick={() => navigate(`/admin/villa/${encodeURIComponent(room.location)}`)} className="p-2 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-colors">
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div className="flex-1">
             <h1 className="text-2xl font-semibold text-white tracking-tight">{room.name}</h1>
-            <p className="text-white/30 text-sm">{room.location}</p>
+            <p className="text-white/65 text-sm">{room.location}</p>
           </div>
           <button
             onClick={handleToggleAvailability}
@@ -332,9 +332,9 @@ const RoomDetailPage: React.FC = () => {
         {/* Tabs */}
         <Tabs defaultValue="details" className="space-y-6">
           <TabsList className="bg-transparent border-b border-white/[0.07] rounded-none p-0 h-auto gap-0 w-full justify-start">
-            <TabsTrigger value="details" className="flex items-center gap-2 px-4 py-2.5 text-sm text-white/40 rounded-none border-b-2 border-transparent data-[state=active]:border-white data-[state=active]:text-white data-[state=active]:bg-transparent transition-all"><DoorOpen className="w-4 h-4" /> Details</TabsTrigger>
-            <TabsTrigger value="rent" className="flex items-center gap-2 px-4 py-2.5 text-sm text-white/40 rounded-none border-b-2 border-transparent data-[state=active]:border-white data-[state=active]:text-white data-[state=active]:bg-transparent transition-all"><PoundSterling className="w-4 h-4" /> Rent</TabsTrigger>
-            <TabsTrigger value="documents" className="flex items-center gap-2 px-4 py-2.5 text-sm text-white/40 rounded-none border-b-2 border-transparent data-[state=active]:border-white data-[state=active]:text-white data-[state=active]:bg-transparent transition-all"><FileText className="w-4 h-4" /> Documents</TabsTrigger>
+            <TabsTrigger value="details" className="flex items-center gap-2 px-4 py-2.5 text-sm text-white/70 rounded-none border-b-2 border-transparent data-[state=active]:border-white data-[state=active]:text-white data-[state=active]:bg-transparent transition-all"><DoorOpen className="w-4 h-4" /> Details</TabsTrigger>
+            <TabsTrigger value="rent" className="flex items-center gap-2 px-4 py-2.5 text-sm text-white/70 rounded-none border-b-2 border-transparent data-[state=active]:border-white data-[state=active]:text-white data-[state=active]:bg-transparent transition-all"><PoundSterling className="w-4 h-4" /> Rent</TabsTrigger>
+            <TabsTrigger value="documents" className="flex items-center gap-2 px-4 py-2.5 text-sm text-white/70 rounded-none border-b-2 border-transparent data-[state=active]:border-white data-[state=active]:text-white data-[state=active]:bg-transparent transition-all"><FileText className="w-4 h-4" /> Documents</TabsTrigger>
           </TabsList>
 
           {/* ── Details Tab ── */}
@@ -355,7 +355,7 @@ const RoomDetailPage: React.FC = () => {
                       </button>
                     </>
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center text-white/20">
+                    <div className="w-full h-full flex flex-col items-center justify-center text-white/65">
                       <ImageIcon className="w-10 h-10 mb-2" />
                       <span className="text-sm">No image uploaded</span>
                     </div>
@@ -375,7 +375,7 @@ const RoomDetailPage: React.FC = () => {
                 )}
                 <label className="cursor-pointer">
                   <input type="file" accept="image/*" multiple className="hidden" onChange={handleImageUpload} disabled={uploadingImage} />
-                  <div className={`flex items-center justify-center gap-2 px-4 py-2.5 border border-dashed rounded-xl text-sm font-medium transition-all ${uploadingImage ? "border-white/10 text-white/20" : "border-white/15 text-white/40 hover:border-white/30 hover:text-white/60"}`}>
+                  <div className={`flex items-center justify-center gap-2 px-4 py-2.5 border border-dashed rounded-xl text-sm font-medium transition-all ${uploadingImage ? "border-white/10 text-white/65" : "border-white/15 text-white/70 hover:border-white/30 hover:text-white/60"}`}>
                     {uploadingImage ? <><Loader2 className="w-4 h-4 animate-spin" /> Uploading…</> : <><Upload className="w-4 h-4" /> Upload Images</>}
                   </div>
                 </label>
@@ -391,10 +391,10 @@ const RoomDetailPage: React.FC = () => {
                   { id: "edit-price", label: "Monthly Rent (£)", type: "number", value: editPrice, setter: (v: string) => setEditPrice(Number(v)) },
                 ].map(({ id, label, type, value, setter }) => (
                   <div key={id}>
-                    <label htmlFor={id} className="text-xs font-medium text-white/40 mb-1.5 block">{label}</label>
+                    <label htmlFor={id} className="text-xs font-medium text-white/70 mb-1.5 block">{label}</label>
                     <input id={id} type={type} min={type === "number" ? "0" : undefined} value={value}
                       onChange={(e) => setter(e.target.value)}
-                      className="h-10 w-full rounded-xl px-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all"
+                      className="h-10 w-full rounded-xl px-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all"
                       style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }} />
                   </div>
                 ))}
@@ -405,7 +405,7 @@ const RoomDetailPage: React.FC = () => {
                     { id: "edit-size", label: "Size (m²)", value: editSize, setter: setEditSize },
                   ].map(({ id, label, value, setter }) => (
                     <div key={id}>
-                      <label htmlFor={id} className="text-xs font-medium text-white/40 mb-1.5 block">{label}</label>
+                      <label htmlFor={id} className="text-xs font-medium text-white/70 mb-1.5 block">{label}</label>
                       <input id={id} type="number" min="0" value={value} onChange={(e) => setter(Number(e.target.value))}
                         className="h-10 w-full rounded-xl px-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-white/20 transition-all"
                         style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }} />
@@ -413,9 +413,9 @@ const RoomDetailPage: React.FC = () => {
                   ))}
                 </div>
                 <div>
-                  <label htmlFor="edit-desc" className="text-xs font-medium text-white/40 mb-1.5 block">Description</label>
+                  <label htmlFor="edit-desc" className="text-xs font-medium text-white/70 mb-1.5 block">Description</label>
                   <textarea id="edit-desc" rows={3} value={editDesc} onChange={(e) => setEditDesc(e.target.value)}
-                    className="w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all resize-none"
+                    className="w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all resize-none"
                     style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }} />
                 </div>
                 <button onClick={handleSave} disabled={isSaving}
@@ -436,7 +436,7 @@ const RoomDetailPage: React.FC = () => {
                   value={newAmenity}
                   onChange={(e) => setNewAmenity(e.target.value)}
                   onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); handleAddAmenity(); } }}
-                  className="flex-1 h-10 rounded-xl px-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all"
+                  className="flex-1 h-10 rounded-xl px-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all"
                   style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }}
                 />
                 <button onClick={handleAddAmenity} disabled={!newAmenity.trim()}
@@ -446,20 +446,20 @@ const RoomDetailPage: React.FC = () => {
                 </button>
               </div>
               {editAmenities.length === 0 ? (
-                <p className="text-sm text-white/20">No amenities added yet.</p>
+                <p className="text-sm text-white/65">No amenities added yet.</p>
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {editAmenities.map((a) => (
                     <span key={a} className="flex items-center gap-1.5 px-3 py-1 rounded-full text-sm text-white/60" style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }}>
                       {a}
-                      <button onClick={() => handleRemoveAmenity(a)} className="text-white/30 hover:text-red-400 transition-colors" aria-label={`Remove ${a}`}>
+                      <button onClick={() => handleRemoveAmenity(a)} className="text-white/65 hover:text-red-400 transition-colors" aria-label={`Remove ${a}`}>
                         <X className="w-3 h-3" />
                       </button>
                     </span>
                   ))}
                 </div>
               )}
-              <p className="text-xs text-white/20">Saved with "Save Changes" above.</p>
+              <p className="text-xs text-white/65">Saved with "Save Changes" above.</p>
             </div>
           </TabsContent>
 
@@ -473,21 +473,21 @@ const RoomDetailPage: React.FC = () => {
                 { label: "Tenant", value: activeSchedule?.tenantName || "—", sub: "active tenant", accent: "rgba(245,158,11,0.15)", color: "text-white" },
               ].map(({ label, value, sub, accent, color }) => (
                 <div key={label} className="rounded-2xl p-4 ds-card" style={{ borderLeft: `3px solid ${accent.replace("0.15", "0.5")}` }}>
-                  <p className="text-xs font-medium text-white/30 uppercase tracking-wider">{label}</p>
+                  <p className="text-xs font-medium text-white/65 uppercase tracking-wider">{label}</p>
                   <p className={`text-xl font-semibold mt-1 truncate ${color}`}>{value}</p>
-                  <p className="text-xs text-white/20 mt-0.5">{sub}</p>
+                  <p className="text-xs text-white/65 mt-0.5">{sub}</p>
                 </div>
               ))}
             </div>
 
             {loadingRent ? (
-              <div className="text-center py-8"><Loader2 className="w-6 h-6 animate-spin text-white/20 mx-auto" /></div>
+              <div className="text-center py-8"><Loader2 className="w-6 h-6 animate-spin text-white/65 mx-auto" /></div>
             ) : schedules.length === 0 ? (
               <div className="rounded-2xl py-14 text-center ds-card">
                 <PoundSterling className="w-8 h-8 text-white/10 mx-auto mb-3" />
-                <p className="text-white/30 text-sm">No rent schedules for this room.</p>
-                <p className="text-white/20 text-xs mt-1">Create one from Management → Rent Collection.</p>
-                <button onClick={() => navigate("/admin/management")} className="mt-4 px-4 py-2 rounded-xl text-sm text-white/40 hover:text-white hover:bg-white/5 transition-colors" style={{ border: "1px solid var(--border-subtle)" }}>
+                <p className="text-white/65 text-sm">No rent schedules for this room.</p>
+                <p className="text-white/65 text-xs mt-1">Create one from Management → Rent Collection.</p>
+                <button onClick={() => navigate("/admin/management")} className="mt-4 px-4 py-2 rounded-xl text-sm text-white/70 hover:text-white hover:bg-white/5 transition-colors" style={{ border: "1px solid var(--border-subtle)" }}>
                   Go to Management
                 </button>
               </div>
@@ -497,22 +497,22 @@ const RoomDetailPage: React.FC = () => {
                   <div key={schedule.id} className="rounded-2xl p-5 ds-card">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
-                        <User className="w-4 h-4 text-white/30" />
+                        <User className="w-4 h-4 text-white/65" />
                         <span className="font-medium text-white">{schedule.tenantName}</span>
-                        <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${schedule.status === "active" ? "text-emerald-400" : "text-white/30"}`} style={{ background: schedule.status === "active" ? "rgba(16,185,129,0.1)" : "var(--surface-3)" }}>
+                        <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${schedule.status === "active" ? "text-emerald-400" : "text-white/65"}`} style={{ background: schedule.status === "active" ? "rgba(16,185,129,0.1)" : "var(--surface-3)" }}>
                           {schedule.status}
                         </span>
                       </div>
                       <span className="text-base font-semibold text-white">{formatPrice(schedule.monthlyRent)}/mo</span>
                     </div>
-                    <p className="text-xs text-white/30 mb-4">Due day: {schedule.dueDay} · Since: {formatDate(schedule.startDate)}</p>
+                    <p className="text-xs text-white/65 mb-4">Due day: {schedule.dueDay} · Since: {formatDate(schedule.startDate)}</p>
                     {schedule.paymentHistory.length > 0 && (
                       <div className="rounded-xl overflow-hidden mb-4" style={{ border: "1px solid var(--border-subtle)" }}>
                         <table className="w-full text-sm">
                           <thead style={{ background: "var(--surface-3)" }}>
                             <tr>
                               {["Date", "Amount", "Status"].map((h) => (
-                                <th key={h} className="text-left px-3 py-2 text-xs font-medium text-white/30">{h}</th>
+                                <th key={h} className="text-left px-3 py-2 text-xs font-medium text-white/65">{h}</th>
                               ))}
                             </tr>
                           </thead>
@@ -549,37 +549,37 @@ const RoomDetailPage: React.FC = () => {
           <TabsContent value="documents" className="space-y-4">
             <label className="cursor-pointer block">
               <input type="file" className="hidden" onChange={handleDocUpload} disabled={uploadingDoc} accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png,.webp" />
-              <div className={`flex items-center justify-center gap-2 px-4 py-5 border border-dashed rounded-2xl text-sm font-medium transition-all ${uploadingDoc ? "border-white/10 text-white/20" : "border-white/15 text-white/40 hover:border-white/30 hover:text-white/60"}`}>
+              <div className={`flex items-center justify-center gap-2 px-4 py-5 border border-dashed rounded-2xl text-sm font-medium transition-all ${uploadingDoc ? "border-white/10 text-white/65" : "border-white/15 text-white/70 hover:border-white/30 hover:text-white/60"}`}>
                 {uploadingDoc ? <><Loader2 className="w-4 h-4 animate-spin" /> Uploading document…</> : <><Upload className="w-4 h-4" /> Upload Document (PDF, DOC, XLS, Images)</>}
               </div>
             </label>
 
             {loadingDocs ? (
-              <div className="text-center py-8"><Loader2 className="w-6 h-6 animate-spin text-white/20 mx-auto" /></div>
+              <div className="text-center py-8"><Loader2 className="w-6 h-6 animate-spin text-white/65 mx-auto" /></div>
             ) : documents.length === 0 ? (
               <div className="rounded-2xl py-14 text-center ds-card">
                 <FileText className="w-8 h-8 text-white/10 mx-auto mb-3" />
-                <p className="text-white/30 text-sm">No documents uploaded for this room.</p>
+                <p className="text-white/65 text-sm">No documents uploaded for this room.</p>
               </div>
             ) : (
               <div className="space-y-2">
                 {documents.map((doc) => (
                   <div key={doc.id} className="flex items-center gap-4 p-4 rounded-2xl ds-card ds-card-hover transition-all">
                     <div className="p-2.5 rounded-xl flex-shrink-0" style={{ background: "var(--surface-3)" }}>
-                      <FileText className="w-4 h-4 text-white/40" />
+                      <FileText className="w-4 h-4 text-white/70" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <h4 className="text-sm font-medium text-white truncate">{doc.name}</h4>
-                      <p className="text-xs text-white/30 mt-0.5">
+                      <p className="text-xs text-white/65 mt-0.5">
                         Uploaded {formatDate(doc.uploadDate)} · <span className="capitalize">{doc.type}</span>
                       </p>
                     </div>
                     <div className="flex items-center gap-2 flex-shrink-0">
-                      <a href={doc.fileUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-white/40 hover:text-white font-medium transition-colors px-3 py-1.5 rounded-lg hover:bg-white/5">
+                      <a href={doc.fileUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-white/70 hover:text-white font-medium transition-colors px-3 py-1.5 rounded-lg hover:bg-white/5">
                         View
                       </a>
                       <button onClick={() => handleDeleteDoc(doc.id)} disabled={deletingDocId === doc.id}
-                        className="p-1.5 rounded-lg text-white/20 hover:text-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-30" aria-label="Delete document">
+                        className="p-1.5 rounded-lg text-white/65 hover:text-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-30" aria-label="Delete document">
                         {deletingDocId === doc.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                       </button>
                     </div>

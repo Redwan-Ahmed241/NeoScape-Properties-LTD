@@ -20,7 +20,7 @@ const heroItem: Variants = {
 function StepItem({ number, text, active = false }: { number: number; text: string; active?: boolean }) {
     return (
         <div className={`flex items-center gap-3 rounded-2xl px-4 py-3 transition-all duration-300 ${active ? "bg-white text-black border border-white" : "bg-[#1A1A1A] text-white"}`}>
-            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${active ? "bg-black text-white" : "bg-white/10 text-white/40"}`}>
+            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${active ? "bg-black text-white" : "bg-white/10 text-white/70"}`}>
                 {active ? <Check className="h-3 w-3" strokeWidth={3} /> : number}
             </span>
             <span className="text-sm font-medium">{text}</span>
@@ -152,7 +152,7 @@ const ResetPasswordPage: React.FC = () => {
                 <motion.div className="w-full max-w-xl space-y-8 lg:space-y-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, ease: "easeOut" }}>
                     <div className="space-y-1.5">
                         <h2 className="text-3xl font-medium tracking-tight text-white">Set New Password</h2>
-                        <p className="text-sm text-white/40">Enter and confirm your new password below.</p>
+                        <p className="text-sm text-white/70">Enter and confirm your new password below.</p>
                     </div>
 
                     {linkStatus === "verifying" && (
@@ -204,7 +204,7 @@ const ResetPasswordPage: React.FC = () => {
                             </div>
                             <div>
                                 <p className="text-white font-medium">Password updated</p>
-                                <p className="text-sm text-white/40 mt-1">Redirecting you to sign in…</p>
+                                <p className="text-sm text-white/70 mt-1">Redirecting you to sign in…</p>
                             </div>
                         </div>
                     ) : (
@@ -221,13 +221,13 @@ const ResetPasswordPage: React.FC = () => {
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
                                         autoComplete="new-password"
-                                        className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all duration-200"
+                                        className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all duration-200"
                                     />
-                                    <button type="button" onClick={() => setShowPassword(v => !v)} className="absolute inset-y-0 right-3 flex items-center text-white/40 hover:text-white/70 transition-colors" aria-label="Toggle password">
+                                    <button type="button" onClick={() => setShowPassword(v => !v)} className="absolute inset-y-0 right-3 flex items-center text-white/70 hover:text-white/70 transition-colors" aria-label="Toggle password">
                                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                                     </button>
                                 </div>
-                                <p className="text-xs text-white/30 pl-1">Requires at least 8 characters.</p>
+                                <p className="text-xs text-white/65 pl-1">Requires at least 8 characters.</p>
                             </div>
 
                             {/* Confirm password */}
@@ -242,9 +242,9 @@ const ResetPasswordPage: React.FC = () => {
                                         value={confirm}
                                         onChange={(e) => setConfirm(e.target.value)}
                                         autoComplete="new-password"
-                                        className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all duration-200"
+                                        className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all duration-200"
                                     />
-                                    <button type="button" onClick={() => setShowConfirm(v => !v)} className="absolute inset-y-0 right-3 flex items-center text-white/40 hover:text-white/70 transition-colors" aria-label="Toggle confirm password">
+                                    <button type="button" onClick={() => setShowConfirm(v => !v)} className="absolute inset-y-0 right-3 flex items-center text-white/70 hover:text-white/70 transition-colors" aria-label="Toggle confirm password">
                                         {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                                     </button>
                                 </div>

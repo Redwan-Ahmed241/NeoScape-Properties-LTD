@@ -206,9 +206,9 @@ function RoomCard({
             loading="lazy"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center text-white/20">
+          <div className="flex h-full w-full flex-col items-center justify-center text-white/65">
             <Building2 className="h-10 w-10 stroke-[1.5]" />
-            <span className="mt-2 text-xs font-medium text-white/30">No Image Available</span>
+            <span className="mt-2 text-xs font-medium text-white/65">No Image Available</span>
           </div>
         )}
 
@@ -220,8 +220,8 @@ function RoomCard({
           <span
             className="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase backdrop-blur-md"
             style={{
-              background: room.available ? "rgba(16,185,129,0.85)" : "rgba(239,68,68,0.75)",
-              color: "#ffffff",
+              background: room.available ? "rgba(16,185,129,0.92)" : "rgba(185,28,28,0.92)",
+              color: room.available ? "#052e16" : "#ffffff",
               boxShadow: room.available ? "0 2px 10px rgba(16,185,129,0.3)" : "none",
             }}
           >
@@ -280,12 +280,12 @@ function RoomCard({
           </h4>
           <span className="font-bold text-base text-emerald-400 flex-none">
             £{room.price ? room.price.toLocaleString() : "0"}
-            <span className="text-white/40 text-xs font-normal">/mo</span>
+            <span className="text-white/65 text-xs font-normal">/mo</span>
           </span>
         </div>
 
         {/* Specs row */}
-        <div className="flex items-center gap-3 text-xs text-white/50">
+        <div className="flex items-center gap-3 text-xs text-white/70">
           {room.maxGuests > 0 && (
             <span>
               <b className="text-white/80">{room.maxGuests}</b> max guests
@@ -303,12 +303,12 @@ function RoomCard({
         {room.amenities && room.amenities.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-1">
             {room.amenities.slice(0, 3).map((a) => (
-              <span key={a} className="text-[10px] text-white/40 bg-white/5 border border-white/[0.06] px-2 py-0.5 rounded">
+              <span key={a} className="text-[10px] text-white/70 bg-white/5 border border-white/[0.06] px-2 py-0.5 rounded">
                 {a}
               </span>
             ))}
             {room.amenities.length > 3 && (
-              <span className="text-[10px] text-white/30 px-1 py-0.5">
+              <span className="text-[10px] text-white/65 px-1 py-0.5">
                 +{room.amenities.length - 3}
               </span>
             )}
@@ -317,7 +317,7 @@ function RoomCard({
 
         {/* Apply / Enquire Button */}
         <div className="mt-3 pt-3 border-t border-white/[0.06] flex items-center justify-between">
-          <span className="text-[11px] text-white/40">
+          <span className="text-[11px] text-white/65">
             {room.location}
           </span>
           <button
@@ -543,7 +543,7 @@ export default function LandingPage() {
               style={{
                 border: "none",
                 background: "#10b981",
-                color: "#fff",
+                color: "#052e16",
                 borderRadius: 999,
                 padding: "9px 18px",
                 fontWeight: 700,
@@ -719,7 +719,7 @@ export default function LandingPage() {
                   whiteSpace: "nowrap",
                   textDecoration: "none",
                   background: "#10b981",
-                  color: "#fff",
+                  color: "#052e16",
                   borderRadius: 999,
                   padding: "17px 30px",
                   fontWeight: 700,
@@ -774,7 +774,7 @@ export default function LandingPage() {
               >
                 {propertyGroups.length || "—"}
               </span>
-              <span style={{ color: "rgba(244,239,230,0.45)", fontSize: 13 }}>
+              <span style={{ color: "rgba(244,239,230,0.72)", fontSize: 13 }}>
                 apartments
               </span>
             </div>
@@ -790,7 +790,7 @@ export default function LandingPage() {
               >
                 {totalRoomsCount || "—"}
               </span>
-              <span style={{ color: "rgba(244,239,230,0.45)", fontSize: 13 }}>
+              <span style={{ color: "rgba(244,239,230,0.72)", fontSize: 13 }}>
                 rooms total
               </span>
             </div>
@@ -806,7 +806,7 @@ export default function LandingPage() {
               >
                 24/7
               </span>
-              <span style={{ color: "rgba(244,239,230,0.45)", fontSize: 13 }}>
+              <span style={{ color: "rgba(244,239,230,0.72)", fontSize: 13 }}>
                 tenant support
               </span>
             </div>
@@ -837,7 +837,7 @@ export default function LandingPage() {
               fontFamily: "'IBM Plex Mono', monospace",
               fontSize: "11.5px",
               letterSpacing: ".14em",
-              color: "rgba(244,239,230,0.3)",
+              color: "rgba(244,239,230,0.68)",
               paddingTop: 10,
             }}
           >
@@ -875,7 +875,7 @@ export default function LandingPage() {
               fontFamily: "'IBM Plex Mono', monospace",
               fontSize: "11.5px",
               letterSpacing: ".14em",
-              color: "rgba(244,239,230,0.35)",
+              color: "rgba(244,239,230,0.68)",
               marginBottom: 26,
             }}
           >
@@ -887,7 +887,7 @@ export default function LandingPage() {
               style={{
                 fontFamily: "'IBM Plex Mono', monospace",
                 fontSize: "12.5px",
-                color: "rgba(244,239,230,0.3)",
+                color: "rgba(244,239,230,0.68)",
                 flex: "none",
                 minWidth: 28,
               }}
@@ -911,13 +911,13 @@ export default function LandingPage() {
                   fontStyle: "italic",
                   fontWeight: 400,
                   fontSize: "clamp(16px, 2vw, 24px)",
-                  color: "rgba(244,239,230,0.5)",
+                  color: "rgba(244,239,230,0.72)",
                 }}
               >
                 apartments & rooms
               </em>
             </span>
-            <span className="hidden md:flex items-center gap-3 text-white/45 text-sm flex-none max-w-[300px]">
+            <span className="hidden md:flex items-center gap-3 text-white/70 text-sm flex-none max-w-[300px]">
               <span>Grouped by apartment location with real photos and prices.</span>
               <span className="neo-action-arrow text-lg">→</span>
             </span>
@@ -928,7 +928,7 @@ export default function LandingPage() {
               style={{
                 fontFamily: "'IBM Plex Mono', monospace",
                 fontSize: "12.5px",
-                color: "rgba(244,239,230,0.3)",
+                color: "rgba(244,239,230,0.68)",
                 flex: "none",
                 minWidth: 28,
               }}
@@ -952,13 +952,13 @@ export default function LandingPage() {
                   fontStyle: "italic",
                   fontWeight: 400,
                   fontSize: "clamp(16px, 2vw, 24px)",
-                  color: "rgba(244,239,230,0.5)",
+                  color: "rgba(244,239,230,0.72)",
                 }}
               >
                 in minutes
               </em>
             </span>
-            <span className="hidden md:flex items-center gap-3 text-white/45 text-sm flex-none max-w-[300px]">
+            <span className="hidden md:flex items-center gap-3 text-white/70 text-sm flex-none max-w-[300px]">
               <span>Digital applications, document submission, fast approvals.</span>
               <span className="neo-action-arrow text-lg">→</span>
             </span>
@@ -969,7 +969,7 @@ export default function LandingPage() {
               style={{
                 fontFamily: "'IBM Plex Mono', monospace",
                 fontSize: "12.5px",
-                color: "rgba(244,239,230,0.3)",
+                color: "rgba(244,239,230,0.68)",
                 flex: "none",
                 minWidth: 28,
               }}
@@ -993,13 +993,13 @@ export default function LandingPage() {
                   fontStyle: "italic",
                   fontWeight: 400,
                   fontSize: "clamp(16px, 2vw, 24px)",
-                  color: "rgba(244,239,230,0.5)",
+                  color: "rgba(244,239,230,0.72)",
                 }}
               >
                 hassle-free
               </em>
             </span>
-            <span className="hidden md:flex items-center gap-3 text-white/45 text-sm flex-none max-w-[300px]">
+            <span className="hidden md:flex items-center gap-3 text-white/70 text-sm flex-none max-w-[300px]">
               <span>Digital agreements, inventory checklists, and support.</span>
               <span className="neo-action-arrow text-lg">→</span>
             </span>
@@ -1049,7 +1049,7 @@ export default function LandingPage() {
               fontFamily: "'IBM Plex Mono', monospace",
               fontSize: "11.5px",
               letterSpacing: ".14em",
-              color: "rgba(244,239,230,0.3)",
+              color: "rgba(244,239,230,0.68)",
               marginBottom: 14,
             }}
           >
@@ -1080,12 +1080,12 @@ export default function LandingPage() {
         <p
           style={{
             margin: "0 0 26px",
-            color: "rgba(244,239,230,0.55)",
+            color: "rgba(244,239,230,0.75)",
             maxWidth: "56ch",
           }}
         >
           Select an apartment to explore its available rooms and amenities.{" "}
-          <span style={{ color: "rgba(244,239,230,0.35)" }}>
+          <span style={{ color: "rgba(244,239,230,0.68)" }}>
             {totalAvailableRoomsCount} of {totalRoomsCount} rooms available across {propertyGroups.length} properties.
           </span>
         </p>
@@ -1113,7 +1113,7 @@ export default function LandingPage() {
                   fontWeight: 600,
                   border: "none",
                   background: filter === f ? "#10b981" : "transparent",
-                  color: filter === f ? "#fff" : "rgba(244,239,230,0.45)",
+                  color: filter === f ? "#052e16" : "rgba(244,239,230,0.72)",
                 }}
               >
                 {f.charAt(0).toUpperCase() + f.slice(1)}
@@ -1136,19 +1136,19 @@ export default function LandingPage() {
                   </option>
                 ))}
               </select>
-              <ChevronDown className="w-3.5 h-3.5 text-white/40 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <ChevronDown className="w-3.5 h-3.5 text-white/70 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           )}
         </div>
 
         {/* Loading State */}
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-20 text-white/40 space-y-3">
+          <div className="flex flex-col items-center justify-center py-20 text-white/70 space-y-3">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-400" />
             <p className="text-xs">Loading apartments and rooms…</p>
           </div>
         ) : filteredGroups.length === 0 ? (
-          <div className="text-center py-20 text-white/30 rounded-2xl border border-white/5 bg-white/[0.01]">
+          <div className="text-center py-20 text-white/65 rounded-2xl border border-white/5 bg-white/[0.01]">
             No apartments or rooms match your filter.
           </div>
         ) : (
@@ -1171,7 +1171,7 @@ export default function LandingPage() {
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-white/20">
+                        <div className="w-full h-full flex items-center justify-center text-white/65">
                           <Building2 className="w-8 h-8 stroke-[1.5]" />
                         </div>
                       )}
@@ -1184,7 +1184,7 @@ export default function LandingPage() {
                           {property.rooms.length} Rooms
                         </span>
                         {property.roomTypes && property.roomTypes.length > 0 && (
-                          <span className="text-[10px] uppercase font-semibold text-white/40">
+                          <span className="text-[10px] uppercase font-semibold text-white/70">
                             {property.roomTypes.join(" • ")}
                           </span>
                         )}
@@ -1219,12 +1219,12 @@ export default function LandingPage() {
 
                 {/* Rooms Grid inside Apartment */}
                 <div className="mt-6">
-                  <div className="text-xs font-semibold text-white/30 uppercase tracking-wider mb-4">
+                  <div className="text-xs font-semibold text-white/65 uppercase tracking-wider mb-4">
                     Rooms inside {property.name} ({property.rooms.length})
                   </div>
 
                   {property.rooms.length === 0 ? (
-                    <div className="text-sm text-white/30 py-6 italic">
+                    <div className="text-sm text-white/65 py-6 italic">
                       No rooms currently listed under this criteria.
                     </div>
                   ) : (
@@ -1316,7 +1316,7 @@ export default function LandingPage() {
                 <h3 style={{ margin: "0 0 10px", fontSize: 20, fontWeight: 700 }}>
                   {feat.title}
                 </h3>
-                <p style={{ margin: 0, color: "rgba(244,239,230,0.5)", fontSize: "14.5px", lineHeight: 1.6 }}>
+                <p style={{ margin: 0, color: "rgba(244,239,230,0.72)", fontSize: "14.5px", lineHeight: 1.6 }}>
                   {feat.desc}
                 </p>
               </div>
@@ -1343,7 +1343,7 @@ export default function LandingPage() {
                 fontFamily: "'IBM Plex Mono', monospace",
                 fontSize: "11.5px",
                 letterSpacing: ".14em",
-                color: "rgba(244,239,230,0.3)",
+                color: "rgba(244,239,230,0.68)",
                 marginBottom: 14,
               }}
             >
@@ -1392,7 +1392,7 @@ export default function LandingPage() {
         style={{
           background: "#060606",
           borderTop: "1px solid rgba(255,255,255,0.06)",
-          color: "rgba(244,239,230,0.5)",
+          color: "rgba(244,239,230,0.72)",
         }}
       >
         <div
@@ -1420,7 +1420,7 @@ export default function LandingPage() {
                   fontFamily: "'IBM Plex Mono', monospace",
                   fontSize: "11.5px",
                   letterSpacing: ".14em",
-                  color: "rgba(244,239,230,0.3)",
+                  color: "rgba(244,239,230,0.68)",
                 }}
               >
                 QUICK LINKS
@@ -1438,7 +1438,7 @@ export default function LandingPage() {
                       key={link.label}
                       href={link.href}
                       className="hover:text-white transition-colors"
-                      style={{ textDecoration: "none", color: "rgba(244,239,230,0.5)", fontSize: "14px" }}
+                      style={{ textDecoration: "none", color: "rgba(244,239,230,0.72)", fontSize: "14px" }}
                     >
                       {link.label}
                     </a>
@@ -1447,7 +1447,7 @@ export default function LandingPage() {
                       key={link.label}
                       onClick={() => navigate(link.to!)}
                       className="hover:text-white transition-colors cursor-pointer text-left"
-                      style={{ background: "none", border: "none", padding: 0, color: "rgba(244,239,230,0.5)", fontSize: "14px" }}
+                      style={{ background: "none", border: "none", padding: 0, color: "rgba(244,239,230,0.72)", fontSize: "14px" }}
                     >
                       {link.label}
                     </button>
@@ -1463,7 +1463,7 @@ export default function LandingPage() {
                   fontFamily: "'IBM Plex Mono', monospace",
                   fontSize: "11.5px",
                   letterSpacing: ".14em",
-                  color: "rgba(244,239,230,0.3)",
+                  color: "rgba(244,239,230,0.68)",
                 }}
               >
                 GET IN TOUCH
@@ -1477,7 +1477,7 @@ export default function LandingPage() {
                 className="mt-4 hover:opacity-90 transition-opacity cursor-pointer shadow-lg shadow-emerald-500/20"
                 style={{
                   background: "#10b981",
-                  color: "#fff",
+                  color: "#052e16",
                   border: "none",
                   borderRadius: 999,
                   padding: "10px 22px",
@@ -1501,10 +1501,11 @@ export default function LandingPage() {
               gap: 16,
             }}
           >
-            <span style={{ fontSize: "12.5px", color: "rgba(244,239,230,0.25)" }}>
+            <span style={{ fontSize: "12.5px", color: "rgba(244,239,230,0.65)" }}>
               © {new Date().getFullYear()} NeoScape Properties. All rights reserved.
             </span>
             <span
+              aria-hidden="true"
               style={{
                 fontFamily: "'IBM Plex Mono', monospace",
                 fontSize: "clamp(40px, 8vw, 90px)",

@@ -45,7 +45,7 @@ export default function TenantDocumentsPage() {
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center space-y-3">
           <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-white/40 mx-auto" />
-          <p className="text-sm text-white/40">Loading documents…</p>
+          <p className="text-sm text-white/70">Loading documents…</p>
         </div>
       </div>
     );
@@ -57,7 +57,7 @@ export default function TenantDocumentsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-white">Your Documents</h1>
-          <p className="text-white/40 text-sm mt-1">
+          <p className="text-white/70 text-sm mt-1">
             Upload and view your tenancy documents, proof of ID, and address.
           </p>
         </div>
@@ -84,7 +84,7 @@ export default function TenantDocumentsPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-white/40 mb-1">Document Name *</label>
+              <label className="block text-xs font-medium text-white/70 mb-1">Document Name *</label>
               <input
                 type="text"
                 value={form.name}
@@ -94,7 +94,7 @@ export default function TenantDocumentsPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-white/40 mb-1">Document Type</label>
+              <label className="block text-xs font-medium text-white/70 mb-1">Document Type</label>
               <select
                 value={form.type}
                 onChange={(e) => setForm({ ...form, type: e.target.value })}
@@ -110,7 +110,7 @@ export default function TenantDocumentsPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-white/40 mb-1">Description (Optional)</label>
+            <label className="block text-xs font-medium text-white/70 mb-1">Description (Optional)</label>
             <input
               type="text"
               value={form.description}
@@ -121,7 +121,7 @@ export default function TenantDocumentsPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-white/40 mb-1">Select File *</label>
+            <label className="block text-xs font-medium text-white/70 mb-1">Select File *</label>
             <input
               type="file"
               onChange={(e) => setFile(e.target.files?.[0] || null)}
@@ -156,7 +156,7 @@ export default function TenantDocumentsPage() {
         >
           <FileText className="w-10 h-10 text-white/10 mx-auto mb-3" />
           <h3 className="text-base font-medium text-white/60">No Documents Uploaded</h3>
-          <p className="text-sm text-white/30 mt-1 max-w-sm mx-auto">
+          <p className="text-sm text-white/65 mt-1 max-w-sm mx-auto">
             Upload your ID, proof of address, or other tenancy files to keep them organized.
           </p>
         </div>
@@ -186,7 +186,7 @@ export default function TenantDocumentsPage() {
                   </div>
 
                   <h4 className="text-sm font-semibold text-white truncate">{doc.name}</h4>
-                  <p className="text-xs text-white/40 capitalize mt-0.5">{doc.type.replace("_", " ")}</p>
+                  <p className="text-xs text-white/70 capitalize mt-0.5">{doc.type.replace("_", " ")}</p>
 
                   {doc.description && (
                     <p className="text-xs text-white/50 mt-2 line-clamp-2">{doc.description}</p>
@@ -194,14 +194,14 @@ export default function TenantDocumentsPage() {
 
                   {doc.admin_notes && (
                     <div className="mt-3 p-2.5 rounded-lg bg-white/[0.03] border border-white/5">
-                      <p className="text-[11px] font-medium text-white/40">Admin Note:</p>
+                      <p className="text-[11px] font-medium text-white/70">Admin Note:</p>
                       <p className="text-xs text-white/70 mt-0.5">{doc.admin_notes}</p>
                     </div>
                   )}
                 </div>
 
                 <div className="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-xs">
-                  <span className="text-white/30">
+                  <span className="text-white/65">
                     {doc.uploaded_at ? new Date(doc.uploaded_at).toLocaleDateString("en-GB") : ""}
                   </span>
                   {doc.file_url && (

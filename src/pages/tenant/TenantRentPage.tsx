@@ -68,7 +68,7 @@ export default function TenantRentPage() {
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center space-y-3">
           <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-white/40 mx-auto" />
-          <p className="text-sm text-white/40">Loading rent details…</p>
+          <p className="text-sm text-white/70">Loading rent details…</p>
         </div>
       </div>
     );
@@ -82,7 +82,7 @@ export default function TenantRentPage() {
       {/* Header */}
       <div>
         <h1 className="text-2xl font-semibold text-white">Rent & Payments</h1>
-        <p className="text-white/40 text-sm mt-1">
+        <p className="text-white/70 text-sm mt-1">
           Manage your rent schedules, payment history, and make payments.
         </p>
       </div>
@@ -111,31 +111,31 @@ export default function TenantRentPage() {
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
             <div>
-              <span className="text-xs text-white/40 uppercase tracking-wider font-semibold">Active Schedule</span>
+              <span className="text-xs text-white/70 uppercase tracking-wider font-semibold">Active Schedule</span>
               <h2 className="text-xl font-bold text-white mt-1">{activeSchedule.room_name}</h2>
             </div>
             <div className="text-left sm:text-right">
-              <span className="text-xs text-white/40">Monthly Rent</span>
+              <span className="text-xs text-white/70">Monthly Rent</span>
               <p className="text-2xl font-bold text-emerald-400">£{Number(activeSchedule.monthly_rent).toLocaleString()}</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
             <div className="rounded-lg p-3" style={{ background: "rgba(255,255,255,0.03)" }}>
-              <Calendar className="w-4 h-4 text-white/40 mb-1" />
-              <p className="text-xs text-white/40">Due Day</p>
+              <Calendar className="w-4 h-4 text-white/70 mb-1" />
+              <p className="text-xs text-white/70">Due Day</p>
               <p className="text-sm font-medium text-white">{activeSchedule.due_day}th of every month</p>
             </div>
             <div className="rounded-lg p-3" style={{ background: "rgba(255,255,255,0.03)" }}>
-              <Clock className="w-4 h-4 text-white/40 mb-1" />
-              <p className="text-xs text-white/40">Start Date</p>
+              <Clock className="w-4 h-4 text-white/70 mb-1" />
+              <p className="text-xs text-white/70">Start Date</p>
               <p className="text-sm font-medium text-white">
                 {new Date(activeSchedule.start_date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
               </p>
             </div>
             <div className="rounded-lg p-3" style={{ background: "rgba(255,255,255,0.03)" }}>
-              <CreditCard className="w-4 h-4 text-white/40 mb-1" />
-              <p className="text-xs text-white/40">Status</p>
+              <CreditCard className="w-4 h-4 text-white/70 mb-1" />
+              <p className="text-xs text-white/70">Status</p>
               <p className="text-sm font-medium text-emerald-400 capitalize">{activeSchedule.status}</p>
             </div>
           </div>
@@ -147,7 +147,7 @@ export default function TenantRentPage() {
         >
           <CreditCard className="w-10 h-10 text-white/10 mx-auto mb-3" />
           <h3 className="text-base font-medium text-white/60">No Active Rent Schedule</h3>
-          <p className="text-sm text-white/30 mt-1 max-w-sm mx-auto">
+          <p className="text-sm text-white/65 mt-1 max-w-sm mx-auto">
             You don't currently have an active rent schedule set up.
           </p>
         </div>
@@ -183,7 +183,7 @@ export default function TenantRentPage() {
                         Due {new Date(payment.due_date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                       </p>
                       {payment.paid_date && (
-                        <p className="text-xs text-white/40">
+                        <p className="text-xs text-white/70">
                           Paid on {new Date(payment.paid_date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                         </p>
                       )}
@@ -205,7 +205,7 @@ export default function TenantRentPage() {
                       <button
                         onClick={() => handlePayNow(payment.id)}
                         disabled={payingId !== null}
-                        className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-50 shrink-0"
+                        className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#052e16] text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-50 shrink-0"
                       >
                         {payingId === payment.id ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />

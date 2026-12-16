@@ -75,8 +75,8 @@ const VillaListPage: React.FC = () => {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center space-y-3">
-          <Loader2 className="w-8 h-8 animate-spin text-white/30 mx-auto" />
-          <p className="text-white/30 text-sm">Loading properties…</p>
+          <Loader2 className="w-8 h-8 animate-spin text-white/65 mx-auto" />
+          <p className="text-white/65 text-sm">Loading properties…</p>
         </div>
       </div>
     );
@@ -91,7 +91,7 @@ const VillaListPage: React.FC = () => {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-2xl font-semibold text-white tracking-tight">Properties</h1>
-            <p className="text-white/40 text-sm mt-1">
+            <p className="text-white/70 text-sm mt-1">
               {villas.length} {villas.length === 1 ? "property" : "properties"} · {rooms.length} total rooms
             </p>
           </div>
@@ -124,7 +124,7 @@ const VillaListPage: React.FC = () => {
                 onChange={(e) => setNewVillaName(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleAddVilla()}
                 placeholder="e.g. Manchester Villa Block A"
-                className="flex-1 h-10 rounded-xl px-4 text-sm text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all"
+                className="flex-1 h-10 rounded-xl px-4 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all"
                 style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }}
               />
               <button
@@ -149,10 +149,10 @@ const VillaListPage: React.FC = () => {
         {villas.length === 0 ? (
           <div className="text-center py-24">
             <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-4" style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }}>
-              <Home className="w-6 h-6 text-white/20" />
+              <Home className="w-6 h-6 text-white/65" />
             </div>
             <h3 className="text-base font-medium text-white/60 mb-1">No properties yet</h3>
-            <p className="text-white/30 text-sm mb-5">Add your first property to start managing rooms.</p>
+            <p className="text-white/65 text-sm mb-5">Add your first property to start managing rooms.</p>
             <button
               onClick={() => setShowAddVilla(true)}
               className="px-5 py-2.5 rounded-xl bg-white text-black text-sm font-medium hover:bg-white/90 transition-colors"
@@ -190,12 +190,12 @@ const VillaListPage: React.FC = () => {
                   <div className="flex items-start justify-between">
                     <div className="flex-1 min-w-0">
                       <h3 className="font-medium text-white truncate group-hover:text-white/80 transition-colors">{villa.name}</h3>
-                      <div className="flex items-center gap-1.5 mt-1 text-xs text-white/30">
+                      <div className="flex items-center gap-1.5 mt-1 text-xs text-white/65">
                         <MapPin className="w-3 h-3" />
                         <span className="truncate">{villa.name}</span>
                       </div>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-white/20 group-hover:text-white/50 group-hover:translate-x-0.5 transition-all flex-shrink-0 mt-0.5" />
+                    <ChevronRight className="w-4 h-4 text-white/65 group-hover:text-white/50 group-hover:translate-x-0.5 transition-all flex-shrink-0 mt-0.5" />
                   </div>
 
                   <div className="flex items-center gap-2 mt-4">

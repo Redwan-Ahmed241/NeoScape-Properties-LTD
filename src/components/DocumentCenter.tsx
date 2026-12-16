@@ -353,12 +353,12 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
       case "pending":
         return "text-purple-400 bg-purple-500/10 border-purple-500/20";
       default:
-        return "text-white/40 bg-white/5 border-white/10";
+        return "text-white/70 bg-white/5 border-white/10";
     }
   };
 
   const inputCls =
-    "h-10 w-full rounded-xl px-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-white/10 transition-all";
+    "h-10 w-full rounded-xl px-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/10 transition-all";
   const inputStyle = {
     background: "var(--surface-3)",
     border: "1px solid var(--border-subtle)",
@@ -374,7 +374,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
         }}
       >
         <FileText className="w-10 h-10 text-white/10 mx-auto mb-3" />
-        <p className="text-white/40 text-sm">
+        <p className="text-white/70 text-sm">
           Select a property to view the Document Center.
         </p>
       </div>
@@ -396,7 +396,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
           <span className="flex-1">{error}</span>
           <button
             onClick={() => setError(null)}
-            className="text-white/40 hover:text-white/80 transition-colors"
+            className="text-white/70 hover:text-white/80 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -473,7 +473,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
             }}
           >
             <p className={`text-2xl font-bold ${color}`}>{value}</p>
-            <p className="text-xs text-white/30 mt-1">{label}</p>
+            <p className="text-xs text-white/65 mt-1">{label}</p>
           </div>
         ))}
       </div>
@@ -526,7 +526,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
         >
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-medium text-white flex items-center gap-2">
-              <FileText className="w-4 h-4 text-white/40" />
+              <FileText className="w-4 h-4 text-white/70" />
               {editingDoc ? `Edit: ${editingDoc.name}` : "Add New Document"}
             </h3>
             <button
@@ -535,7 +535,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
                 setEditingDoc(null);
                 resetForm();
               }}
-              className="text-white/40 hover:text-white"
+              className="text-white/70 hover:text-white"
             >
               <X className="w-4 h-4" />
             </button>
@@ -543,7 +543,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <Label className="text-xs text-white/40 block mb-1.5">
+              <Label className="text-xs text-white/70 block mb-1.5">
                 Document Name *
               </Label>
               <Input
@@ -555,7 +555,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
               />
             </div>
             <div>
-              <Label className="text-xs text-white/40 block mb-1.5">
+              <Label className="text-xs text-white/70 block mb-1.5">
                 Document Type
               </Label>
               <select
@@ -576,7 +576,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Document Link Context */}
             <div>
-              <Label className="text-xs text-white/40 block mb-1.5">
+              <Label className="text-xs text-white/70 block mb-1.5">
                 Link Scope
               </Label>
               <div className="grid grid-cols-3 gap-2 bg-white/5 p-1 rounded-xl border border-white/[0.05]">
@@ -620,7 +620,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
             <div>
               {form.linkType === "room" && (
                 <>
-                  <Label className="text-xs text-white/40 block mb-1.5">
+                  <Label className="text-xs text-white/70 block mb-1.5">
                     Select Room *
                   </Label>
                   <select
@@ -642,7 +642,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
               )}
               {form.linkType === "tenant" && (
                 <>
-                  <Label className="text-xs text-white/40 block mb-1.5">
+                  <Label className="text-xs text-white/70 block mb-1.5">
                     Select Active Assignment *
                   </Label>
                   <select
@@ -667,7 +667,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
                 </>
               )}
               {form.linkType === "property" && (
-                <div className="flex items-center gap-2 pt-6 text-xs text-white/35">
+                <div className="flex items-center gap-2 pt-6 text-xs text-white/65">
                   <Info className="w-4 h-4 shrink-0" />
                   <span>
                     This document will apply to the entire property general
@@ -679,12 +679,12 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
           </div>
 
           <div>
-            <Label className="text-xs text-white/40 block mb-1.5">
+            <Label className="text-xs text-white/70 block mb-1.5">
               Description
             </Label>
             <Textarea
               rows={2}
-              className="w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-white/10 transition-all resize-none"
+              className="w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/10 transition-all resize-none"
               style={inputStyle}
               value={form.description}
               onChange={(e) =>
@@ -697,7 +697,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
           {/* Upload System - Unified & Fixed */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-white/[0.05] pt-4">
             <div>
-              <Label className="text-xs text-white/40 block mb-1.5">
+              <Label className="text-xs text-white/70 block mb-1.5">
                 File URL (Optional if uploading file)
               </Label>
               <Input
@@ -709,7 +709,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
               />
             </div>
             <div>
-              <Label className="text-xs text-white/40 block mb-1.5">
+              <Label className="text-xs text-white/70 block mb-1.5">
                 Or Choose File from Device
               </Label>
               <div className="flex items-center gap-2">
@@ -734,7 +734,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
                   </button>
                 )}
               </div>
-              <p className="text-[10px] text-white/20 mt-1">
+              <p className="text-[10px] text-white/65 mt-1">
                 Uploading auto-populates the File URL.
               </p>
             </div>
@@ -742,7 +742,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-white/[0.05] pt-4">
             <div>
-              <Label className="text-xs text-white/40 block mb-1.5">
+              <Label className="text-xs text-white/70 block mb-1.5">
                 Expiry Date
               </Label>
               <Input
@@ -756,7 +756,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
               />
             </div>
             <div>
-              <Label className="text-xs text-white/40 block mb-1.5">
+              <Label className="text-xs text-white/70 block mb-1.5">
                 Renewal Date
               </Label>
               <Input
@@ -770,7 +770,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
               />
             </div>
             <div>
-              <Label className="text-xs text-white/40 block mb-1.5">
+              <Label className="text-xs text-white/70 block mb-1.5">
                 Reminder Window (Days)
               </Label>
               <Input
@@ -787,12 +787,12 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
           </div>
 
           <div>
-            <Label className="text-xs text-white/40 block mb-1.5">
+            <Label className="text-xs text-white/70 block mb-1.5">
               Additional Notes
             </Label>
             <Textarea
               rows={2}
-              className="w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-white/10 transition-all resize-none"
+              className="w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/10 transition-all resize-none"
               style={inputStyle}
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
@@ -821,7 +821,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
                 setEditingDoc(null);
                 resetForm();
               }}
-              className="px-4 py-2.5 rounded-xl text-xs font-semibold text-white/40 hover:text-white hover:bg-white/5 transition-colors"
+              className="px-4 py-2.5 rounded-xl text-xs font-semibold text-white/70 hover:text-white hover:bg-white/5 transition-colors"
             >
               Cancel
             </button>
@@ -845,14 +845,14 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
                   setReviewingDoc(null);
                   setReviewNotes("");
                 }}
-                className="text-white/40 hover:text-white"
+                className="text-white/70 hover:text-white"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="bg-white/5 rounded-xl p-3 border border-white/[0.05] space-y-1 text-xs">
-              <p className="text-white/40">
+              <p className="text-white/70">
                 Tenant:{" "}
                 <span className="text-white font-medium">
                   {getTenantPrimaryLabel(
@@ -861,13 +861,13 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
                   ) || reviewingDoc.tenantUsername}
                 </span>
               </p>
-              <p className="text-white/40">
+              <p className="text-white/70">
                 Document Name:{" "}
                 <span className="text-white font-medium">
                   {reviewingDoc.name}
                 </span>
               </p>
-              <p className="text-white/40">
+              <p className="text-white/70">
                 Description:{" "}
                 <span className="text-white">
                   {reviewingDoc.description || "No description provided."}
@@ -886,7 +886,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
             </div>
 
             <div>
-              <Label className="text-xs text-white/40 block mb-1.5">
+              <Label className="text-xs text-white/70 block mb-1.5">
                 Review Notes / Admin Notes
               </Label>
               <Textarea
@@ -929,7 +929,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
       {/* Main List */}
       {loading ? (
         <div className="text-center py-10">
-          <Loader2 className="w-6 h-6 animate-spin text-white/20 mx-auto" />
+          <Loader2 className="w-6 h-6 animate-spin text-white/65 mx-auto" />
         </div>
       ) : filteredDocs.length === 0 ? (
         <div
@@ -940,7 +940,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
           }}
         >
           <FileText className="w-10 h-10 text-white/10 mx-auto mb-3" />
-          <p className="text-white/40 text-sm">
+          <p className="text-white/70 text-sm">
             No documents found matching this filter.
           </p>
         </div>
@@ -976,7 +976,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
                     {doc.tenantId ? (
                       <User className="w-4 h-4 text-purple-400" />
                     ) : (
-                      <FileText className="w-4 h-4 text-white/40" />
+                      <FileText className="w-4 h-4 text-white/70" />
                     )}
                   </div>
                   <div className="min-w-0">
@@ -989,12 +989,12 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
                       >
                         {doc.status}
                       </span>
-                      <span className="px-1.5 py-0.5 rounded-md text-[9px] font-medium bg-white/5 border border-white/10 text-white/40">
+                      <span className="px-1.5 py-0.5 rounded-md text-[9px] font-medium bg-white/5 border border-white/10 text-white/70">
                         {scopeLabel}
                       </span>
                     </div>
 
-                    <p className="text-xs text-white/30 flex flex-wrap gap-x-2">
+                    <p className="text-xs text-white/65 flex flex-wrap gap-x-2">
                       <span>
                         Type:{" "}
                         <strong className="text-white/50 font-normal">
@@ -1027,17 +1027,17 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
                     </p>
 
                     {doc.description && (
-                      <p className="text-xs text-white/20 mt-1 max-w-xl line-clamp-1">
+                      <p className="text-xs text-white/65 mt-1 max-w-xl line-clamp-1">
                         {doc.description}
                       </p>
                     )}
 
                     {/* Extra contexts */}
-                    <div className="flex flex-wrap items-center gap-2 mt-1.5 text-[10px] text-white/30">
+                    <div className="flex flex-wrap items-center gap-2 mt-1.5 text-[10px] text-white/65">
                       {doc.roomId && (
                         <span>
                           Room ID:{" "}
-                          <strong className="text-white/40 font-normal">
+                          <strong className="text-white/70 font-normal">
                             {doc.roomId}
                           </strong>
                         </span>
@@ -1045,7 +1045,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
                       {doc.tenantUsername && (
                         <span>
                           Tenant:{" "}
-                          <strong className="text-white/40 font-normal">
+                          <strong className="text-white/70 font-normal">
                             {getTenantPrimaryLabel(
                               doc.tenantUsername,
                               doc.tenantEmail,
@@ -1056,7 +1056,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
                       {doc.uploadedBy && (
                         <span>
                           Uploaded By:{" "}
-                          <strong className="text-white/40 font-normal">
+                          <strong className="text-white/70 font-normal">
                             {doc.uploadedBy}
                           </strong>
                         </span>
@@ -1087,21 +1087,21 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
                     href={doc.fileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-lg text-white/30 hover:text-white hover:bg-white/5 transition-colors"
+                    className="p-2 rounded-lg text-white/65 hover:text-white hover:bg-white/5 transition-colors"
                     title="View/Download"
                   >
                     <Download className="w-4 h-4" />
                   </a>
                   <button
                     onClick={() => openEdit(doc)}
-                    className="p-2 rounded-lg text-white/30 hover:text-white hover:bg-white/5 transition-colors"
+                    className="p-2 rounded-lg text-white/65 hover:text-white hover:bg-white/5 transition-colors"
                     title="Edit"
                   >
                     <Edit className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => handleDelete(doc.id)}
-                    className="p-2 rounded-lg text-white/30 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                    className="p-2 rounded-lg text-white/65 hover:text-red-400 hover:bg-red-500/10 transition-colors"
                     title="Delete"
                   >
                     <Trash2 className="w-4 h-4" />

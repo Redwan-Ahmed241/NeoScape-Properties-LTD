@@ -738,7 +738,7 @@ const RentScheduler: React.FC<RentSchedulerProps> = ({ propertyName = "" }) => {
                     className="pr-10"
                   />
                   <Calendar
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40 pointer-events-auto cursor-pointer hover:text-white/70 transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/70 pointer-events-auto cursor-pointer hover:text-white/70 transition-colors"
                     onClick={() => (document.getElementById("startDate") as HTMLInputElement | null)?.showPicker?.()}
                   />
                 </div>
@@ -770,7 +770,7 @@ const RentScheduler: React.FC<RentSchedulerProps> = ({ propertyName = "" }) => {
                   className="pr-10"
                 />
                 <Calendar
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40 pointer-events-auto cursor-pointer hover:text-white/70 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/70 pointer-events-auto cursor-pointer hover:text-white/70 transition-colors"
                   onClick={() => (document.getElementById("endDate") as HTMLInputElement | null)?.showPicker?.()}
                 />
               </div>
@@ -906,7 +906,7 @@ const RentScheduler: React.FC<RentSchedulerProps> = ({ propertyName = "" }) => {
         <CardContent>
           {filteredSchedules.length === 0 ? (
             <div className="text-center py-8">
-              <Calendar className="w-12 h-12 mx-auto text-white/40 mb-3" />
+              <Calendar className="w-12 h-12 mx-auto text-white/70 mb-3" />
               <p className="text-white/70">
                 {propertyName
                   ? `No rent schedules found for ${propertyName}.`

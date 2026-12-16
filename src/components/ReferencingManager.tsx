@@ -153,7 +153,7 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
             case "decline":
                 return <span className={cls + "bg-red-500/10 text-red-400"}><XCircle className="w-3.5 h-3.5" /> Declined</span>;
             default:
-                return <span className={cls + "bg-white/10 text-white/40"}>Pending Decision</span>;
+                return <span className={cls + "bg-white/10 text-white/70"}>Pending Decision</span>;
         }
     };
 
@@ -164,7 +164,7 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
 
     if (loading) {
         return (
-            <div className="flex flex-col items-center justify-center py-16 text-white/40">
+            <div className="flex flex-col items-center justify-center py-16 text-white/70">
                 <Loader2 className="w-8 h-8 animate-spin mb-3 text-white/60" />
                 <span className="text-sm">Loading referencing applications...</span>
             </div>
@@ -210,7 +210,7 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                 <div className="text-center py-16 border border-dashed border-white/10 rounded-2xl bg-white/[0.01]">
                     <Users className="w-10 h-10 text-white/10 mx-auto mb-3" />
                     <h3 className="text-sm font-medium text-white/60">No referencing applications found</h3>
-                    <p className="text-xs text-white/30 mt-1 max-w-xs mx-auto">
+                    <p className="text-xs text-white/65 mt-1 max-w-xs mx-auto">
                         Invite prospective tenants to fill out the referencing checks.
                     </p>
                 </div>
@@ -218,7 +218,7 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                 <div className="overflow-x-auto rounded-xl border border-white/5" style={{ background: "rgba(255,255,255,0.01)" }}>
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="border-b border-white/5 text-white/40 text-xs font-semibold uppercase">
+                            <tr className="border-b border-white/5 text-white/70 text-xs font-semibold uppercase">
                                 <th className="px-6 py-4">Applicant</th>
                                 <th className="px-6 py-4">Room/Property</th>
                                 <th className="px-6 py-4">Verification Check Status</th>
@@ -231,13 +231,13 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                                 <tr key={app.id} className="hover:bg-white/[0.02] transition-colors">
                                     <td className="px-6 py-4">
                                         <div className="font-semibold text-white">{app.applicant_name}</div>
-                                        <div className="text-xs text-white/40 flex items-center gap-1.5 mt-0.5">
+                                        <div className="text-xs text-white/70 flex items-center gap-1.5 mt-0.5">
                                             <Mail className="w-3 h-3" /> {app.applicant_email}
                                         </div>
                                     </td>
                                     <td className="px-6 py-4">
                                         <div className="font-medium text-white/90">{app.property_name}</div>
-                                        <div className="text-xs text-white/40">{app.property_location}</div>
+                                        <div className="text-xs text-white/70">{app.property_location}</div>
                                     </td>
                                     <td className="px-6 py-4">
                                         {getStatusBadge(app.status)}
@@ -271,7 +271,7 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                         <h3 className="text-lg font-semibold text-white mb-4">Invite Tenant for Referencing</h3>
                         <form onSubmit={handleSendInvite} className="space-y-4">
                             <div>
-                                <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Select Property / Room</label>
+                                <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Select Property / Room</label>
                                 <select
                                     className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus:outline-none"
                                     value={selectedRoomId}
@@ -287,10 +287,10 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                                 </select>
                             </div>
                             <div>
-                                <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Applicant Name</label>
+                                <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Applicant Name</label>
                                 <input
                                     type="text"
-                                    className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder:text-white/20 focus:outline-none"
+                                    className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder:text-white/50 focus:outline-none"
                                     placeholder="Enter applicant name"
                                     value={inviteName}
                                     onChange={(e) => setInviteName(e.target.value)}
@@ -298,10 +298,10 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                                 />
                             </div>
                             <div>
-                                <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Applicant Email</label>
+                                <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Applicant Email</label>
                                 <input
                                     type="email"
-                                    className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder:text-white/20 focus:outline-none"
+                                    className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder:text-white/50 focus:outline-none"
                                     placeholder="applicant@example.com"
                                     value={inviteEmail}
                                     onChange={(e) => setInviteEmail(e.target.value)}
@@ -309,10 +309,10 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                                 />
                             </div>
                             <div>
-                                <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Applicant Phone (Optional)</label>
+                                <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Applicant Phone (Optional)</label>
                                 <input
                                     type="text"
-                                    className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder:text-white/20 focus:outline-none"
+                                    className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder:text-white/50 focus:outline-none"
                                     placeholder="+44 7700 900077"
                                     value={invitePhone}
                                     onChange={(e) => setInvitePhone(e.target.value)}
@@ -345,7 +345,7 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                     <div className="w-full max-w-2xl rounded-2xl p-6 border border-white/10 shadow-2xl relative my-auto md:my-8" style={{ background: "rgba(18,18,18,0.98)" }}>
                         <button
                             onClick={() => setSelectedApp(null)}
-                            className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors"
+                            className="absolute top-4 right-4 text-white/70 hover:text-white transition-colors"
                         >
                             ✕
                         </button>
@@ -355,16 +355,16 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                             {/* Base details */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-xl p-4 bg-white/[0.02] border border-white/5">
                                 <div>
-                                    <div className="text-xs text-white/40 uppercase">Applicant Details</div>
+                                    <div className="text-xs text-white/70 uppercase">Applicant Details</div>
                                     <div className="font-semibold text-white mt-1">{selectedApp.applicant_name}</div>
                                     <div className="text-xs text-white/50">{selectedApp.applicant_email}</div>
                                     <div className="text-xs text-white/50">{selectedApp.applicant_phone || "No phone provided"}</div>
                                 </div>
                                 <div>
-                                    <div className="text-xs text-white/40 uppercase">Property / Room Details</div>
+                                    <div className="text-xs text-white/70 uppercase">Property / Room Details</div>
                                     <div className="font-semibold text-white mt-1">{selectedApp.property_name}</div>
                                     <div className="text-xs text-white/50">{selectedApp.property_location}</div>
-                                    <div className="text-xs text-white/30 mt-1">Invited At: {new Date(selectedApp.created_at).toLocaleDateString()}</div>
+                                    <div className="text-xs text-white/65 mt-1">Invited At: {new Date(selectedApp.created_at).toLocaleDateString()}</div>
                                 </div>
                             </div>
 
@@ -372,24 +372,24 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                             <div>
                                 <h4 className="text-sm font-semibold text-white/60 mb-2 uppercase tracking-wide">Automated Check Report</h4>
                                 {selectedApp.status === "invited" ? (
-                                    <p className="text-xs text-white/30 italic">Tenant has not submitted application yet.</p>
+                                    <p className="text-xs text-white/65 italic">Tenant has not submitted application yet.</p>
                                 ) : (
                                     <div className="space-y-4">
                                         <div className="grid grid-cols-3 gap-3">
                                             <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-center">
-                                                <div className="text-[10px] text-white/40 uppercase font-semibold">Credit Score</div>
+                                                <div className="text-[10px] text-white/70 uppercase font-semibold">Credit Score</div>
                                                 <div className={`text-2xl font-bold mt-1 ${selectedApp.credit_score && selectedApp.credit_score >= 650 ? "text-emerald-400" : selectedApp.credit_score && selectedApp.credit_score >= 550 ? "text-amber-400" : "text-red-400"}`}>
                                                     {selectedApp.credit_score || "N/A"}
                                                 </div>
                                             </div>
                                             <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-center">
-                                                <div className="text-[10px] text-white/40 uppercase font-semibold">CCJ / IVA Found</div>
+                                                <div className="text-[10px] text-white/70 uppercase font-semibold">CCJ / IVA Found</div>
                                                 <div className={`text-2xl font-bold mt-1 ${selectedApp.ccj_iva_found ? "text-red-400" : "text-emerald-400"}`}>
                                                     {selectedApp.ccj_iva_found ? "Yes" : "No"}
                                                 </div>
                                             </div>
                                             <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-center">
-                                                <div className="text-[10px] text-white/40 uppercase font-semibold">Missed Payments</div>
+                                                <div className="text-[10px] text-white/70 uppercase font-semibold">Missed Payments</div>
                                                 <div className={`text-2xl font-bold mt-1 ${selectedApp.missed_payments >= 3 ? "text-red-400" : selectedApp.missed_payments > 0 ? "text-amber-400" : "text-emerald-400"}`}>
                                                     {selectedApp.missed_payments}
                                                 </div>
@@ -398,7 +398,7 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
 
                                         {selectedApp.ai_raw_check_result && (
                                             <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
-                                                <div className="text-xs text-white/40 uppercase font-semibold mb-1">AI Explanation / Findings</div>
+                                                <div className="text-xs text-white/70 uppercase font-semibold mb-1">AI Explanation / Findings</div>
                                                 <p className="text-xs text-white/80 leading-relaxed">
                                                     {selectedApp.ai_raw_check_result.explanation || "No details provided."}
                                                 </p>
@@ -408,7 +408,7 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                                         {/* Uploaded Files */}
                                         {selectedApp.uploaded_documents && selectedApp.uploaded_documents.length > 0 && (
                                             <div className="space-y-2">
-                                                <div className="text-xs text-white/40 uppercase font-semibold">Uploaded Verification Documents</div>
+                                                <div className="text-xs text-white/70 uppercase font-semibold">Uploaded Verification Documents</div>
                                                 <div className="grid grid-cols-1 gap-2">
                                                     {selectedApp.uploaded_documents.map((doc: any, idx: number) => {
                                                         const docName = typeof doc === "string" ? doc.split("/").pop() : doc.file_name || doc.file_url?.split("/").pop();
@@ -422,7 +422,7 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                                                                 className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-all text-xs"
                                                             >
                                                                 <span className="truncate">{docName}</span>
-                                                                <Download className="w-3.5 h-3.5 text-white/40" />
+                                                                <Download className="w-3.5 h-3.5 text-white/70" />
                                                             </a>
                                                         );
                                                     })}
@@ -492,7 +492,7 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                                                     toast.error("Failed to download PDF: " + err.message);
                                                 }
                                             }}
-                                            className="flex items-center gap-1 px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold rounded-lg transition-all cursor-pointer"
+                                            className="flex items-center gap-1 px-3 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-[#052e16] text-xs font-semibold rounded-lg transition-all cursor-pointer"
                                         >
                                             <Download className="w-3.5 h-3.5" /> Download PDF
                                         </button>
@@ -500,36 +500,36 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                                 )}
 
                                 <div>
-                                    <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Override Decision</label>
+                                    <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Override Decision</label>
                                     <div className="grid grid-cols-3 gap-2">
                                         <button
                                             type="button"
                                             onClick={() => setOverrideDecision("approve")}
-                                            className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all ${overrideDecision === "approve" ? "bg-emerald-500/20 border-emerald-500 text-emerald-400" : "bg-white/5 border-white/5 text-white/40 hover:bg-white/10"}`}
+                                            className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all ${overrideDecision === "approve" ? "bg-emerald-500/20 border-emerald-500 text-emerald-400" : "bg-white/5 border-white/5 text-white/70 hover:bg-white/10"}`}
                                         >
                                             Approve
                                         </button>
                                         <button
                                             type="button"
                                             onClick={() => setOverrideDecision("caution")}
-                                            className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all ${overrideDecision === "caution" ? "bg-amber-500/20 border-amber-500 text-amber-400" : "bg-white/5 border-white/5 text-white/40 hover:bg-white/10"}`}
+                                            className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all ${overrideDecision === "caution" ? "bg-amber-500/20 border-amber-500 text-amber-400" : "bg-white/5 border-white/5 text-white/70 hover:bg-white/10"}`}
                                         >
                                             Guarantor (Caution)
                                         </button>
                                         <button
                                             type="button"
                                             onClick={() => setOverrideDecision("decline")}
-                                            className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all ${overrideDecision === "decline" ? "bg-red-500/20 border-red-500 text-red-400" : "bg-white/5 border-white/5 text-white/40 hover:bg-white/10"}`}
+                                            className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all ${overrideDecision === "decline" ? "bg-red-500/20 border-red-500 text-red-400" : "bg-white/5 border-white/5 text-white/70 hover:bg-white/10"}`}
                                         >
                                             Decline
                                         </button>
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Decision Notes & Rationale</label>
+                                    <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Decision Notes & Rationale</label>
                                     <textarea
                                         rows={3}
-                                        className="w-full p-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder:text-white/20 focus:outline-none"
+                                        className="w-full p-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder:text-white/50 focus:outline-none"
                                         placeholder="Add notes explaining manual override decision or additional checks..."
                                         value={overrideNotes}
                                         onChange={(e) => setOverrideNotes(e.target.value)}

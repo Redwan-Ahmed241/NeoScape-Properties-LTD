@@ -72,14 +72,14 @@ export default function InterestFormModal({
         <div className="flex items-center justify-between p-6 border-b border-white/5">
           <div>
             <h3 className="text-lg font-semibold text-white">Express Booking Interest</h3>
-            <p className="text-xs text-white/40 mt-0.5">
+            <p className="text-xs text-white/70 mt-0.5">
               {roomName ? `Inquire about: ${roomName}` : `Inquire about: ${propertyName}`}
             </p>
           </div>
           <button
             onClick={onClose}
             disabled={loading}
-            className="text-white/45 hover:text-white p-1 rounded-lg hover:bg-white/5 transition-colors"
+            className="text-white/70 hover:text-white p-1 rounded-lg hover:bg-white/5 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -128,7 +128,7 @@ export default function InterestFormModal({
                   placeholder="John Doe"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="h-10 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
+                  className="h-10 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
                 />
               </div>
 
@@ -144,7 +144,7 @@ export default function InterestFormModal({
                   placeholder="you@example.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="h-10 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
+                  className="h-10 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
                 />
               </div>
 
@@ -159,7 +159,7 @@ export default function InterestFormModal({
                   placeholder="+1 (555) 000-0000"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="h-10 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
+                  className="h-10 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
                 />
               </div>
 
@@ -174,7 +174,7 @@ export default function InterestFormModal({
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   rows={3}
-                  className="w-full rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all resize-none"
+                  className="w-full rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all resize-none"
                 />
               </div>
 
@@ -189,7 +189,7 @@ export default function InterestFormModal({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-sm font-semibold transition-all active:scale-95 shadow-lg shadow-emerald-500/10"
+                  className="flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-[#052e16] rounded-xl text-sm font-semibold transition-all active:scale-95 shadow-lg shadow-emerald-500/10"
                 >
                   <Send className="w-3.5 h-3.5" />
                   {loading ? "Submitting..." : "Send Inquiry"}

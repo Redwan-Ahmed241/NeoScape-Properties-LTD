@@ -105,19 +105,19 @@ export default function PublicPropertyListPage() {
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white mb-4">
             Explore Premium Properties
           </h1>
-          <p className="text-white/40 text-base max-w-xl mx-auto mb-8">
+          <p className="text-white/70 text-base max-w-xl mx-auto mb-8">
             Select one of our high-end locations to explore available rooms, suites, and premium amenities.
           </p>
 
           {/* Search bar */}
           <div className="relative max-w-md mx-auto">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/65" />
             <input
               type="text"
               placeholder="Search properties by name..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="h-12 w-full pl-10 pr-4 bg-white/[0.04] border border-white/15 hover:border-white/25 focus:border-white/40 rounded-xl text-sm text-white placeholder:text-white/20 focus:outline-none transition-all"
+              className="h-12 w-full pl-10 pr-4 bg-white/[0.04] border border-white/15 hover:border-white/25 focus:border-white/40 rounded-xl text-sm text-white placeholder:text-white/50 focus:outline-none transition-all"
             />
           </div>
         </section>
@@ -127,14 +127,14 @@ export default function PublicPropertyListPage() {
           {loading ? (
             <div className="py-24 text-center">
               <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-white mx-auto mb-4" />
-              <p className="text-white/40 text-sm">Discovering locations...</p>
+              <p className="text-white/70 text-sm">Discovering locations...</p>
             </div>
           ) : error ? (
             <div className="py-16 text-center text-red-400/80 bg-red-500/5 border border-red-500/10 rounded-2xl max-w-md mx-auto">
               <p>{error}</p>
             </div>
           ) : filteredProperties.length === 0 ? (
-            <div className="py-16 text-center text-white/30 bg-white/[0.02] border border-white/5 rounded-2xl max-w-md mx-auto">
+            <div className="py-16 text-center text-white/65 bg-white/[0.02] border border-white/5 rounded-2xl max-w-md mx-auto">
               <p>No properties found matching "{search}"</p>
             </div>
           ) : (
@@ -157,7 +157,7 @@ export default function PublicPropertyListPage() {
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-white/20">
+                      <div className="w-full h-full flex flex-col items-center justify-center text-white/65">
                         <Building2 className="w-12 h-12 stroke-[1.5]" />
                         <span className="text-xs mt-2 font-medium">No Image Available</span>
                       </div>
@@ -193,7 +193,7 @@ export default function PublicPropertyListPage() {
                         {prop.roomTypes.map((type) => (
                           <span
                             key={type}
-                            className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-white/5 text-white/40 border border-white/[0.05]"
+                            className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-white/5 text-white/70 border border-white/[0.05]"
                           >
                             {type}
                           </span>
@@ -204,7 +204,7 @@ export default function PublicPropertyListPage() {
                     {/* Amenities list */}
                     {prop.amenities.length > 0 && (
                       <div className="mt-5 pt-4 border-t border-white/[0.06] flex-1">
-                        <div className="text-[10px] font-semibold text-white/20 uppercase tracking-wider mb-2">
+                        <div className="text-[10px] font-semibold text-white/65 uppercase tracking-wider mb-2">
                           Key Amenities
                         </div>
                         <div className="flex flex-wrap gap-1">
@@ -217,7 +217,7 @@ export default function PublicPropertyListPage() {
                             </span>
                           ))}
                           {prop.amenities.length > 3 && (
-                            <span className="text-xs text-white/30 px-1.5 py-1">
+                            <span className="text-xs text-white/65 px-1.5 py-1">
                               +{prop.amenities.length - 3} more
                             </span>
                           )}
@@ -240,7 +240,7 @@ export default function PublicPropertyListPage() {
         </main>
 
         {/* Footer */}
-        <footer className="border-t border-white/[0.08] py-8 text-center text-xs text-white/20 relative z-10 bg-black/60 backdrop-blur-md">
+        <footer className="border-t border-white/[0.08] py-8 text-center text-xs text-white/65 relative z-10 bg-black/60 backdrop-blur-md">
           &copy; {new Date().getFullYear()} NeoScape Properties. All rights reserved.
         </footer>
       </div>

@@ -118,7 +118,7 @@ export default function TenantSignUp() {
               TENANT REGISTRATION
             </div>
             <h2 className="text-3xl font-medium tracking-tight text-white">Create Account</h2>
-            <p className="text-sm text-white/40">Enter your details to register as a tenant.</p>
+            <p className="text-sm text-white/70">Enter your details to register as a tenant.</p>
           </div>
 
           {successMessage && (
@@ -140,7 +140,7 @@ export default function TenantSignUp() {
                   onChange={set("firstName")}
                   required
                   autoComplete="given-name"
-                  className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all duration-200"
+                  className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all duration-200"
                 />
               </div>
               <div className="flex flex-col gap-1.5">
@@ -153,7 +153,7 @@ export default function TenantSignUp() {
                   onChange={set("lastName")}
                   required
                   autoComplete="family-name"
-                  className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all duration-200"
+                  className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all duration-200"
                 />
               </div>
             </div>
@@ -168,7 +168,7 @@ export default function TenantSignUp() {
                 onChange={set("email")}
                 required
                 autoComplete="email"
-                className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all duration-200"
+                className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all duration-200"
               />
             </div>
 
@@ -183,15 +183,15 @@ export default function TenantSignUp() {
                   onChange={set("password")}
                   required
                   autoComplete="new-password"
-                  className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all duration-200"
+                  className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all duration-200"
                 />
                 <div className="absolute inset-y-0 right-3 flex items-center">
-                  <button type="button" onClick={() => setShowPassword(v => !v)} className="text-white/40 hover:text-white/70 transition-colors">
+                  <button type="button" onClick={() => setShowPassword(v => !v)} className="text-white/70 hover:text-white/70 transition-colors">
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
               </div>
-              <p className="text-xs text-white/30 pl-1">Requires at least 8 characters.</p>
+              <p className="text-xs text-white/65 pl-1">Requires at least 8 characters.</p>
             </div>
 
             {error && (
@@ -203,20 +203,20 @@ export default function TenantSignUp() {
             <button
               type="submit"
               disabled={isLoading || !!successMessage}
-              className="mt-4 h-14 w-full rounded-xl bg-emerald-500 font-semibold text-white transition-all hover:bg-emerald-600 active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2"
+              className="mt-4 h-14 w-full rounded-xl bg-emerald-500 font-semibold text-[#052e16] transition-all hover:bg-emerald-400 active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {isLoading ? "Creating account…" : "Create Tenant Account"}
             </button>
           </form>
 
           <div className="text-center space-y-2">
-            <p className="text-sm text-white/40">
+            <p className="text-sm text-white/70">
               Already have a tenant account?{" "}
               <button type="button" onClick={() => navigate("/tenant/login")} className="font-medium text-emerald-400 hover:text-emerald-300 transition-colors">
                 Log in
               </button>
             </p>
-            <p className="text-sm text-white/30">
+            <p className="text-sm text-white/65">
               Are you an admin?{" "}
               <button type="button" onClick={() => navigate("/admin/login")} className="font-medium text-white/50 hover:text-white transition-colors">
                 Admin Login

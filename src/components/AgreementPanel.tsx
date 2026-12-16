@@ -254,7 +254,7 @@ export default function AgreementPanel({ channelId }: AgreementPanelProps) {
         {agreement && (
           <button 
             onClick={fetchAgreement} 
-            className="p-1.5 hover:bg-white/5 text-white/40 hover:text-white rounded-lg transition-all"
+            className="p-1.5 hover:bg-white/5 text-white/70 hover:text-white rounded-lg transition-all"
             title="Refresh Agreement Status"
           >
             <RefreshCw className="w-3.5 h-3.5" />
@@ -282,7 +282,7 @@ export default function AgreementPanel({ channelId }: AgreementPanelProps) {
           <div className="h-full flex flex-col items-center justify-center text-center px-4">
             <Award className="w-12 h-12 text-white/10 mb-3" />
             <h4 className="text-sm font-medium text-white/70">No Tenancy Agreement Created Yet</h4>
-            <p className="text-xs text-white/30 mt-1 max-w-xs">
+            <p className="text-xs text-white/65 mt-1 max-w-xs">
               {isAdmin 
                 ? "Once negotiations in the chat are finalized, generate a legal lease draft using our AI Generator." 
                 : "Your landlord will generate a tenancy agreement draft here once chat negotiations are completed."}
@@ -291,7 +291,7 @@ export default function AgreementPanel({ channelId }: AgreementPanelProps) {
               <button
                 onClick={handleGenerate}
                 disabled={generating}
-                className="mt-4 flex items-center gap-2 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold rounded-xl transition-all shadow-sm active:scale-95 disabled:opacity-50"
+                className="mt-4 flex items-center gap-2 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-[#052e16] text-xs font-semibold rounded-xl transition-all shadow-sm active:scale-95 disabled:opacity-50"
               >
                 {generating ? <Loader2 className="animate-spin w-4 h-4" /> : null}
                 Generate Agreement using AI
@@ -312,7 +312,7 @@ export default function AgreementPanel({ channelId }: AgreementPanelProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-white/5">
               {/* Tenant Signature */}
               <div className="rounded-xl p-4 bg-white/[0.02] border border-white/5 flex flex-col gap-2">
-                <span className="text-[10px] text-white/40 uppercase tracking-wider font-semibold">Tenant Signature</span>
+                <span className="text-[10px] text-white/70 uppercase tracking-wider font-semibold">Tenant Signature</span>
                 {agreement.tenant_signed && agreement.tenant_signature_svg ? (
                   <div className="space-y-2">
                     <div className="h-16 w-full flex items-center justify-center p-2 rounded-lg bg-black/45 border border-white/5">
@@ -325,7 +325,7 @@ export default function AgreementPanel({ channelId }: AgreementPanelProps) {
                     <p className="text-[9px] text-emerald-400 font-medium">Signed at {new Date(agreement.tenant_signed_at!).toLocaleString()}</p>
                   </div>
                 ) : (
-                  <div className="py-4 text-center border border-dashed border-white/10 rounded-lg text-white/30 text-xs italic">
+                  <div className="py-4 text-center border border-dashed border-white/10 rounded-lg text-white/65 text-xs italic">
                     Awaiting Tenant Signature
                   </div>
                 )}
@@ -333,7 +333,7 @@ export default function AgreementPanel({ channelId }: AgreementPanelProps) {
 
               {/* Admin Signature */}
               <div className="rounded-xl p-4 bg-white/[0.02] border border-white/5 flex flex-col gap-2">
-                <span className="text-[10px] text-white/40 uppercase tracking-wider font-semibold">Landlord Signature</span>
+                <span className="text-[10px] text-white/70 uppercase tracking-wider font-semibold">Landlord Signature</span>
                 {agreement.admin_signed && agreement.admin_signature_svg ? (
                   <div className="space-y-2">
                     <div className="h-16 w-full flex items-center justify-center p-2 rounded-lg bg-black/45 border border-white/5">
@@ -346,7 +346,7 @@ export default function AgreementPanel({ channelId }: AgreementPanelProps) {
                     <p className="text-[9px] text-emerald-400 font-medium">Signed at {new Date(agreement.admin_signed_at!).toLocaleString()}</p>
                   </div>
                 ) : (
-                  <div className="py-4 text-center border border-dashed border-white/10 rounded-lg text-white/30 text-xs italic">
+                  <div className="py-4 text-center border border-dashed border-white/10 rounded-lg text-white/65 text-xs italic">
                     Awaiting Landlord Signature
                   </div>
                 )}
@@ -366,7 +366,7 @@ export default function AgreementPanel({ channelId }: AgreementPanelProps) {
             <h4 className="text-sm font-semibold text-white flex items-center gap-2">
               <PenTool className="w-4 h-4 text-emerald-400" /> Draw Your Digital Signature
             </h4>
-            <p className="text-[10px] text-white/40">Use your mouse or touchscreen to sign in the pad below. Your signature will be saved as vector SVG path data.</p>
+            <p className="text-[10px] text-white/70">Use your mouse or touchscreen to sign in the pad below. Your signature will be saved as vector SVG path data.</p>
             <SignatureCanvas 
               onSave={handleSign}
               onCancel={() => setSigning(false)}
@@ -411,7 +411,7 @@ export default function AgreementPanel({ channelId }: AgreementPanelProps) {
               {((isAdmin && !agreement.admin_signed) || (!isAdmin && !agreement.tenant_signed)) && agreement.status !== "rejected" && (
                 <button
                   onClick={() => setSigning(true)}
-                  className="flex items-center gap-1.5 px-5 py-2 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl transition-all active:scale-95 shadow-lg shadow-emerald-500/10"
+                  className="flex items-center gap-1.5 px-5 py-2 bg-emerald-500 hover:bg-emerald-400 text-[#052e16] text-xs font-bold rounded-xl transition-all active:scale-95 shadow-lg shadow-emerald-500/10"
                 >
                   <PenTool className="w-3.5 h-3.5" /> Sign Agreement
                 </button>

@@ -85,7 +85,7 @@ export default function TenantLogin() {
               TENANT ACCESS
             </div>
             <h2 className="text-3xl font-medium tracking-tight text-white">Sign In</h2>
-            <p className="text-sm text-white/40">Enter your credentials to access your tenant portal.</p>
+            <p className="text-sm text-white/70">Enter your credentials to access your tenant portal.</p>
           </div>
 
           <form className="space-y-4" onSubmit={handleSubmit}>
@@ -99,7 +99,7 @@ export default function TenantLogin() {
                 onChange={e => setCredentials({ ...credentials, email: e.target.value })}
                 required
                 autoComplete="email"
-                className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all duration-200"
+                className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all duration-200"
               />
             </div>
 
@@ -114,10 +114,10 @@ export default function TenantLogin() {
                   onChange={e => setCredentials({ ...credentials, password: e.target.value })}
                   required
                   autoComplete="current-password"
-                  className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all duration-200"
+                  className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all duration-200"
                 />
                 <div className="absolute inset-y-0 right-3 flex items-center">
-                  <button type="button" onClick={() => setShowPassword(v => !v)} className="text-white/40 hover:text-white/70 transition-colors">
+                  <button type="button" onClick={() => setShowPassword(v => !v)} className="text-white/70 hover:text-white/70 transition-colors">
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
@@ -143,20 +143,20 @@ export default function TenantLogin() {
             <button
               type="submit"
               disabled={isLoading}
-              className="mt-4 h-14 w-full rounded-xl bg-emerald-500 font-semibold text-white transition-all hover:bg-emerald-600 active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2"
+              className="mt-4 h-14 w-full rounded-xl bg-emerald-500 font-semibold text-[#052e16] transition-all hover:bg-emerald-400 active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {isLoading ? "Signing in…" : "Sign In to Tenant Portal"}
             </button>
           </form>
 
           <div className="text-center space-y-2">
-            <p className="text-sm text-white/40">
+            <p className="text-sm text-white/70">
               Don't have an account?{" "}
               <button type="button" onClick={() => navigate("/tenant/signup")} className="font-medium text-emerald-400 hover:text-emerald-300 transition-colors">
                 Create one
               </button>
             </p>
-            <p className="text-sm text-white/30">
+            <p className="text-sm text-white/65">
               Are you an admin?{" "}
               <button type="button" onClick={() => navigate("/admin/login")} className="font-medium text-white/50 hover:text-white transition-colors">
                 Admin Login

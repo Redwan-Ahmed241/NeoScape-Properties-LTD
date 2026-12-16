@@ -51,7 +51,7 @@ const ManagementPage: React.FC = () => {
         p.toLowerCase().includes(propertySearch.toLowerCase())
     );
 
-    const tabTriggerCls = "flex items-center gap-2 px-4 py-2.5 text-sm text-white/40 rounded-none border-b-2 border-transparent data-[state=active]:border-white data-[state=active]:text-white data-[state=active]:bg-transparent transition-all";
+    const tabTriggerCls = "flex items-center gap-2 px-4 py-2.5 text-sm text-white/70 rounded-none border-b-2 border-transparent data-[state=active]:border-white data-[state=active]:text-white data-[state=active]:bg-transparent transition-all";
 
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -67,12 +67,12 @@ const ManagementPage: React.FC = () => {
                 {/* Header */}
                 <div className="mb-8">
                     <h1 className="text-2xl font-semibold text-white tracking-tight">Management</h1>
-                    <p className="text-white/40 text-sm mt-1">Manage rent schedules, documents, and property media in one place.</p>
+                    <p className="text-white/70 text-sm mt-1">Manage rent schedules, documents, and property media in one place.</p>
                 </div>
 
                 {/* ── Property Selector ── */}
                 <div className="mb-6">
-                    <label className="text-xs font-medium text-white/30 uppercase tracking-wider mb-2 block">
+                    <label className="text-xs font-medium text-white/65 uppercase tracking-wider mb-2 block">
                         <Building2 className="w-3.5 h-3.5 inline mr-1.5 -mt-0.5" />
                         Property Filter
                     </label>
@@ -85,10 +85,10 @@ const ManagementPage: React.FC = () => {
                                 border: "1px solid rgba(255,255,255,0.1)",
                             }}
                         >
-                            <span className={selectedProperty ? "text-white" : "text-white/30"}>
+                            <span className={selectedProperty ? "text-white" : "text-white/65"}>
                                 {selectedProperty || "All Properties"}
                             </span>
-                            <ChevronDown className={`w-4 h-4 text-white/30 transition-transform ${showPropertyDropdown ? "rotate-180" : ""}`} />
+                            <ChevronDown className={`w-4 h-4 text-white/65 transition-transform ${showPropertyDropdown ? "rotate-180" : ""}`} />
                         </button>
 
                         {showPropertyDropdown && (
@@ -106,9 +106,9 @@ const ManagementPage: React.FC = () => {
                                     {/* Search */}
                                     <div className="p-2" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
                                         <div className="relative">
-                                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/20" />
+                                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/65" />
                                             <input
-                                                className="w-full h-9 pl-9 pr-3 rounded-lg text-sm text-white placeholder:text-white/20 focus:outline-none"
+                                                className="w-full h-9 pl-9 pr-3 rounded-lg text-sm text-white placeholder:text-white/50 focus:outline-none"
                                                 style={{ background: "rgba(255,255,255,0.05)" }}
                                                 placeholder="Search properties…"
                                                 value={propertySearch}
@@ -126,9 +126,9 @@ const ManagementPage: React.FC = () => {
                                             All Properties
                                         </button>
                                         {loadingProperties ? (
-                                            <div className="px-4 py-3 text-xs text-white/20">Loading…</div>
+                                            <div className="px-4 py-3 text-xs text-white/65">Loading…</div>
                                         ) : filteredProperties.length === 0 ? (
-                                            <div className="px-4 py-3 text-xs text-white/20">No properties found</div>
+                                            <div className="px-4 py-3 text-xs text-white/65">No properties found</div>
                                         ) : (
                                             filteredProperties.map((prop) => (
                                                 <button
@@ -136,7 +136,7 @@ const ManagementPage: React.FC = () => {
                                                     className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${selectedProperty === prop ? "text-white bg-white/5" : "text-white/50 hover:text-white hover:bg-white/5"}`}
                                                     onClick={() => { setSelectedProperty(prop); setShowPropertyDropdown(false); setPropertySearch(""); }}
                                                 >
-                                                    <Building2 className="w-3.5 h-3.5 inline mr-2 -mt-0.5 text-white/20" />
+                                                    <Building2 className="w-3.5 h-3.5 inline mr-2 -mt-0.5 text-white/65" />
                                                     {prop}
                                                 </button>
                                             ))
@@ -147,9 +147,9 @@ const ManagementPage: React.FC = () => {
                         )}
                     </div>
                     {selectedProperty && (
-                        <p className="text-xs text-white/20 mt-2">
+                        <p className="text-xs text-white/65 mt-2">
                             Showing data for <span className="text-white/50 font-medium">{selectedProperty}</span>
-                            <button onClick={() => setSelectedProperty("")} className="ml-2 text-white/30 hover:text-white/60 transition-colors underline">Clear</button>
+                            <button onClick={() => setSelectedProperty("")} className="ml-2 text-white/65 hover:text-white/60 transition-colors underline">Clear</button>
                         </p>
                     )}
                 </div>

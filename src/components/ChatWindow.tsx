@@ -138,7 +138,7 @@ export default function ChatWindow({ channelId }: ChatWindowProps) {
       <div className="h-[500px] flex items-center justify-center">
         <div className="text-center space-y-3">
           <Loader2 className="animate-spin h-8 w-8 text-emerald-500 mx-auto" />
-          <p className="text-sm text-white/40">Loading messages…</p>
+          <p className="text-sm text-white/70">Loading messages…</p>
         </div>
       </div>
     );
@@ -150,7 +150,7 @@ export default function ChatWindow({ channelId }: ChatWindowProps) {
       <div className="px-5 py-3 border-b border-white/10 flex justify-between items-center bg-white/[0.02]">
         <div>
           <span className="text-sm font-semibold text-white">Chat Workspace</span>
-          <p className="text-[10px] text-white/40">PDF/DOCX contracts uploaded here will be read by AI</p>
+          <p className="text-[10px] text-white/70">PDF/DOCX contracts uploaded here will be read by AI</p>
         </div>
       </div>
 
@@ -158,15 +158,15 @@ export default function ChatWindow({ channelId }: ChatWindowProps) {
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {messages.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center px-4">
-            <p className="text-sm text-white/30">No messages in this chat yet.</p>
-            <p className="text-xs text-white/20 mt-1">Send a message or upload lease terms/inventories to get started.</p>
+            <p className="text-sm text-white/65">No messages in this chat yet.</p>
+            <p className="text-xs text-white/65 mt-1">Send a message or upload lease terms/inventories to get started.</p>
           </div>
         ) : (
           messages.map((msg) => {
             const isMe = user && (String(msg.sender) === String(user.backendUserId) || String(msg.sender) === String(user.id));
             return (
               <div key={msg.id} className={`flex flex-col ${isMe ? "items-end" : "items-start"}`}>
-                <span className="text-[10px] text-white/35 mb-1 px-1">
+                <span className="text-[10px] text-white/65 mb-1 px-1">
                   {msg.sender_username} ({msg.sender_role})
                 </span>
                 <div 
@@ -200,7 +200,7 @@ export default function ChatWindow({ channelId }: ChatWindowProps) {
                     </div>
                   )}
                 </div>
-                <span className="text-[8px] text-white/20 mt-1 px-1">
+                <span className="text-[8px] text-white/65 mt-1 px-1">
                   {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
@@ -242,12 +242,12 @@ export default function ChatWindow({ channelId }: ChatWindowProps) {
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           placeholder="Type message here..."
-          className="h-10 flex-1 px-4 bg-white/[0.04] border border-white/10 rounded-xl text-xs text-white placeholder:text-white/20 focus:outline-none focus:ring-1 focus:ring-emerald-500/50"
+          className="h-10 flex-1 px-4 bg-white/[0.04] border border-white/10 rounded-xl text-xs text-white placeholder:text-white/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/50"
         />
 
         <button
           type="submit"
-          className="p-2.5 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white rounded-xl transition-all shrink-0"
+          className="p-2.5 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-[#052e16] rounded-xl transition-all shrink-0"
         >
           <Send className="w-4 h-4" />
         </button>

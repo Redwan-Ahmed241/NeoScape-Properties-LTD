@@ -13,7 +13,7 @@ export default function TenantDashboard() {
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center space-y-3">
           <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-white/40 mx-auto" />
-          <p className="text-sm text-white/40">Loading your dashboard…</p>
+          <p className="text-sm text-white/70">Loading your dashboard…</p>
         </div>
       </div>
     );
@@ -29,7 +29,7 @@ export default function TenantDashboard() {
       {/* Welcome */}
       <div>
         <h1 className="text-2xl font-semibold text-white">Welcome back</h1>
-        <p className="text-white/40 text-sm mt-1">
+        <p className="text-white/70 text-sm mt-1">
           Your tenant dashboard — everything about your stay in one place.
         </p>
       </div>
@@ -96,10 +96,10 @@ export default function TenantDashboard() {
               <div className={`w-8 h-8 rounded-lg ${stat.bg} flex items-center justify-center`}>
                 <stat.icon className={`w-4 h-4 ${stat.color}`} />
               </div>
-              <span className="text-xs text-white/40 font-medium">{stat.label}</span>
+              <span className="text-xs text-white/70 font-medium">{stat.label}</span>
             </div>
             <p className="text-lg font-semibold text-white">{stat.value}</p>
-            {stat.sub && <p className="text-xs text-white/30 mt-0.5">{stat.sub}</p>}
+            {stat.sub && <p className="text-xs text-white/65 mt-0.5">{stat.sub}</p>}
           </div>
         ))}
       </div>
@@ -134,7 +134,7 @@ export default function TenantDashboard() {
               <div className="flex-1 space-y-4">
                 <div>
                   <h3 className="text-xl font-semibold text-white">{room.name}</h3>
-                  <div className="flex items-center gap-2 mt-1 text-white/40 text-sm">
+                  <div className="flex items-center gap-2 mt-1 text-white/70 text-sm">
                     <MapPin className="w-3.5 h-3.5" />
                     {room.location}
                   </div>
@@ -148,8 +148,8 @@ export default function TenantDashboard() {
                     { icon: Ruler, label: "Size", value: `${room.size}m²` },
                   ].map(item => (
                     <div key={item.label} className="rounded-lg p-3" style={{ background: "rgba(255,255,255,0.03)" }}>
-                      <item.icon className="w-4 h-4 text-white/30 mb-1" />
-                      <p className="text-xs text-white/40">{item.label}</p>
+                      <item.icon className="w-4 h-4 text-white/65 mb-1" />
+                      <p className="text-xs text-white/70">{item.label}</p>
                       <p className="text-sm font-medium text-white">{item.value}</p>
                     </div>
                   ))}
@@ -157,7 +157,7 @@ export default function TenantDashboard() {
 
                 {room.amenities && room.amenities.length > 0 && (
                   <div>
-                    <p className="text-xs text-white/40 mb-2">Amenities</p>
+                    <p className="text-xs text-white/70 mb-2">Amenities</p>
                     <div className="flex flex-wrap gap-1.5">
                       {room.amenities.slice(0, 8).map((a: string) => (
                         <span key={a} className="text-xs text-white/60 bg-white/5 px-2.5 py-1 rounded-full">
@@ -182,7 +182,7 @@ export default function TenantDashboard() {
         >
           <CreditCard className="w-5 h-5 text-emerald-400 mb-3" />
           <p className="text-sm font-medium text-white">View Rent Details</p>
-          <p className="text-xs text-white/30 mt-1">Check payment history and upcoming due dates</p>
+          <p className="text-xs text-white/65 mt-1">Check payment history and upcoming due dates</p>
         </button>
         <button
           onClick={() => navigate("/tenant/documents")}
@@ -191,7 +191,7 @@ export default function TenantDashboard() {
         >
           <FileText className="w-5 h-5 text-amber-400 mb-3" />
           <p className="text-sm font-medium text-white">Manage Documents</p>
-          <p className="text-xs text-white/30 mt-1">Upload and track your tenancy documents</p>
+          <p className="text-xs text-white/65 mt-1">Upload and track your tenancy documents</p>
         </button>
       </div>
 
@@ -203,7 +203,7 @@ export default function TenantDashboard() {
         >
           <Home className="w-10 h-10 text-white/10 mx-auto mb-3" />
           <h3 className="text-base font-medium text-white/60">No Active Assignment</h3>
-          <p className="text-sm text-white/30 mt-1 max-w-sm mx-auto">
+          <p className="text-sm text-white/65 mt-1 max-w-sm mx-auto">
             You haven't been assigned to a property yet. Your administrator will assign you shortly.
           </p>
         </div>

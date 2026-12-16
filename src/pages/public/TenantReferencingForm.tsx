@@ -148,12 +148,12 @@ const TenantReferencingForm: React.FC = () => {
                     {/* Header */}
                     <div className="text-center mb-8">
                         <h1 className="text-2xl font-bold text-white tracking-tight">Tenant Referencing Application</h1>
-                        <p className="text-white/40 text-sm mt-1.5">For: <span className="text-white/70 font-medium">{app.property_name}</span></p>
+                        <p className="text-white/70 text-sm mt-1.5">For: <span className="text-white/70 font-medium">{app.property_name}</span></p>
                     </div>
 
                     {/* Progress Indicator */}
                     {step < 4 && (
-                        <div className="flex items-center justify-between mb-8 px-4 text-xs font-semibold uppercase tracking-wider text-white/30">
+                        <div className="flex items-center justify-between mb-8 px-4 text-xs font-semibold uppercase tracking-wider text-white/65">
                             <span className={step === 1 ? "text-white" : ""}>1. Personal details</span>
                             <span className={step === 2 ? "text-white" : ""}>2. Financials & Uploads</span>
                             <span className={step === 3 ? "text-white" : ""}>3. Declaration</span>
@@ -164,19 +164,19 @@ const TenantReferencingForm: React.FC = () => {
                         <div className="space-y-5">
                             <h3 className="text-base font-semibold text-white/80 border-b border-white/5 pb-2">Step 1: Contact & Address History</h3>
                             <div>
-                                <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Full Name</label>
+                                <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Full Name</label>
                                 <div className="flex items-center h-11 px-3 bg-white/5 border border-white/5 rounded-xl text-sm text-white/60">
-                                    <User className="w-4 h-4 mr-2 text-white/30" /> {app.applicant_name}
+                                    <User className="w-4 h-4 mr-2 text-white/65" /> {app.applicant_name}
                                 </div>
                             </div>
                             <div>
-                                <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Email Address</label>
+                                <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Email Address</label>
                                 <div className="flex items-center h-11 px-3 bg-white/5 border border-white/5 rounded-xl text-sm text-white/60">
-                                    <Mail className="w-4 h-4 mr-2 text-white/30" /> {app.applicant_email}
+                                    <Mail className="w-4 h-4 mr-2 text-white/65" /> {app.applicant_email}
                                 </div>
                             </div>
                             <div>
-                                <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">3-Year Address History</label>
+                                <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">3-Year Address History</label>
                                 <textarea
                                     rows={3}
                                     className="w-full p-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-white/20"
@@ -188,7 +188,7 @@ const TenantReferencingForm: React.FC = () => {
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Current Landlord Name</label>
+                                    <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Current Landlord Name</label>
                                     <input
                                         type="text"
                                         className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-white/20"
@@ -198,7 +198,7 @@ const TenantReferencingForm: React.FC = () => {
                                     />
                                 </div>
                                 <div>
-                                    <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Landlord Email / Phone</label>
+                                    <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Landlord Email / Phone</label>
                                     <input
                                         type="text"
                                         className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-white/20"
@@ -225,7 +225,7 @@ const TenantReferencingForm: React.FC = () => {
                             <h3 className="text-base font-semibold text-white/80 border-b border-white/5 pb-2">Step 2: Employment, Financials & Credit File</h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Current Employer Name</label>
+                                    <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Current Employer Name</label>
                                     <input
                                         type="text"
                                         className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-white/20"
@@ -236,7 +236,7 @@ const TenantReferencingForm: React.FC = () => {
                                     />
                                 </div>
                                 <div>
-                                    <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Employer Contact Person</label>
+                                    <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Employer Contact Person</label>
                                     <input
                                         type="text"
                                         className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-white/20"
@@ -248,7 +248,7 @@ const TenantReferencingForm: React.FC = () => {
                                 </div>
                             </div>
                             <div>
-                                <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Gross Annual Salary (£)</label>
+                                <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Gross Annual Salary (£)</label>
                                 <input
                                     type="number"
                                     className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-white/20"
@@ -261,7 +261,7 @@ const TenantReferencingForm: React.FC = () => {
 
                             {/* Verification file upload */}
                             <div>
-                                <label className="text-xs text-white/40 uppercase tracking-wider block mb-1.5">Upload Official Credit Report (PDF/Image)</label>
+                                <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Upload Official Credit Report (PDF/Image)</label>
                                 <div className="border-2 border-dashed border-white/10 rounded-2xl p-6 text-center hover:border-white/20 transition-all relative">
                                     <input
                                         type="file"
@@ -270,11 +270,11 @@ const TenantReferencingForm: React.FC = () => {
                                         accept=".pdf,image/*"
                                         disabled={uploading}
                                     />
-                                    <Upload className="w-8 h-8 text-white/30 mx-auto mb-2" />
+                                    <Upload className="w-8 h-8 text-white/65 mx-auto mb-2" />
                                     <span className="text-xs text-white/60 block">Drag & drop or click to upload your credit file (Max 10MB)</span>
                                 </div>
                                 {uploading && (
-                                    <div className="flex items-center justify-center gap-1.5 text-xs text-white/40 mt-2">
+                                    <div className="flex items-center justify-center gap-1.5 text-xs text-white/70 mt-2">
                                         <Loader2 className="w-3.5 h-3.5 animate-spin" /> Uploading document...
                                     </div>
                                 )}
@@ -282,11 +282,11 @@ const TenantReferencingForm: React.FC = () => {
 
                             {uploadedDocs.length > 0 && (
                                 <div className="space-y-1.5">
-                                    <span className="text-xs text-white/40 uppercase">Uploaded Files:</span>
+                                    <span className="text-xs text-white/70 uppercase">Uploaded Files:</span>
                                     <div className="space-y-1">
                                         {uploadedDocs.map((doc, idx) => (
                                             <div key={idx} className="flex items-center gap-2 p-2 rounded-lg bg-white/5 border border-white/5 text-xs text-white/80">
-                                                <FileText className="w-3.5 h-3.5 text-white/30" />
+                                                <FileText className="w-3.5 h-3.5 text-white/65" />
                                                 <span className="truncate">{doc.file_name}</span>
                                             </div>
                                         ))}

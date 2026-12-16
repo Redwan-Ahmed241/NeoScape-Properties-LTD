@@ -42,7 +42,7 @@ function StepItem({ number, text, active = false }: StepItemProps) {
     >
       <span
         className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
-          active ? "bg-black text-white" : "bg-white/10 text-white/40"
+          active ? "bg-black text-white" : "bg-white/10 text-white/70"
         }`}
       >
         {active ? <Check className="h-3 w-3" strokeWidth={3} /> : number}
@@ -89,7 +89,7 @@ function InputGroup({
           onChange={onChange}
           required={required}
           autoComplete={autoComplete}
-          className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all duration-200"
+          className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all duration-200"
         />
         {rightElement && (
           <div className="absolute inset-y-0 right-3 flex items-center">
@@ -211,7 +211,7 @@ const AdminLogin: React.FC = () => {
             <h2 className="text-3xl font-medium tracking-tight text-white">
               Sign In
             </h2>
-            <p className="text-sm text-white/40">
+            <p className="text-sm text-white/70">
               Enter your credentials to access your account.
             </p>
           </div>
@@ -246,7 +246,7 @@ const AdminLogin: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="text-white/40 hover:text-white/70 transition-colors"
+                  className="text-white/70 hover:text-white/70 transition-colors"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? (
@@ -263,7 +263,7 @@ const AdminLogin: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate("/admin/forgot-password")}
-                className="text-xs text-white/40 hover:text-white transition-colors"
+                className="text-xs text-white/70 hover:text-white transition-colors"
               >
                 Forgot password?
               </button>
@@ -335,7 +335,7 @@ const AdminLogin: React.FC = () => {
           </form>
 
           {/* Footer Link */}
-          <p className="text-center text-sm text-white/40">
+          <p className="text-center text-sm text-white/70">
             New to NeoScape Properties?{" "}
             <button
               type="button"

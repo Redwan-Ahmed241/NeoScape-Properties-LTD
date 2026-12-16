@@ -122,7 +122,7 @@ export default function PublicPropertyDetailPage() {
                 <span className="text-sm font-semibold">Back to Properties</span>
               </Link>
               
-              <span className="hidden md:inline-block text-sm text-white/40">
+              <span className="hidden md:inline-block text-sm text-white/70">
                 NeoScape Luxury Portfolio
               </span>
             </div>
@@ -137,7 +137,7 @@ export default function PublicPropertyDetailPage() {
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white mb-2">
             Available Residencies
           </h1>
-          <p className="text-white/40 text-sm max-w-xl mx-auto">
+          <p className="text-white/70 text-sm max-w-xl mx-auto">
             Browse our catalog of premium suites and spaces in {decodedPropertyName}. Book a tour or express your interest directly.
           </p>
         </section>
@@ -147,17 +147,17 @@ export default function PublicPropertyDetailPage() {
           {loading ? (
             <div className="py-24 text-center">
               <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-white mx-auto mb-4" />
-              <p className="text-white/40 text-sm">Loading available spaces...</p>
+              <p className="text-white/70 text-sm">Loading available spaces...</p>
             </div>
           ) : error ? (
             <div className="py-12 text-center text-red-400/80 bg-red-500/5 border border-red-500/10 rounded-2xl max-w-md mx-auto">
               <p>{error}</p>
             </div>
           ) : rooms.length === 0 ? (
-            <div className="py-20 text-center text-white/30 bg-white/[0.02] border border-white/5 rounded-2xl max-w-md mx-auto">
+            <div className="py-20 text-center text-white/65 bg-white/[0.02] border border-white/5 rounded-2xl max-w-md mx-auto">
               <Building2 className="w-12 h-12 stroke-[1.2] text-white/10 mx-auto mb-3" />
               <h3 className="text-lg font-medium text-white mb-1">No Rooms Available</h3>
-              <p className="text-xs text-white/40">Check back later or explore other properties in our portfolio.</p>
+              <p className="text-xs text-white/70">Check back later or explore other properties in our portfolio.</p>
             </div>
           ) : (
             rooms.map((room) => {
@@ -216,7 +216,7 @@ export default function PublicPropertyDetailPage() {
                         )}
                       </>
                     ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-white/20">
+                      <div className="w-full h-full flex flex-col items-center justify-center text-white/65">
                         <Building2 className="w-16 h-16 stroke-[1.2]" />
                         <span className="text-xs mt-2 font-medium">No Images Available</span>
                       </div>
@@ -235,14 +235,14 @@ export default function PublicPropertyDetailPage() {
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-white/[0.06] pb-4 mb-4">
                         <div>
                           <h3 className="text-2xl font-semibold text-white tracking-tight">{room.name}</h3>
-                          <div className="flex items-center gap-1.5 text-white/40 text-xs mt-1">
+                          <div className="flex items-center gap-1.5 text-white/70 text-xs mt-1">
                             <Layers className="w-3.5 h-3.5" /> Room ID: #{room.id}
                           </div>
                         </div>
                         <div className="flex items-baseline gap-1 bg-emerald-500/10 border border-emerald-500/20 px-4 py-2 rounded-xl">
                           <PoundSterling className="w-4 h-4 text-emerald-400 -mr-0.5" />
                           <span className="text-2xl font-bold text-white">{room.price}</span>
-                          <span className="text-xs text-white/40">/ mo</span>
+                          <span className="text-xs text-white/70">/ mo</span>
                         </div>
                       </div>
 
@@ -256,28 +256,28 @@ export default function PublicPropertyDetailPage() {
                         <div className="flex items-center gap-2.5">
                           <Maximize2 className="w-4 h-4 text-emerald-400" />
                           <div>
-                            <div className="text-[10px] text-white/30 uppercase font-semibold">Area Size</div>
+                            <div className="text-[10px] text-white/65 uppercase font-semibold">Area Size</div>
                             <div className="text-xs font-semibold text-white">{room.size} sqft</div>
                           </div>
                         </div>
                         <div className="flex items-center gap-2.5">
                           <Users className="w-4 h-4 text-emerald-400" />
                           <div>
-                            <div className="text-[10px] text-white/30 uppercase font-semibold">Occupancy</div>
+                            <div className="text-[10px] text-white/65 uppercase font-semibold">Occupancy</div>
                             <div className="text-xs font-semibold text-white">{room.maxGuests} Guests</div>
                           </div>
                         </div>
                         <div className="flex items-center gap-2.5">
                           <Bed className="w-4 h-4 text-emerald-400" />
                           <div>
-                            <div className="text-[10px] text-white/30 uppercase font-semibold">Bedrooms</div>
+                            <div className="text-[10px] text-white/65 uppercase font-semibold">Bedrooms</div>
                             <div className="text-xs font-semibold text-white">{room.bedrooms} Bed</div>
                           </div>
                         </div>
                         <div className="flex items-center gap-2.5">
                           <Bath className="w-4 h-4 text-emerald-400" />
                           <div>
-                            <div className="text-[10px] text-white/30 uppercase font-semibold">Bathrooms</div>
+                            <div className="text-[10px] text-white/65 uppercase font-semibold">Bathrooms</div>
                             <div className="text-xs font-semibold text-white">{room.bathrooms} Bath</div>
                           </div>
                         </div>
@@ -286,7 +286,7 @@ export default function PublicPropertyDetailPage() {
                       {/* Amenities */}
                       {room.amenities && room.amenities.length > 0 && (
                         <div>
-                          <h4 className="text-[10px] font-semibold text-white/30 uppercase tracking-wider mb-2.5">
+                          <h4 className="text-[10px] font-semibold text-white/65 uppercase tracking-wider mb-2.5">
                             Included Amenities
                           </h4>
                           <div className="flex flex-wrap gap-2">
@@ -325,7 +325,7 @@ export default function PublicPropertyDetailPage() {
         </main>
 
         {/* Footer */}
-        <footer className="border-t border-white/[0.08] py-8 text-center text-xs text-white/20 relative z-10 bg-black/60 backdrop-blur-md">
+        <footer className="border-t border-white/[0.08] py-8 text-center text-xs text-white/65 relative z-10 bg-black/60 backdrop-blur-md">
           &copy; {new Date().getFullYear()} NeoScape Properties. All rights reserved.
         </footer>
       </div>
