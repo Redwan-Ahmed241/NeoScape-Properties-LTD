@@ -175,7 +175,7 @@ const ManagementPage: React.FC = () => {
                     </TabsList>
 
                     <TabsContent value="rent">
-                        <RentScheduler />
+                        <RentScheduler propertyName={selectedProperty} />
                     </TabsContent>
 
                     <TabsContent value="documents">

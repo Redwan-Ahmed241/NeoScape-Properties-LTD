@@ -45,7 +45,11 @@ const getClampedDueDate = (year: number, monthIndex: number, dueDay: number): st
 const formatLocalYearMonth = (date: Date): string =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
 
-const RentScheduler: React.FC = () => {
+interface RentSchedulerProps {
+  propertyName?: string;
+}
+
+const RentScheduler: React.FC<RentSchedulerProps> = ({ propertyName = "" }) => {
   const isLikelyUuid = (value: string) =>
     /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
       value,
@@ -304,67 +308,83 @@ const RentScheduler: React.FC = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "paid":
-        return "bg-green-100 text-green-800";
+        return "bg-emerald-500/15 text-emerald-300 border border-emerald-500/25";
       case "pending":
-        return "bg-yellow-100 text-yellow-800";
+        return "bg-amber-500/15 text-amber-300 border border-amber-500/25";
       case "overdue":
-        return "bg-red-100 text-red-800";
+        return "bg-red-500/15 text-red-300 border border-red-500/25";
       case "partial":
-        return "bg-orange-100 text-orange-800";
+        return "bg-orange-500/15 text-orange-300 border border-orange-500/25";
       default:
-        return "bg-gray-100 text-gray-800";
+        return "bg-white/10 text-white/75 border border-white/15";
     }
   };
 
-  const totalMonthlyRent = schedules
+  const matchesProperty = (roomName: string) => {
+    if (!propertyName) return true;
+    const normalizedFilter = propertyName.trim().toLowerCase();
+    if (!normalizedFilter) return true;
+    if (roomName.toLowerCase().includes(normalizedFilter)) return true;
+    return rooms.some(
+      (r) =>
+        r.location.toLowerCase() === normalizedFilter &&
+        (r.name.toLowerCase() === roomName.toLowerCase() ||
+          r.label.toLowerCase() === roomName.toLowerCase()),
+    );
+  };
+
+  const filteredSchedules = schedules.filter((s) => matchesProperty(s.roomName));
+  const filteredReminders = reminders.filter((r) => matchesProperty(r.roomName));
+
+  const totalMonthlyRent = filteredSchedules
     .filter((s) => s.status === "active")
     .reduce((sum, s) => sum + s.monthlyRent, 0);
 
-  const paidThisMonth = schedules
+  const paidThisMonth = filteredSchedules
     .filter((s) => s.status === "active")
     .filter((s) => getPaymentStatus(s) === "paid").length;
 
-  const pendingPayments = schedules
+  const pendingPayments = filteredSchedules
     .filter((s) => s.status === "active")
     .filter((s) => getPaymentStatus(s) === "pending").length;
 
   return (
     <div className="space-y-6">
       {error && (
-        <Card className="border-red-200 bg-red-50">
-          <CardContent className="pt-6 text-red-700">{error}</CardContent>
+        <Card className="border-red-500/25 bg-red-500/10">
+          <CardContent className="pt-6 text-red-300">{error}</CardContent>
         </Card>
       )}
       {loading && (
-        <Card>
-          <CardContent className="pt-6">Loading rent schedules...</CardContent>
+        <Card className="bg-white/[0.03] border-white/10">
+          <CardContent className="pt-6 text-white/70">Loading rent schedules...</CardContent>
         </Card>
       )}
       {/* Rent Reminders */}
-      {reminders.length > 0 && (
-        <Card className="border-yellow-200 bg-yellow-50">
+      {filteredReminders.length > 0 && (
+        <Card className="border-amber-500/25 bg-amber-500/10">
           <CardHeader>
-            <CardTitle className="flex items-center text-yellow-800">
+            <CardTitle className="flex items-center text-amber-300">
               <Bell className="w-5 h-5 mr-2" />
-              Rent Collection Reminders ({reminders.length})
+              Rent Collection Reminders ({filteredReminders.length})
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              {reminders.map((reminder) => (
+              {filteredReminders.map((reminder) => (
                 <div
                   key={reminder.id}
-                  className="flex items-center justify-between p-3 bg-white rounded-lg"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-white/[0.04] border border-white/10 rounded-lg"
                 >
                   <div className="flex items-center space-x-3">
-                    <PoundSterling className="w-5 h-5 text-yellow-600" />
+                    <PoundSterling className="w-5 h-5 text-amber-400 shrink-0" />
                     <div>
-                      <p className="font-medium text-black">
+                      <p className="font-medium text-white">
                         {reminder.roomName} -{" "}
                         {getTenantPrimaryLabel(reminder.tenantName) ||
                           reminder.tenantName}
                       </p>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-white/70">
                         Due: {new Date(reminder.dueDate).toLocaleDateString()} -
                         £{reminder.amount.toLocaleString()}
                       </p>
@@ -381,7 +401,7 @@ const RentScheduler: React.FC = () => {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="text-black"
+                      className="text-white/75 hover:text-white hover:bg-white/10"
                       onClick={() =>
                         setReminders(
                           reminders.filter((r) => r.id !== reminder.id),
@@ -402,7 +422,7 @@ const RentScheduler: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card className="bg-white/5 border-white/10">
           <CardContent className="pt-6">
-            <div className="text-2xl font-bold text-white">{schedules.length}</div>
+            <div className="text-2xl font-bold text-white">{filteredSchedules.length}</div>
             <div className="text-sm font-medium text-white/70">Active Schedules</div>
           </CardContent>
         </Card>
@@ -782,7 +802,7 @@ const RentScheduler: React.FC = () => {
 
       {/* Record Payment Form */}
       {recordingPayment && (
-        <Card ref={paymentFormRef} className="border-green-200">
+        <Card ref={paymentFormRef} className="border-emerald-500/25 bg-white/[0.03]">
           <CardHeader>
             <CardTitle className="flex items-center justify-between">
               Record Payment
@@ -879,21 +899,23 @@ const RentScheduler: React.FC = () => {
       )}
 
       {/* Schedules List */}
-      <Card>
+      <Card className="bg-white/[0.03] border-white/10">
         <CardHeader>
-          <CardTitle>Rent Schedules</CardTitle>
+          <CardTitle className="text-white">Rent Schedules</CardTitle>
         </CardHeader>
         <CardContent>
-          {schedules.length === 0 ? (
+          {filteredSchedules.length === 0 ? (
             <div className="text-center py-8">
-              <Calendar className="w-12 h-12 mx-auto text-gray-400 mb-3" />
-              <p className="text-gray-500">
-                No rent schedules found. Add your first schedule to get started.
+              <Calendar className="w-12 h-12 mx-auto text-white/40 mb-3" />
+              <p className="text-white/70">
+                {propertyName
+                  ? `No rent schedules found for ${propertyName}.`
+                  : "No rent schedules found. Add your first schedule to get started."}
               </p>
             </div>
           ) : (
             <div className="space-y-3">
-              {schedules.map((schedule) => (
+              {filteredSchedules.map((schedule) => (
                 <Card key={schedule.id} className="border border-white/10 bg-white/[0.02]">
                   <CardContent className="p-4">
                     <div className="flex items-start justify-between">
@@ -1012,7 +1034,8 @@ const RentScheduler: React.FC = () => {
                           variant="ghost"
                           size="sm"
                           onClick={() => handleDeleteSchedule(schedule.id)}
-                          className="text-red-600 hover:text-red-700"
+                          className="text-red-400 hover:text-red-300 hover:bg-red-500/10"
+                          aria-label={`Delete rent schedule for ${schedule.roomName}`}
                         >
                           <Trash2 className="w-4 h-4" />
                         </Button>
