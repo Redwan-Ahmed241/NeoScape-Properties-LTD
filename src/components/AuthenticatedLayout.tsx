@@ -2,6 +2,7 @@
 
 import type React from "react";
 import { Outlet } from "react-router-dom";
+import BackgroundVideo from "./BackgroundVideo";
 import Navbar from "./Navbar";
 
 /**
@@ -27,12 +28,8 @@ const AuthenticatedLayout: React.FC = () => {
         <div className="relative min-h-screen bg-black text-white overflow-hidden">
 
             {/* ── Persistent background video — same as landing page ── */}
-            <video
+            <BackgroundVideo
                 className="fixed inset-0 w-full h-full object-cover"
-                autoPlay
-                loop
-                muted
-                playsInline
                 /* Use the same cinematic video as the hero */
                 src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4"
             />

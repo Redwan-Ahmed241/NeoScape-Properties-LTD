@@ -242,3 +242,25 @@
   line-height: 1.6;
   max-width: 70ch;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .neo-marquee {
+    animation: none;
+  }
+
+  .neo-scroll-cue {
+    animation: none;
+    opacity: 0.7;
+  }
+
+  .neo-anim-up,
+  .neo-anim-fade {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .animate-pulse {
+    animation: none;
+  }
+}

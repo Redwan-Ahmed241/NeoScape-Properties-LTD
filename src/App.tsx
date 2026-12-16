@@ -2,6 +2,7 @@
 import { Toaster } from "sonner";
 
 import type React from "react";
+import { MotionConfig } from "motion/react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -10,6 +11,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 import AuthenticatedLayout from "./components/AuthenticatedLayout";
+import BackgroundVideo from "./components/BackgroundVideo";
 import AdminLogin from "./pages/AdminLogin";
 import AdminSignUp from "./pages/AdminSignUp";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
@@ -45,12 +47,8 @@ import TenantReferencingForm from "./pages/public/TenantReferencingForm";
 
 const VideoShell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div className="relative min-h-screen bg-black text-white overflow-hidden flex items-center justify-center">
-    <video
+    <BackgroundVideo
       className="fixed inset-0 w-full h-full object-cover"
-      autoPlay
-      loop
-      muted
-      playsInline
       src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4"
     />
     <div className="fixed inset-0" style={{ background: "rgba(5,5,5,0.72)" }} />
@@ -268,10 +266,12 @@ const AppRoutes: React.FC = () => (
 // ─── App ──────────────────────────────────────────────────────────────────────
 
 const App: React.FC = () => (
-  <AuthProvider>
-    <AppRoutes />
-    <Toaster theme="dark" position="top-right" richColors closeButton />
-  </AuthProvider>
+  <MotionConfig reducedMotion="user">
+    <AuthProvider>
+      <AppRoutes />
+      <Toaster theme="dark" position="top-right" richColors closeButton />
+    </AuthProvider>
+  </MotionConfig>
 );
 
 export default App;

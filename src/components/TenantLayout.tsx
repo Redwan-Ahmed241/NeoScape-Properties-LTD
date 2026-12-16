@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { LogOut, ChevronDown, Home, FileText, CreditCard, Bell, X, MessageSquare } from "lucide-react";
 import Logo from "./Logo";
+import BackgroundVideo from "./BackgroundVideo";
 import { useAuth } from "../hooks/useAuth";
 import { notificationApi } from "../lib/tenantApi";
 import type { AppNotificationItem } from "../lib/tenantApi";
@@ -63,9 +64,8 @@ const TenantLayout: React.FC = () => {
   return (
     <div className="relative min-h-screen bg-black text-white overflow-hidden">
       {/* Persistent background video */}
-      <video
+      <BackgroundVideo
         className="fixed inset-0 w-full h-full object-cover"
-        autoPlay loop muted playsInline
         src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4"
       />
       <div className="fixed inset-0" style={{ background: "rgba(5,5,5,0.72)" }} />

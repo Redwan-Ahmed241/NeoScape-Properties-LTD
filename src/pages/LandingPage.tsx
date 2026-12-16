@@ -15,6 +15,8 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Building2, Home, ArrowRight, ChevronDown } from "lucide-react";
 import { publicApi } from "../lib/tenantApi";
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+import BackgroundVideo from "../components/BackgroundVideo";
 import InterestFormModal from "../components/InterestFormModal";
 import Logo from "../components/Logo";
 
@@ -101,10 +103,15 @@ interface PropertyGroup extends BackendProperty {
 
 /** Scroll-reveal text — words progressively light up as user scrolls */
 function RevealText({ text }: { text: string }) {
+  const reducedMotion = usePrefersReducedMotion();
   const containerRef = useRef<HTMLParagraphElement>(null);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    if (reducedMotion) {
+      setProgress(1);
+      return;
+    }
     const el = containerRef.current;
     if (!el) return;
 
@@ -120,7 +127,7 @@ function RevealText({ text }: { text: string }) {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [reducedMotion]);
 
   const words = text.split(" ");
 
@@ -138,13 +145,13 @@ function RevealText({ text }: { text: string }) {
     >
       {words.map((word, i) => {
         const wordProgress = i / words.length;
-        const isLit = progress > wordProgress;
+        const isLit = reducedMotion || progress > wordProgress;
         return (
           <span
             key={i}
             style={{
               color: isLit ? "#f4efe6" : "rgba(207,196,174,0.3)",
-              transition: "color 0.35s ease",
+              transition: reducedMotion ? "none" : "color 0.35s ease",
             }}
           >
             {word}{" "}
@@ -591,11 +598,7 @@ export default function LandingPage() {
         }}
       >
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 0 }}>
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
+          <BackgroundVideo
             style={{
               position: "absolute",
               inset: 0,

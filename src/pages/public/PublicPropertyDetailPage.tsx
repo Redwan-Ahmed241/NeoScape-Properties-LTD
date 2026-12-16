@@ -19,6 +19,7 @@ import {
   ChevronRight
 } from "lucide-react";
 import { publicApi } from "../../lib/tenantApi";
+import BackgroundVideo from "../../components/BackgroundVideo";
 import InterestFormModal from "../../components/InterestFormModal";
 
 interface Room {
@@ -96,9 +97,8 @@ export default function PublicPropertyDetailPage() {
   return (
     <div className="relative min-h-screen bg-black text-white flex flex-col overflow-hidden">
       {/* Background Video */}
-      <video
+      <BackgroundVideo
         className="fixed inset-0 w-full h-full object-cover"
-        autoPlay loop muted playsInline
         src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4"
       />
       <div className="fixed inset-0" style={{ background: "rgba(5,5,5,0.8)" }} />

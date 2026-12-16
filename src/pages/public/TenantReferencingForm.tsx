@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { referencingApi, type ReferencingApplication } from "../../lib/api";
+import BackgroundVideo from "../../components/BackgroundVideo";
 import SignatureCanvas from "../../components/SignatureCanvas";
 import { 
     Loader2, 
@@ -111,7 +112,7 @@ const TenantReferencingForm: React.FC = () => {
     if (loading) {
         return (
             <div className="relative min-h-screen bg-black text-white flex items-center justify-center">
-                <video className="fixed inset-0 w-full h-full object-cover opacity-30" autoPlay loop muted playsInline src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4" />
+                <BackgroundVideo className="fixed inset-0 w-full h-full object-cover opacity-30" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4" />
                 <div className="fixed inset-0 bg-black/60" />
                 <div className="relative z-10 text-center space-y-4">
                     <Loader2 className="w-10 h-10 animate-spin text-white mx-auto" />
@@ -124,7 +125,7 @@ const TenantReferencingForm: React.FC = () => {
     if (error || !app) {
         return (
             <div className="relative min-h-screen bg-black text-white flex items-center justify-center p-4">
-                <video className="fixed inset-0 w-full h-full object-cover opacity-30" autoPlay loop muted playsInline src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4" />
+                <BackgroundVideo className="fixed inset-0 w-full h-full object-cover opacity-30" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4" />
                 <div className="fixed inset-0 bg-black/60" />
                 <div className="relative z-10 max-w-md w-full rounded-2xl p-8 border border-white/10 text-center bg-white/[0.02] backdrop-blur-2xl">
                     <AlertCircle className="w-12 h-12 text-red-400 mx-auto mb-4" />
@@ -140,7 +141,7 @@ const TenantReferencingForm: React.FC = () => {
 
     return (
         <div className="relative min-h-screen bg-black text-white py-12 px-4 overflow-y-auto">
-            <video className="fixed inset-0 w-full h-full object-cover opacity-30" autoPlay loop muted playsInline src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4" />
+            <BackgroundVideo className="fixed inset-0 w-full h-full object-cover opacity-30" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4" />
             <div className="fixed inset-0 bg-black/65" />
 
             <div className="relative z-10 max-w-xl w-full mx-auto" style={{ background: "rgba(10,10,10,0.65)", backdropFilter: "blur(25px)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "24px" }}>

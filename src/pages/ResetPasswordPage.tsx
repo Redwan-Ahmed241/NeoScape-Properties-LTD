@@ -7,6 +7,7 @@ import { motion, type Variants } from "motion/react";
 import { Circle, Eye, EyeOff, Check } from "lucide-react";
 import { updatePassword } from "../services/authService";
 import { supabase } from "../services/supabaseClient";
+import BackgroundVideo from "../components/BackgroundVideo";
 
 const heroContainer: Variants = {
     hidden: { opacity: 0 },
@@ -127,9 +128,9 @@ const ResetPasswordPage: React.FC = () => {
         <main className="flex min-h-screen w-full bg-black selection:bg-white/30 p-2 transition-all duration-500 lg:h-screen lg:overflow-hidden lg:p-4">
             {/* Left Column */}
             <div className="relative hidden w-[52%] flex-col items-center justify-end pb-32 px-12 rounded-3xl overflow-hidden shadow-2xl h-full lg:flex">
-                <video className="absolute inset-0 h-full w-full object-cover" autoPlay muted loop playsInline>
+                <BackgroundVideo className="absolute inset-0 h-full w-full object-cover">
                     <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260506_081238_406ed0e3-5d83-436e-a512-0bbff7ec5b95.mp4" type="video/mp4" />
-                </video>
+                </BackgroundVideo>
                 <motion.div className="relative z-10 w-full max-w-xs space-y-8" variants={heroContainer} initial="hidden" animate="show">
                     <motion.div variants={heroItem} className="flex items-center gap-2">
                         <Circle className="h-5 w-5 fill-white text-white" />

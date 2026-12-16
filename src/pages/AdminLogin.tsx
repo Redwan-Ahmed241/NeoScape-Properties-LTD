@@ -6,6 +6,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { motion, type Variants } from "motion/react";
 import { Circle, Eye, EyeOff, Check } from "lucide-react";
 import { Checkbox } from "../components/ui/checkbox";
+import BackgroundVideo from "../components/BackgroundVideo";
 import { useAuth } from "../hooks/useAuth";
 
 // ─── Animation Variants ──────────────────────────────────────────────────────
@@ -147,18 +148,12 @@ const AdminLogin: React.FC = () => {
       {/* ── Left Column (Hero) ── */}
       <div className="relative hidden w-[52%] flex-col items-center justify-end pb-32 px-12 rounded-3xl overflow-hidden shadow-2xl h-full lg:flex">
         {/* Background Video — no overlay */}
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-        >
+        <BackgroundVideo className="absolute inset-0 h-full w-full object-cover">
           <source
             src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260506_081238_406ed0e3-5d83-436e-a512-0bbff7ec5b95.mp4"
             type="video/mp4"
           />
-        </video>
+        </BackgroundVideo>
 
         {/* Hero Content */}
         <motion.div

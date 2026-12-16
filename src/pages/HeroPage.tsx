@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+import BackgroundVideo from "../components/BackgroundVideo";
 
 // ─── FadeIn ───────────────────────────────────────────────────────────────────
 
@@ -16,19 +18,24 @@ function FadeIn({
   children,
   className = "",
 }: FadeInProps) {
-  const [visible, setVisible] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
+  const [visible, setVisible] = useState(reducedMotion);
 
   useEffect(() => {
+    if (reducedMotion) {
+      setVisible(true);
+      return;
+    }
     const t = setTimeout(() => setVisible(true), delay);
     return () => clearTimeout(t);
-  }, [delay]);
+  }, [delay, reducedMotion]);
 
   return (
     <div
       className={`transition-opacity ${className}`}
       style={{
         opacity: visible ? 1 : 0,
-        transitionDuration: `${duration}ms`,
+        transitionDuration: reducedMotion ? "0ms" : `${duration}ms`,
       }}
     >
       {children}
@@ -98,20 +105,25 @@ interface AnimatedCharProps {
 }
 
 function AnimatedChar({ delay, children }: AnimatedCharProps) {
-  const [visible, setVisible] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
+  const [visible, setVisible] = useState(reducedMotion);
 
   useEffect(() => {
+    if (reducedMotion) {
+      setVisible(true);
+      return;
+    }
     const t = setTimeout(() => setVisible(true), delay);
     return () => clearTimeout(t);
-  }, [delay]);
+  }, [delay, reducedMotion]);
 
   return (
     <span
       className="inline-block"
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible ? "translateX(0)" : "translateX(-18px)",
-        transition: "opacity 500ms ease, transform 500ms ease",
+        transform: visible || reducedMotion ? "translateX(0)" : "translateX(-18px)",
+        transition: reducedMotion ? "none" : "opacity 500ms ease, transform 500ms ease",
       }}
     >
       {children}
@@ -127,18 +139,14 @@ export default function HeroPage() {
   return (
     <div className="relative min-h-screen bg-black text-white flex flex-col overflow-hidden">
       {/* ── Background Video — raw, no overlays ── */}
-      <video
+      <BackgroundVideo
         className="absolute inset-0 w-full h-full object-cover"
-        autoPlay
-        loop
-        muted
-        playsInline
       >
         <source
           src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4"
           type="video/mp4"
         />
-      </video>
+      </BackgroundVideo>
 
       {/* ── All content above video ── */}
       <div className="relative z-10 flex flex-col min-h-screen">

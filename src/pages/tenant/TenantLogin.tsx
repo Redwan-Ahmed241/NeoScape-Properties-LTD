@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Home, CreditCard, FileText } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
+import BackgroundVideo from "../../components/BackgroundVideo";
 
 export default function TenantLogin() {
   const [credentials, setCredentials] = useState({ email: "", password: "" });
@@ -46,9 +47,9 @@ export default function TenantLogin() {
     <main className="flex min-h-screen w-full bg-black selection:bg-white/30 p-2 lg:h-screen lg:overflow-hidden lg:p-4">
       {/* Left Column — Hero */}
       <div className="relative hidden w-[52%] flex-col items-center justify-end pb-32 px-12 rounded-3xl overflow-hidden shadow-2xl h-full lg:flex">
-        <video className="absolute inset-0 h-full w-full object-cover" autoPlay muted loop playsInline>
+        <BackgroundVideo className="absolute inset-0 h-full w-full object-cover">
           <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260506_081238_406ed0e3-5d83-436e-a512-0bbff7ec5b95.mp4" type="video/mp4" />
-        </video>
+        </BackgroundVideo>
         <div className="relative z-10 w-full max-w-xs space-y-8">
           <div className="flex items-center gap-2">
             <div className="w-5 h-5 rounded-full bg-emerald-400" />
