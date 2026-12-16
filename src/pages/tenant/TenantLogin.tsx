@@ -124,6 +124,16 @@ export default function TenantLogin() {
               </div>
             </div>
 
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => navigate("/admin/forgot-password?from=tenant")}
+                className="text-xs text-white/60 hover:text-white transition-colors"
+              >
+                Forgot password?
+              </button>
+            </div>
+
             {error && (
               <div className="flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
                 {error}

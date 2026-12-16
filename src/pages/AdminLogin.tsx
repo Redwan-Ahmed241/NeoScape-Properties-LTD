@@ -280,17 +280,6 @@ const AdminLogin: React.FC = () => {
               </label>
             </div>
 
-            {/* Reset password link (explicit and visible) */}
-            <div className="w-full text-center mt-3">
-              <button
-                type="button"
-                onClick={() => navigate("/admin/forgot-password")}
-                className="text-sm text-white/60 hover:text-white/80 underline"
-              >
-                Reset password
-              </button>
-            </div>
-
             {/* Error message (preserved) */}
             {error && (
               <div className="flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">

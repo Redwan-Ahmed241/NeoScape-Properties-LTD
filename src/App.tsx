@@ -7,6 +7,7 @@ import {
   Routes,
   Route,
   Navigate,
+  useNavigate,
 } from "react-router-dom";
 import AuthenticatedLayout from "./components/AuthenticatedLayout";
 import AdminLogin from "./pages/AdminLogin";
@@ -60,7 +61,8 @@ const VideoShell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 // ─── Admin-only route guard ───────────────────────────────────────────────────
 
 const AdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { isAuthenticated, loading, user } = useAuth();
+  const { isAuthenticated, loading, user, logout } = useAuth();
+  const navigate = useNavigate();
 
   if (loading || (isAuthenticated && !user)) {
     return (
@@ -78,6 +80,8 @@ const AdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   }
 
   if (user?.role !== "admin") {
+    const portalPath = user?.role === "tenant" ? "/tenant/dashboard" : "/";
+    const portalLabel = user?.role === "tenant" ? "Go to Tenant Portal" : "Go to Homepage";
     return (
       <VideoShell>
         <div className="text-center max-w-md mx-auto px-4">
@@ -102,12 +106,25 @@ const AdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           <p className="text-white/40 text-sm mb-6">
             This system is restricted to administrators only.
           </p>
-          <button
-            onClick={() => (window.location.href = "/admin/login")}
-            className="px-6 py-2.5 bg-white text-black rounded-xl text-sm font-semibold hover:bg-white/90 transition-colors"
-          >
-            Return to Login
-          </button>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => navigate(portalPath, { replace: true })}
+              className="w-full sm:w-auto px-6 py-2.5 bg-white text-black rounded-xl text-sm font-semibold hover:bg-white/90 transition-colors"
+            >
+              {portalLabel}
+            </button>
+            <button
+              type="button"
+              onClick={async () => {
+                await logout();
+                navigate("/admin/login", { replace: true });
+              }}
+              className="w-full sm:w-auto px-6 py-2.5 bg-white/10 text-white border border-white/15 rounded-xl text-sm font-semibold hover:bg-white/15 transition-colors"
+            >
+              Sign out
+            </button>
+          </div>
         </div>
       </VideoShell>
     );
@@ -119,7 +136,8 @@ const AdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 // ─── Tenant-only route guard ───────────────────────────────────────────────────
 
 const TenantRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { isAuthenticated, loading, user } = useAuth();
+  const { isAuthenticated, loading, user, logout } = useAuth();
+  const navigate = useNavigate();
 
   if (loading || (isAuthenticated && !user)) {
     return (
@@ -137,6 +155,8 @@ const TenantRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   }
 
   if (user?.role !== "tenant") {
+    const portalPath = user?.role === "admin" ? "/admin" : "/";
+    const portalLabel = user?.role === "admin" ? "Go to Admin Portal" : "Go to Homepage";
     return (
       <VideoShell>
         <div className="text-center max-w-md mx-auto px-4">
@@ -161,12 +181,25 @@ const TenantRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           <p className="text-white/40 text-sm mb-6">
             This system is restricted to verified tenants only.
           </p>
-          <button
-            onClick={() => (window.location.href = "/tenant/login")}
-            className="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-sm font-semibold transition-colors"
-          >
-            Return to Login
-          </button>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => navigate(portalPath, { replace: true })}
+              className="w-full sm:w-auto px-6 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-sm font-semibold transition-colors"
+            >
+              {portalLabel}
+            </button>
+            <button
+              type="button"
+              onClick={async () => {
+                await logout();
+                navigate("/tenant/login", { replace: true });
+              }}
+              className="w-full sm:w-auto px-6 py-2.5 bg-white/10 text-white border border-white/15 rounded-xl text-sm font-semibold hover:bg-white/15 transition-colors"
+            >
+              Sign out
+            </button>
+          </div>
         </div>
       </VideoShell>
     );

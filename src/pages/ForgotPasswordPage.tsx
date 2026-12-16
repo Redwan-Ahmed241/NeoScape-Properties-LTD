@@ -2,7 +2,7 @@
 
 import type React from "react";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { motion, type Variants } from "motion/react";
 import { Circle, ArrowLeft, Check } from "lucide-react";
 import { sendPasswordReset } from "../services/authService";
@@ -33,6 +33,8 @@ const ForgotPasswordPage: React.FC = () => {
     const [error, setError] = useState("");
     const [sent, setSent] = useState(false);
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const loginPath = searchParams.get("from") === "tenant" ? "/tenant/login" : "/admin/login";
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -74,7 +76,7 @@ const ForgotPasswordPage: React.FC = () => {
             {/* Right Column */}
             <div className="flex flex-1 flex-col items-center justify-center py-12 lg:py-6 px-4 sm:px-12 lg:px-16 xl:px-24 overflow-y-auto lg:overflow-hidden">
                 <motion.div className="w-full max-w-xl space-y-8 lg:space-y-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, ease: "easeOut" }}>
-                    <button onClick={() => navigate("/admin/login")} className="flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors">
+                    <button onClick={() => navigate(loginPath)} className="flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors">
                         <ArrowLeft className="h-4 w-4" /> Back to Sign In
                     </button>
 
@@ -92,7 +94,7 @@ const ForgotPasswordPage: React.FC = () => {
                                 <p className="text-white font-medium">Check your inbox</p>
                                 <p className="text-sm text-white/40 mt-1">A password reset link has been sent to <span className="text-white/70">{email}</span>.</p>
                             </div>
-                            <button onClick={() => navigate("/admin/login")} className="mt-2 text-sm font-medium text-white hover:text-white/80 transition-colors">
+                            <button onClick={() => navigate(loginPath)} className="mt-2 text-sm font-medium text-white hover:text-white/80 transition-colors">
                                 Return to Sign In
                             </button>
                         </div>
