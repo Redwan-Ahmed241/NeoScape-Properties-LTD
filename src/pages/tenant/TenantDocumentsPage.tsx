@@ -186,7 +186,7 @@ export default function TenantDocumentsPage() {
                   </div>
 
                   <h4 className="text-sm font-semibold text-white truncate">{doc.name}</h4>
-                  <p className="text-xs text-white/70 capitalize mt-0.5">{doc.type.replace("_", " ")}</p>
+                  <p className="text-xs text-white/70 capitalize mt-0.5">{doc.type.replace(/_/g, " ")}</p>
 
                   {doc.description && (
                     <p className="text-xs text-white/50 mt-2 line-clamp-2">{doc.description}</p>

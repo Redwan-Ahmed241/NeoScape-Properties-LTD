@@ -641,7 +641,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
                     <option value="">-- Choose Room --</option>
                     {rooms.map((r) => (
                       <option key={r.id} value={r.id}>
-                        {r.name} (${r.price}/mo)
+                        {r.name} (£{r.price}/mo)
                       </option>
                     ))}
                   </select>

@@ -257,7 +257,7 @@ export default function PublicPropertyDetailPage() {
                           <Maximize2 className="w-4 h-4 text-emerald-400" />
                           <div>
                             <div className="text-[10px] text-white/65 uppercase font-semibold">Area Size</div>
-                            <div className="text-xs font-semibold text-white">{room.size} sqft</div>
+                            <div className="text-xs font-semibold text-white">{room.size} m²</div>
                           </div>
                         </div>
                         <div className="flex items-center gap-2.5">

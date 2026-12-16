@@ -6,6 +6,21 @@ import { toast } from "sonner";
 import { useTenantRent } from "../../hooks/useTenantRent";
 import { stripeApi } from "../../lib/api";
 
+const formatOrdinal = (n: number): string => {
+  const mod100 = n % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+  switch (n % 10) {
+    case 1:
+      return `${n}st`;
+    case 2:
+      return `${n}nd`;
+    case 3:
+      return `${n}rd`;
+    default:
+      return `${n}th`;
+  }
+};
+
 export default function TenantRentPage() {
   const { schedules, reminders, isLoading, refetch } = useTenantRent();
   const [payingId, setPayingId] = useState<number | null>(null);
@@ -124,7 +139,7 @@ export default function TenantRentPage() {
             <div className="rounded-lg p-3" style={{ background: "rgba(255,255,255,0.03)" }}>
               <Calendar className="w-4 h-4 text-white/70 mb-1" />
               <p className="text-xs text-white/70">Due Day</p>
-              <p className="text-sm font-medium text-white">{activeSchedule.due_day}th of every month</p>
+              <p className="text-sm font-medium text-white">{formatOrdinal(Number(activeSchedule.due_day))} of every month</p>
             </div>
             <div className="rounded-lg p-3" style={{ background: "rgba(255,255,255,0.03)" }}>
               <Clock className="w-4 h-4 text-white/70 mb-1" />

@@ -533,10 +533,10 @@ export default function TenantManagementPage() {
                           </td>
                           <td className="py-4 px-4">
                             <div className="font-medium text-white">
-                              ${a.monthly_rent}/mo
+                              £{a.monthly_rent}/mo
                             </div>
                             <div className="text-white/70 text-xs mt-0.5">
-                              Deposit: ${a.deposit}
+                              Deposit: £{a.deposit}
                             </div>
                           </td>
                           <td className="py-4 px-4">
@@ -932,7 +932,7 @@ export default function TenantManagementPage() {
                       value={r.id}
                       className="bg-[#111] text-white"
                     >
-                      {r.name} - {r.location} (${r.price}/mo)
+                      {r.name} - {r.location} (£{r.price}/mo)
                     </option>
                   ))}
                 </select>

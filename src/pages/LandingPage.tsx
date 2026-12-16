@@ -28,10 +28,10 @@ const VIDEO_URL =
   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4";
 
 const WHY_TEXT =
-  "Managing your tenancy should feel effortless. We handle documents, rent tracking, maintenance requests, and agreements digitally — so you focus on living, not paperwork.";
+  "Managing your tenancy should feel effortless. We handle documents, rent tracking, and agreements digitally — so you focus on living, not paperwork.";
 
 const MARQUEE_TEXT =
-  "ROOMS · DOCUMENTS · RENT TRACKING · AGREEMENTS · MAINTENANCE · DIGITAL SIGNING · TENANT PORTAL · ";
+  "ROOMS · DOCUMENTS · RENT TRACKING · AGREEMENTS · DIGITAL SIGNING · TENANT PORTAL · ";
 
 const FAQ_ITEMS = [
   {
@@ -52,11 +52,11 @@ const FAQ_ITEMS = [
   },
   {
     q: "How do digital agreements work?",
-    a: "Once terms are discussed via chat, our AI drafts an agreement based on the conversation. Both parties review, annotate, and digitally sign — all within the platform.",
+    a: "Once terms are discussed via chat, our AI drafts an agreement based on the conversation. Both parties review and digitally sign — all within the platform.",
   },
   {
     q: "What happens after I move in?",
-    a: "You get full access to the Tenant Portal: view your room details, track rent, submit maintenance requests, manage documents, and communicate with the admin 24/7.",
+    a: "You get full access to the Tenant Portal: view your room details, track rent, manage documents, and communicate with the admin 24/7.",
   },
 ];
 
@@ -838,7 +838,7 @@ export default function LandingPage() {
                   letterSpacing: "-0.02em",
                 }}
               >
-                {propertyGroups.length || "—"}
+                {loading ? "…" : propertyGroups.length}
               </span>
               <span style={{ color: "rgba(244,239,230,0.72)", fontSize: 13 }}>
                 apartments
@@ -854,7 +854,7 @@ export default function LandingPage() {
                   letterSpacing: "-0.02em",
                 }}
               >
-                {totalRoomsCount || "—"}
+                {loading ? "…" : totalRoomsCount}
               </span>
               <span style={{ color: "rgba(244,239,230,0.72)", fontSize: 13 }}>
                 rooms total
@@ -1149,7 +1149,9 @@ export default function LandingPage() {
         >
           Select an apartment to explore its available rooms and amenities.{" "}
           <span style={{ color: "rgba(244,239,230,0.68)" }}>
-            {totalAvailableRoomsCount} of {totalRoomsCount} rooms available across {propertyGroups.length} properties.
+            {loading
+              ? "Loading available apartments and rooms…"
+              : `${totalAvailableRoomsCount} of ${totalRoomsCount} rooms available across ${propertyGroups.length} properties.`}
           </span>
         </p>
 
@@ -1353,7 +1355,7 @@ export default function LandingPage() {
               {
                 icon: "📄",
                 title: "Digital Agreements",
-                desc: "AI-generated contracts from chat conversations. Review, annotate, and digitally sign — no paperwork.",
+                desc: "AI-generated contracts from chat conversations. Review and digitally sign — no paperwork.",
               },
               {
                 icon: "💬",
