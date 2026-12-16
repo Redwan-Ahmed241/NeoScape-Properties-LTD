@@ -25,10 +25,20 @@ import {
   type UserInfo,
 } from "../../lib/tenantApi";
 import { roomsApi } from "../../lib/api";
+import { useAuth } from "../../hooks/useAuth";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "../../components/ui/dialog";
 import ChatWindow from "../../components/ChatWindow";
 import AgreementPanel from "../../components/AgreementPanel";
 
 export default function TenantManagementPage() {
+  const { user: currentUser } = useAuth();
   const isLikelyUuid = (value: string) =>
     /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
       value,
@@ -106,6 +116,21 @@ export default function TenantManagementPage() {
   const [activeChatChannelId, setActiveChatChannelId] = useState<number | null>(null);
   const [chatTenantUsername, setChatTenantUsername] = useState<string>("");
   const [chatLoading, setChatLoading] = useState(false);
+
+  // Role change confirmation state
+  const [pendingRoleChange, setPendingRoleChange] = useState<{
+    user: UserInfo;
+    nextRole: string;
+  } | null>(null);
+  const [isUpdatingRole, setIsUpdatingRole] = useState(false);
+
+  const isCurrentUser = (u: UserInfo) =>
+    Boolean(
+      (currentUser?.backendUserId &&
+        String(u.id) === String(currentUser.backendUserId)) ||
+        (currentUser?.email &&
+          u.email?.toLowerCase() === currentUser.email.toLowerCase()),
+    );
 
   const handleOpenChat = async (assignment: TenantAssignment) => {
     setChatLoading(true);
@@ -243,13 +268,36 @@ export default function TenantManagementPage() {
     }
   };
 
-  const handleRoleChange = async (userId: number, role: string) => {
+  const handleRoleSelectChange = (targetUser: UserInfo, nextRole: string) => {
+    if (nextRole === targetUser.role) return;
+    if (isCurrentUser(targetUser) && targetUser.role === "admin" && nextRole !== "admin") {
+      setError("You cannot remove your own admin role.");
+      return;
+    }
+    setError("");
+    setPendingRoleChange({ user: targetUser, nextRole });
+  };
+
+  const confirmRoleChange = async () => {
+    if (!pendingRoleChange) return;
+    const { user: targetUser, nextRole } = pendingRoleChange;
+    if (isCurrentUser(targetUser) && targetUser.role === "admin" && nextRole !== "admin") {
+      setError("You cannot remove your own admin role.");
+      setPendingRoleChange(null);
+      return;
+    }
+    setIsUpdatingRole(true);
+    setError("");
+    setSuccess("");
     try {
-      await usersApi.setRole(userId, role);
-      setSuccess("User role updated successfully.");
+      await usersApi.setRole(targetUser.id, nextRole);
+      setSuccess(`Updated ${getUserPrimary(targetUser) || targetUser.email} to ${nextRole}.`);
+      setPendingRoleChange(null);
       fetchData();
     } catch (err: any) {
       setError(err?.message || "Failed to update role");
+    } finally {
+      setIsUpdatingRole(false);
     }
   };
 
@@ -683,13 +731,22 @@ export default function TenantManagementPage() {
                         </td>
                       </tr>
                     ) : (
-                      filteredUsers.map((u) => (
+                      filteredUsers.map((u) => {
+                        const isSelfAdmin = isCurrentUser(u) && u.role === "admin";
+                        return (
                         <tr
                           key={u.id}
                           className="hover:bg-white/[0.02] transition-colors group"
                         >
                           <td className="py-4 px-4 font-medium text-white">
-                            {getUserPrimary(u) || u.username}
+                            <span className="inline-flex items-center gap-2">
+                              <span>{getUserPrimary(u) || u.username}</span>
+                              {isCurrentUser(u) && (
+                                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/10 text-white/80">
+                                  You
+                                </span>
+                              )}
+                            </span>
                             {getUserSecondary(u) && (
                               <div className="text-white/40 text-xs">
                                 {getUserSecondary(u)}
@@ -715,11 +772,14 @@ export default function TenantManagementPage() {
                           </td>
                           <td className="py-4 px-4 text-right">
                             <select
+                              aria-label={`Role for ${getUserPrimary(u) || u.email}`}
                               value={u.role}
+                              disabled={isSelfAdmin}
+                              title={isSelfAdmin ? "You cannot remove your own admin role" : undefined}
                               onChange={(e) =>
-                                handleRoleChange(u.id, e.target.value)
+                                handleRoleSelectChange(u, e.target.value)
                               }
-                              className="px-2 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                              className="px-2 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-white focus:outline-none focus:ring-1 focus:ring-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                               <option
                                 value="customer"
@@ -742,7 +802,8 @@ export default function TenantManagementPage() {
                             </select>
                           </td>
                         </tr>
-                      ))
+                        );
+                      })
                     )}
                   </tbody>
                 </table>
@@ -751,6 +812,57 @@ export default function TenantManagementPage() {
           </>
         )}
       </div>
+
+      {/* ── Confirm Role Change Dialog ── */}
+      <Dialog
+        open={Boolean(pendingRoleChange)}
+        onOpenChange={(open) => {
+          if (!open && !isUpdatingRole) setPendingRoleChange(null);
+        }}
+      >
+        <DialogContent className="border-white/10 bg-[#121212] text-white sm:rounded-2xl">
+          <DialogHeader>
+            <DialogTitle>Confirm Role Change</DialogTitle>
+            <DialogDescription className="text-white/70">
+              {pendingRoleChange && (
+                <>
+                  Change role for{" "}
+                  <span className="font-semibold text-white">
+                    {getUserPrimary(pendingRoleChange.user) || pendingRoleChange.user.email}
+                  </span>{" "}
+                  from{" "}
+                  <span className="uppercase font-semibold text-white">
+                    {pendingRoleChange.user.role}
+                  </span>{" "}
+                  to{" "}
+                  <span className="uppercase font-semibold text-emerald-400">
+                    {pendingRoleChange.nextRole}
+                  </span>
+                  ? This immediately changes their portal permissions.
+                </>
+              )}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2 sm:gap-2">
+            <button
+              type="button"
+              disabled={isUpdatingRole}
+              onClick={() => setPendingRoleChange(null)}
+              className="px-4 py-2 rounded-xl border border-white/15 text-white hover:bg-white/5 text-sm font-medium transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              disabled={isUpdatingRole}
+              onClick={confirmRoleChange}
+              className="px-4 py-2 rounded-xl bg-white text-black hover:bg-white/90 text-sm font-semibold transition-colors disabled:opacity-50"
+            >
+              {isUpdatingRole ? "Updating…" : "Confirm Role Change"}
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* ── Assign Tenant Modal ── */}
       {showAssignModal && (
