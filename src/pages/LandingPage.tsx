@@ -28,19 +28,16 @@ const VIDEO_URL =
   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4";
 
 const WHY_TEXT =
-  "Managing your tenancy should feel effortless. We handle documents, rent tracking, and agreements digitally — so you focus on living, not paperwork.";
-
-const MARQUEE_TEXT =
-  "ROOMS · DOCUMENTS · RENT TRACKING · AGREEMENTS · DIGITAL SIGNING · TENANT PORTAL · ";
+  "Your documents, rent schedule and tenancy agreement live in one account. You can read, sign and message the admin without printing anything.";
 
 const FAQ_ITEMS = [
   {
     q: "How do I browse available rooms?",
-    a: "Simply scroll down to the Available Apartments section. Browse properties by location and view rooms nested under each apartment with real-time availability.",
+    a: "Scroll to the apartments section. Rooms are listed under each property, with their availability.",
   },
   {
     q: "What documents do I need to apply?",
-    a: "Typically a valid ID, proof of income, and a reference. Our digital document center makes uploading and managing these seamless — no paperwork needed.",
+    a: "Typically a valid ID, proof of income, and a reference. You upload them in the Tenant Portal.",
   },
   {
     q: "How does rent payment work?",
@@ -48,15 +45,15 @@ const FAQ_ITEMS = [
   },
   {
     q: "Can I chat with the property admin?",
-    a: "Yes! Our built-in messaging system lets you communicate directly with the admin, share files, and even generate digital agreements from your conversations.",
+    a: "Yes. The built-in messaging system lets you communicate directly with the admin, share files, and even generate digital agreements from your conversations.",
   },
   {
     q: "How do digital agreements work?",
-    a: "Once terms are discussed via chat, our AI drafts an agreement based on the conversation. Both parties review and digitally sign — all within the platform.",
+    a: "Once terms are discussed via chat, our AI drafts an agreement based on the conversation. Both of you review it and sign on screen.",
   },
   {
     q: "What happens after I move in?",
-    a: "You get full access to the Tenant Portal: view your room details, track rent, manage documents, and communicate with the admin 24/7.",
+    a: "You get full access to the Tenant Portal: view your room details, track rent, manage documents, and message the admin.",
   },
 ];
 
@@ -691,36 +688,6 @@ export default function LandingPage() {
             padding: "140px clamp(16px, 4vw, 26px) 46px",
           }}
         >
-          <div
-            className="neo-anim-fade"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-              marginBottom: 18,
-              animationDelay: "0.2s",
-            }}
-          >
-            <span
-              style={{
-                width: 9,
-                height: 9,
-                borderRadius: "50%",
-                background: "#10b981",
-                boxShadow: "0 0 0 4px rgba(16,185,129,0.25)",
-              }}
-            />
-            <span
-              style={{
-                fontFamily: "'IBM Plex Mono', monospace",
-                fontSize: "11.5px",
-                letterSpacing: ".14em",
-                color: "rgba(244,239,230,0.85)",
-              }}
-            >
-              NEOSCAPE · PROPERTY MANAGEMENT SYSTEM
-            </span>
-          </div>
 
           <h1
             style={{
@@ -773,8 +740,8 @@ export default function LandingPage() {
                 color: "rgba(244,239,230,0.9)",
               }}
             >
-              Explore verified apartments and rooms with transparent pricing. Digital
-              agreements, automated rent tracking, and hassle-free living.
+              See apartments and rooms with their monthly rent. Sign your agreement
+              online and check what is due from your tenant account.
             </p>
 
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
@@ -860,22 +827,6 @@ export default function LandingPage() {
                 rooms total
               </span>
             </div>
-
-            <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-              <span
-                style={{
-                  fontFamily: "'IBM Plex Mono', monospace",
-                  fontWeight: 600,
-                  fontSize: 24,
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                24/7
-              </span>
-              <span style={{ color: "rgba(244,239,230,0.72)", fontSize: 13 }}>
-                tenant support
-              </span>
-            </div>
           </div>
         </div>
       </section>
@@ -891,33 +842,7 @@ export default function LandingPage() {
           padding: "130px clamp(16px, 4vw, 26px) 110px",
         }}
       >
-        <div className="grid grid-cols-1 md:grid-cols-[minmax(120px,220px)_1fr] gap-8">
-          <div
-            className="hidden md:block"
-            style={{
-              position: "sticky",
-              top: 110,
-              fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: "11.5px",
-              letterSpacing: ".14em",
-              color: "rgba(244,239,230,0.68)",
-              paddingTop: 10,
-            }}
-          >
-            WHY NEOSCAPE
-            <br />
-            <span
-              aria-hidden="true"
-              style={{
-                display: "inline-block",
-                width: 44,
-                height: 2,
-                background: "#10b981",
-                marginTop: 10,
-              }}
-            />
-          </div>
-
+        <div>
           <RevealText text={WHY_TEXT} />
         </div>
       </section>
@@ -1022,7 +947,7 @@ export default function LandingPage() {
               </em>
             </span>
             <span className="hidden md:flex items-center gap-3 text-white/70 text-sm flex-none max-w-[300px]">
-              <span>Digital applications, document submission, fast approvals.</span>
+              <span>Apply and upload your documents online.</span>
               <span className="neo-action-arrow text-lg">→</span>
             </span>
           </Link>
@@ -1059,7 +984,7 @@ export default function LandingPage() {
                   color: "rgba(244,239,230,0.72)",
                 }}
               >
-                hassle-free
+                and settle in
               </em>
             </span>
             <span className="hidden md:flex items-center gap-3 text-white/70 text-sm flex-none max-w-[300px]">
@@ -1067,30 +992,6 @@ export default function LandingPage() {
               <span className="neo-action-arrow text-lg">→</span>
             </span>
           </Link>
-        </div>
-
-        <div
-          aria-hidden="true"
-          style={{
-            overflow: "hidden",
-            borderTop: "1px solid rgba(255,255,255,0.06)",
-            padding: "16px 0",
-            whiteSpace: "nowrap",
-          }}
-        >
-          <div className="neo-marquee">
-            <span
-              style={{
-                fontFamily: "'IBM Plex Mono', monospace",
-                fontSize: "12.5px",
-                letterSpacing: ".18em",
-                color: "rgba(244,239,230,0.25)",
-              }}
-            >
-              {MARQUEE_TEXT}
-              {MARQUEE_TEXT}
-            </span>
-          </div>
         </div>
       </section>
 
@@ -1107,17 +1008,6 @@ export default function LandingPage() {
         }}
       >
         <div style={{ marginBottom: 8 }}>
-          <div
-            style={{
-              fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: "11.5px",
-              letterSpacing: ".14em",
-              color: "rgba(244,239,230,0.68)",
-              marginBottom: 14,
-            }}
-          >
-            OUR PORTFOLIO
-          </div>
           <h2
             style={{
               margin: 0,
@@ -1317,17 +1207,6 @@ export default function LandingPage() {
           ═════════════════════════════════════════════════════════════════ */}
       <section style={{ background: "#080808", color: "#f4efe6", padding: "96px 0" }}>
         <div style={{ maxWidth: 1380, margin: "0 auto", padding: "0 clamp(16px, 4vw, 26px)" }}>
-          <div
-            style={{
-              fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: "11.5px",
-              letterSpacing: ".14em",
-              color: "rgba(244,239,230,0.3)",
-              marginBottom: 14,
-            }}
-          >
-            PLATFORM FEATURES
-          </div>
           <h2
             style={{
               margin: "0 0 50px",
@@ -1337,7 +1216,7 @@ export default function LandingPage() {
               lineHeight: 1.1,
             }}
           >
-            Everything you need,{" "}
+            What you can do{" "}
             <em
               style={{
                 fontFamily: "'Playfair Display', Georgia, serif",
@@ -1346,26 +1225,23 @@ export default function LandingPage() {
                 color: "#10b981",
               }}
             >
-              built in.
+              once you sign in
             </em>
           </h2>
 
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
-                icon: "📄",
                 title: "Digital Agreements",
-                desc: "AI-generated contracts from chat conversations. Review and digitally sign — no paperwork.",
+                desc: "AI drafts a contract from your chat. You review it and sign on screen.",
               },
               {
-                icon: "💬",
                 title: "Admin-Tenant Chat",
                 desc: "Direct messaging with file sharing. Discuss terms, share documents, and keep everything in one thread.",
               },
               {
-                icon: "📊",
                 title: "Rent Tracking",
-                desc: "Automated schedules, due date reminders, and full payment history. Never miss a payment again.",
+                desc: "Due dates, reminders and your payment history.",
               },
             ].map((feat) => (
               <div
@@ -1378,7 +1254,6 @@ export default function LandingPage() {
                   padding: "32px 28px",
                 }}
               >
-                <div style={{ fontSize: 36, marginBottom: 20 }}>{feat.icon}</div>
                 <h3 style={{ margin: "0 0 10px", fontSize: 20, fontWeight: 700 }}>
                   {feat.title}
                 </h3>
@@ -1474,8 +1349,8 @@ export default function LandingPage() {
                 <Logo size="md" height="3rem" color="#10b981" />
               </div>
               <p style={{ fontSize: "13.5px", lineHeight: 1.6, maxWidth: "36ch" }}>
-                A centralized property management ecosystem. Digital documents,
-                automated rent tracking, and transparent tenant-admin communication.
+                Rooms, documents, rent and messages
+                for NeoScape tenants and admins.
               </p>
             </div>
 

@@ -92,7 +92,7 @@ export default function TenantSignUp() {
           </div>
           <div className="space-y-2">
             <h1 className="text-4xl font-medium tracking-tight text-white">Create Tenant Account</h1>
-            <p className="text-sm leading-relaxed text-white/60">Register to connect with your assigned property and start managing your tenancy.</p>
+            <p className="text-sm leading-relaxed text-white/60">Register to see your assigned room.</p>
           </div>
           <div className="space-y-2">
             {[

@@ -755,7 +755,7 @@ export default function TenantManagementPage() {
                           </td>
                           <td className="py-4 px-4 text-white/70">{u.email}</td>
                           <td className="py-4 px-4 text-white/70">
-                            {u.phone || "—"}
+                            {u.phone || "Not set"}
                           </td>
                           <td className="py-4 px-4">
                             <span

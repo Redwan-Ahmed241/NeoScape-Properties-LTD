@@ -12,7 +12,6 @@ import {
   Bed, 
   Bath, 
   Check, 
-  Sparkles,
   MapPin,
   Layers,
   ChevronLeft,
@@ -121,10 +120,6 @@ export default function PublicPropertyDetailPage() {
                 <ArrowLeft className="w-4 h-4" />
                 <span className="text-sm font-semibold">Back to Properties</span>
               </Link>
-              
-              <span className="hidden md:inline-block text-sm text-white/70">
-                NeoScape Luxury Portfolio
-              </span>
             </div>
           </div>
         </header>
@@ -135,10 +130,10 @@ export default function PublicPropertyDetailPage() {
             <MapPin className="w-3.5 h-3.5" /> {decodedPropertyName}
           </div>
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white mb-2">
-            Available Residencies
+            Available rooms
           </h1>
           <p className="text-white/70 text-sm max-w-xl mx-auto">
-            Browse our catalog of premium suites and spaces in {decodedPropertyName}. Book a tour or express your interest directly.
+            Rooms in {decodedPropertyName}. Send an enquiry for any of them.
           </p>
         </section>
 
@@ -248,7 +243,7 @@ export default function PublicPropertyDetailPage() {
 
                       {/* Description */}
                       <p className="text-white/60 text-sm leading-relaxed mb-6">
-                        {room.description || "Experience standard high-quality living spaces curated by NeoScape Properties. Features modern finishes and excellent natural lighting."}
+                        {room.description || "No description yet."}
                       </p>
 
                       {/* Specs Row */}
@@ -305,11 +300,7 @@ export default function PublicPropertyDetailPage() {
                     </div>
 
                     {/* Booking interest CTA */}
-                    <div className="mt-8 pt-6 border-t border-white/[0.06] flex items-center justify-between">
-                      <div className="flex items-center gap-2 text-emerald-400 text-xs font-medium">
-                        <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-                        Ready to Move In
-                      </div>
+                    <div className="mt-8 pt-6 border-t border-white/[0.06] flex items-center justify-end">
                       <button
                         onClick={() => handleOpenInterest(room.id, room.name)}
                         className="px-6 py-3 bg-white hover:bg-white/90 active:scale-95 text-black font-semibold text-sm rounded-xl transition-all shadow-lg shadow-white/5"

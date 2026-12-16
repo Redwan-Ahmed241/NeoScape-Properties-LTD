@@ -30,7 +30,7 @@ export default function TenantDashboard() {
       <div>
         <h1 className="text-2xl font-semibold text-white">Welcome back</h1>
         <p className="text-white/70 text-sm mt-1">
-          Your tenant dashboard — everything about your stay in one place.
+          Your room, rent and documents.
         </p>
       </div>
 
@@ -56,14 +56,14 @@ export default function TenantDashboard() {
         {[
           {
             label: "Property",
-            value: assignment?.property_name || "—",
+            value: assignment?.property_name || "Not set",
             icon: Home,
             color: "text-blue-400",
             bg: "bg-blue-500/10",
           },
           {
             label: "Monthly Rent",
-            value: assignment ? `£${Number(assignment.monthly_rent).toLocaleString()}` : "—",
+            value: assignment ? `£${Number(assignment.monthly_rent).toLocaleString()}` : "Not set",
             icon: CreditCard,
             color: "text-emerald-400",
             bg: "bg-emerald-500/10",
@@ -80,7 +80,7 @@ export default function TenantDashboard() {
             label: "Next Due",
             value: upcomingReminders.length > 0
               ? new Date(upcomingReminders[0].dueDate).toLocaleDateString("en-GB", { day: "numeric", month: "short" })
-              : "—",
+              : "Not set",
             sub: upcomingReminders.length > 0 ? `in ${upcomingReminders[0].daysUntilDue} days` : undefined,
             icon: Clock,
             color: "text-purple-400",

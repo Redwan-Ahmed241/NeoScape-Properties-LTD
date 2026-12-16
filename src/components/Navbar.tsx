@@ -78,7 +78,7 @@ const Navbar: React.FC = () => {
           results.push({
             id: `rent-${r.id}`,
             type: "rent",
-            title: `Rent due — ${r.roomName}`,
+            title: `Rent due: ${r.roomName}`,
             body: `${tenantLabel} · £${r.amount.toLocaleString()} due ${new Date(r.dueDate).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`,
             read: false,
           });
@@ -101,7 +101,7 @@ const Navbar: React.FC = () => {
             results.push({
               id: `doc-${doc.id}`,
               type: "document",
-              title: `Document expiring — ${doc.name}`,
+              title: `Document expiring: ${doc.name}`,
               body: `Expires in ${daysLeft} day${daysLeft === 1 ? "" : "s"} (${new Date(doc.expiryDate).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })})`,
               read: false,
             });

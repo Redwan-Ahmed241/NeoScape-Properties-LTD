@@ -180,15 +180,15 @@ const AdminLogin: React.FC = () => {
               Welcome Back
             </h1>
             <p className="text-sm leading-relaxed text-white/60 px-4">
-              Sign in to continue managing your workspace and profile.
+              Sign in to manage properties and tenants.
             </p>
           </motion.div>
 
           {/* Steps */}
           <motion.div variants={heroItem} className="space-y-2">
-            <StepItem number={1} text="Access your dashboard" active />
-            <StepItem number={2} text="Manage your properties" />
-            <StepItem number={3} text="Continue your journey" />
+            <StepItem number={1} text="Sign in" active />
+            <StepItem number={2} text="Pick a property" />
+            <StepItem number={3} text="Manage rooms, rent and documents" />
           </motion.div>
         </motion.div>
       </div>

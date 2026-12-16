@@ -214,9 +214,9 @@ const AdminSignUp: React.FC = () => {
 
                     {/* Steps */}
                     <motion.div variants={heroItem} className="space-y-2">
-                        <StepItem number={1} text="Register your identity" active />
-                        <StepItem number={2} text="Configure your workspace" />
-                        <StepItem number={3} text="Finalize your profile" />
+                        <StepItem number={1} text="Create your account" active />
+                        <StepItem number={2} text="Add your properties" />
+                        <StepItem number={3} text="Manage rooms and rent" />
                     </motion.div>
                 </motion.div>
             </div>
@@ -232,10 +232,10 @@ const AdminSignUp: React.FC = () => {
                     {/* Header */}
                     <div className="space-y-1.5">
                         <h2 className="text-3xl font-medium tracking-tight text-white">
-                            Create New Profile
+                            Create account
                         </h2>
                         <p className="text-sm text-white/70">
-                            Input your basic details to begin your NeoScape journey.
+                            Enter your details to create an admin account.
                         </p>
                     </div>
 

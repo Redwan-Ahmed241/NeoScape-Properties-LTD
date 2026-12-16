@@ -469,8 +469,8 @@ const RoomDetailPage: React.FC = () => {
               {[
                 { label: "Due Amount", value: formatPrice(monthlyDue), sub: "per month", accent: "rgba(99,102,241,0.15)", color: "text-white" },
                 { label: "Total Paid", value: formatPrice(totalPaid), sub: "all time", accent: "rgba(16,185,129,0.15)", color: "text-emerald-400" },
-                { label: "Last Payment", value: lastPayment?.paidDate ? formatDate(lastPayment.paidDate) : "—", sub: "date", accent: "rgba(139,92,246,0.15)", color: "text-white" },
-                { label: "Tenant", value: activeSchedule?.tenantName || "—", sub: "active tenant", accent: "rgba(245,158,11,0.15)", color: "text-white" },
+                { label: "Last Payment", value: lastPayment?.paidDate ? formatDate(lastPayment.paidDate) : "Not set", sub: "date", accent: "rgba(139,92,246,0.15)", color: "text-white" },
+                { label: "Tenant", value: activeSchedule?.tenantName || "Not set", sub: "active tenant", accent: "rgba(245,158,11,0.15)", color: "text-white" },
               ].map(({ label, value, sub, accent, color }) => (
                 <div key={label} className="rounded-2xl p-4 ds-card" style={{ borderLeft: `3px solid ${accent.replace("0.15", "0.5")}` }}>
                   <p className="text-xs font-medium text-white/65 uppercase tracking-wider">{label}</p>

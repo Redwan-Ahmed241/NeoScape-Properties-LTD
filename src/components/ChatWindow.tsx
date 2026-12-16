@@ -185,7 +185,7 @@ export default function ChatWindow({ channelId }: ChatWindowProps) {
                       <div className="min-w-0 flex-1">
                         <p className="text-xs text-white/80 font-medium truncate">{msg.file_name || "Attachment"}</p>
                         <p className="text-[10px] text-emerald-400/70 font-semibold uppercase tracking-wider mt-0.5">
-                          {msg.extracted_text ? "✓ Text Extracted by AI" : "⚡ Extracted"}
+                          {msg.extracted_text ? "Text extracted by AI" : "Extracted"}
                         </p>
                       </div>
                       <a

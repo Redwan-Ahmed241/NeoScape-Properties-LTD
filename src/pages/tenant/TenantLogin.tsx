@@ -59,7 +59,7 @@ export default function TenantLogin() {
           </div>
           <div className="space-y-2">
             <h1 className="text-4xl font-medium tracking-tight text-white">Tenant Portal</h1>
-            <p className="text-sm leading-relaxed text-white/60">Your home management dashboard — everything in one place.</p>
+            <p className="text-sm leading-relaxed text-white/60">Your room, rent and documents.</p>
           </div>
           <div className="space-y-2">
             {[

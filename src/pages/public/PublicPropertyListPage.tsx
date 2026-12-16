@@ -3,7 +3,7 @@
 import type React from "react";
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Building2, Search, ArrowRight, PoundSterling, Home, Key, LogIn, Sparkles, Menu, X } from "lucide-react";
+import { Building2, Search, ArrowRight, PoundSterling, Home, Key, LogIn, Menu, X } from "lucide-react";
 import { publicApi } from "../../lib/tenantApi";
 import BackgroundVideo from "../../components/BackgroundVideo";
 
@@ -135,14 +135,11 @@ export default function PublicPropertyListPage() {
 
         {/* Hero Section */}
         <section className="py-12 md:py-16 text-center max-w-4xl mx-auto px-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-emerald-400 text-xs font-medium mb-6">
-            <Sparkles className="w-3.5 h-3.5" /> Luxury Real Estate Collection
-          </div>
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white mb-4">
-            Explore Premium Properties
+            Our properties
           </h1>
           <p className="text-white/70 text-base max-w-xl mx-auto mb-8">
-            Select one of our high-end locations to explore available rooms, suites, and premium amenities.
+            Pick a property to see its rooms and rent.
           </p>
 
           {/* Search bar */}
@@ -163,7 +160,7 @@ export default function PublicPropertyListPage() {
           {loading ? (
             <div className="py-24 text-center">
               <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-white mx-auto mb-4" />
-              <p className="text-white/70 text-sm">Discovering locations...</p>
+              <p className="text-white/70 text-sm">Loading properties...</p>
             </div>
           ) : error ? (
             <div className="py-16 text-center text-red-400/80 bg-red-500/5 border border-red-500/10 rounded-2xl max-w-md mx-auto">

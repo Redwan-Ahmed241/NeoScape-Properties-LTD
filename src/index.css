@@ -140,11 +140,6 @@
   to   { opacity: 1; }
 }
 
-@keyframes neo-marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
 @keyframes neo-scroll-cue {
   0%, 100% { transform: translateY(0); opacity: 1; }
   50%      { transform: translateY(6px); opacity: 0.4; }
@@ -157,13 +152,6 @@
 
 .neo-anim-fade {
   animation: neo-fade 1s ease both;
-}
-
-.neo-marquee {
-  display: inline-flex;
-  gap: 0;
-  animation: neo-marquee 28s linear infinite;
-  will-change: transform;
 }
 
 .neo-scroll-cue {
@@ -244,10 +232,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .neo-marquee {
-    animation: none;
-  }
-
   .neo-scroll-cue {
     animation: none;
     opacity: 0.7;
