@@ -33,6 +33,18 @@ interface RoomOption {
   label: string; // "location → name"
 }
 
+const formatLocalDate = (year: number, monthIndex: number, day: number): string =>
+  `${year}-${String(monthIndex + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+const getClampedDueDate = (year: number, monthIndex: number, dueDay: number): string => {
+  const lastDayOfMonth = new Date(year, monthIndex + 1, 0).getDate();
+  const clampedDay = Math.min(Math.max(1, dueDay || 1), lastDayOfMonth);
+  return formatLocalDate(year, monthIndex, clampedDay);
+};
+
+const formatLocalYearMonth = (date: Date): string =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+
 const RentScheduler: React.FC = () => {
   const isLikelyUuid = (value: string) =>
     /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
@@ -228,15 +240,20 @@ const RentScheduler: React.FC = () => {
     const schedule = schedules.find((s) => s.id === scheduleId);
     if (schedule && newPayment.amount) {
       const today = new Date();
-      const dueDate = new Date(
+      const dueDateStr = getClampedDueDate(
         today.getFullYear(),
         today.getMonth(),
         schedule.dueDay,
       );
+      const paidDateStr = formatLocalDate(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate(),
+      );
       try {
         const payment = await rentSchedulesApi.recordPayment(scheduleId, {
-          dueDate: dueDate.toISOString().split("T")[0],
-          paidDate: today.toISOString().split("T")[0],
+          dueDate: dueDateStr,
+          paidDate: paidDateStr,
           amount: newPayment.amount || schedule.monthlyRent,
           paidAmount: newPayment.paidAmount || newPayment.amount || 0,
           status:
@@ -271,8 +288,7 @@ const RentScheduler: React.FC = () => {
   };
 
   const getPaymentStatus = (schedule: RentSchedule): string => {
-    const today = new Date();
-    const currentMonth = today.toISOString().slice(0, 7);
+    const currentMonth = formatLocalYearMonth(new Date());
 
     const currentMonthPayment = schedule.paymentHistory.find((payment) =>
       payment.dueDate.startsWith(currentMonth),
