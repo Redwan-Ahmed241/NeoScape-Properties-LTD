@@ -1,7 +1,14 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { FileText, Loader2, Award, PenTool, CheckCircle, AlertCircle, RefreshCw } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
 import SignatureCanvas from "./SignatureCanvas";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "./ui/dialog";
 
 interface Agreement {
   id: number;
@@ -357,23 +364,22 @@ export default function AgreementPanel({ channelId }: AgreementPanelProps) {
       </div>
 
       {/* Signature canvas popup modal */}
-      {signing && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-          <div 
-            className="w-full max-w-lg rounded-2xl p-6 border border-white/10 flex flex-col gap-4"
-            style={{ background: "rgba(18,18,18,0.98)" }}
-          >
-            <h4 className="text-sm font-semibold text-white flex items-center gap-2">
+      <Dialog open={signing} onOpenChange={(open) => { if (!open && !generating) setSigning(false); }}>
+        <DialogContent className="w-full max-w-lg rounded-2xl p-6 border border-white/10 bg-[#121212] text-white sm:rounded-2xl">
+          <DialogHeader className="text-left space-y-1.5 pr-10">
+            <DialogTitle className="text-sm font-semibold text-white flex items-center gap-2">
               <PenTool className="w-4 h-4 text-emerald-400" /> Draw Your Digital Signature
-            </h4>
-            <p className="text-[10px] text-white/70">Use your mouse or touchscreen to sign in the pad below. Your signature will be saved as vector SVG path data.</p>
-            <SignatureCanvas 
-              onSave={handleSign}
-              onCancel={() => setSigning(false)}
-            />
-          </div>
-        </div>
-      )}
+            </DialogTitle>
+            <DialogDescription className="text-xs text-white/70">
+              Use your mouse or touchscreen to sign in the pad below. Your signature will be saved as vector SVG path data.
+            </DialogDescription>
+          </DialogHeader>
+          <SignatureCanvas
+            onSave={handleSign}
+            onCancel={() => setSigning(false)}
+          />
+        </DialogContent>
+      </Dialog>
 
       {/* Bottom control panel */}
       {agreement && (

@@ -12,7 +12,7 @@
  */
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { Building2, Home, ArrowRight, ChevronDown } from "lucide-react";
 import { publicApi } from "../lib/tenantApi";
 import InterestFormModal from "../components/InterestFormModal";
@@ -242,7 +242,9 @@ function RoomCard({
         {availableImages.length > 1 && (
           <>
             <button
+              type="button"
               onClick={prevImg}
+              aria-label="Previous room photo"
               className="absolute top-0 bottom-0 left-0 w-10 z-20 flex items-center justify-start pl-2 opacity-0 group-hover:opacity-100 transition-opacity"
             >
               <span className="w-6 h-6 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center text-xs backdrop-blur">
@@ -250,7 +252,9 @@ function RoomCard({
               </span>
             </button>
             <button
+              type="button"
               onClick={nextImg}
+              aria-label="Next room photo"
               className="absolute top-0 bottom-0 right-0 w-10 z-20 flex items-center justify-end pr-2 opacity-0 group-hover:opacity-100 transition-opacity"
             >
               <span className="w-6 h-6 rounded-full bg-black/50 border border-white/30 text-white flex items-center justify-center text-xs backdrop-blur">
@@ -923,7 +927,7 @@ export default function LandingPage() {
             </span>
           </a>
 
-          <div className="neo-action-row" onClick={() => navigate("/tenant/signup")}>
+          <Link to="/tenant/signup" className="neo-action-row">
             <span
               style={{
                 fontFamily: "'IBM Plex Mono', monospace",
@@ -962,9 +966,9 @@ export default function LandingPage() {
               <span>Digital applications, document submission, fast approvals.</span>
               <span className="neo-action-arrow text-lg">→</span>
             </span>
-          </div>
+          </Link>
 
-          <div className="neo-action-row" onClick={() => navigate("/tenant/login")}>
+          <Link to="/tenant/login" className="neo-action-row">
             <span
               style={{
                 fontFamily: "'IBM Plex Mono', monospace",
@@ -1003,7 +1007,7 @@ export default function LandingPage() {
               <span>Digital agreements, inventory checklists, and support.</span>
               <span className="neo-action-arrow text-lg">→</span>
             </span>
-          </div>
+          </Link>
         </div>
 
         <div
@@ -1127,7 +1131,7 @@ export default function LandingPage() {
               <select
                 value={selectedPropertyFilter}
                 onChange={(e) => setSelectedPropertyFilter(e.target.value)}
-                className="appearance-none bg-white/5 border border-white/10 rounded-full px-4 py-2 pr-9 text-xs font-semibold text-white/80 cursor-pointer focus:outline-none focus:border-emerald-500"
+                className="appearance-none bg-white/5 border border-white/10 rounded-full px-4 py-2 pr-9 text-xs font-semibold text-white/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus:border-emerald-500"
               >
                 <option value="ALL" className="bg-neutral-900 text-white">All Apartments ({propertyGroups.length})</option>
                 {propertyGroups.map((g) => (

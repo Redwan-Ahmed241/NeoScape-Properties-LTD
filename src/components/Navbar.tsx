@@ -274,8 +274,9 @@ const Navbar: React.FC = () => {
                                 <FileText className="w-3.5 h-3.5 text-white/70" />
                               )}
                             </div>
-                            <div
-                              className="flex-1 min-w-0 cursor-pointer hover:text-white/90"
+                            <button
+                              type="button"
+                              className="flex-1 min-w-0 text-left cursor-pointer hover:text-white/90"
                               onClick={() => {
                                 if (n.link) {
                                   setIsBellOpen(false);
@@ -290,7 +291,7 @@ const Navbar: React.FC = () => {
                               <p className="text-xs text-white/70 mt-0.5 leading-relaxed">
                                 {n.body}
                               </p>
-                            </div>
+                            </button>
                             <button
                               onClick={() => handleDismiss(n.id)}
                               className="shrink-0 text-white/65 hover:text-white/50 transition-colors mt-0.5"

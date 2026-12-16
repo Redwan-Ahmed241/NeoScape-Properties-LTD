@@ -90,7 +90,7 @@ export default function TenantDocumentsPage() {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="e.g. Passport Copy"
-                className="w-full h-10 rounded-lg px-3 text-sm text-white bg-white/5 border border-white/10 focus:outline-none focus:border-white/30"
+                className="w-full h-10 rounded-lg px-3 text-sm text-white bg-white/5 border border-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus:border-white/30"
               />
             </div>
             <div>
@@ -98,7 +98,7 @@ export default function TenantDocumentsPage() {
               <select
                 value={form.type}
                 onChange={(e) => setForm({ ...form, type: e.target.value })}
-                className="w-full h-10 rounded-lg px-3 text-sm text-white bg-white/5 border border-white/10 focus:outline-none focus:border-white/30"
+                className="w-full h-10 rounded-lg px-3 text-sm text-white bg-white/5 border border-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus:border-white/30"
               >
                 {DOC_TYPES.map((t) => (
                   <option key={t.value} value={t.value} className="bg-neutral-900 text-white">
@@ -116,7 +116,7 @@ export default function TenantDocumentsPage() {
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               placeholder="e.g. Valid until 2030"
-              className="w-full h-10 rounded-lg px-3 text-sm text-white bg-white/5 border border-white/10 focus:outline-none focus:border-white/30"
+              className="w-full h-10 rounded-lg px-3 text-sm text-white bg-white/5 border border-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus:border-white/30"
             />
           </div>
 

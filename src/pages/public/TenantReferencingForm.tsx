@@ -179,7 +179,7 @@ const TenantReferencingForm: React.FC = () => {
                                 <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">3-Year Address History</label>
                                 <textarea
                                     rows={3}
-                                    className="w-full p-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-white/20"
+                                    className="w-full p-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus:border-white/20"
                                     placeholder="Enter your previous residential addresses for the last 3 years..."
                                     value={addressHistory}
                                     onChange={(e) => setAddressHistory(e.target.value)}
@@ -191,7 +191,7 @@ const TenantReferencingForm: React.FC = () => {
                                     <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Current Landlord Name</label>
                                     <input
                                         type="text"
-                                        className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-white/20"
+                                        className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus:border-white/20"
                                         placeholder="Name"
                                         value={currentLandlordName}
                                         onChange={(e) => setCurrentLandlordName(e.target.value)}
@@ -201,7 +201,7 @@ const TenantReferencingForm: React.FC = () => {
                                     <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Landlord Email / Phone</label>
                                     <input
                                         type="text"
-                                        className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-white/20"
+                                        className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus:border-white/20"
                                         placeholder="Contact details"
                                         value={currentLandlordContact}
                                         onChange={(e) => setCurrentLandlordContact(e.target.value)}
@@ -228,7 +228,7 @@ const TenantReferencingForm: React.FC = () => {
                                     <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Current Employer Name</label>
                                     <input
                                         type="text"
-                                        className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-white/20"
+                                        className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus:border-white/20"
                                         placeholder="Employer"
                                         value={employerName}
                                         onChange={(e) => setEmployerName(e.target.value)}
@@ -239,7 +239,7 @@ const TenantReferencingForm: React.FC = () => {
                                     <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Employer Contact Person</label>
                                     <input
                                         type="text"
-                                        className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-white/20"
+                                        className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus:border-white/20"
                                         placeholder="HR/Manager Email"
                                         value={employerContact}
                                         onChange={(e) => setEmployerContact(e.target.value)}
@@ -251,7 +251,7 @@ const TenantReferencingForm: React.FC = () => {
                                 <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Gross Annual Salary (£)</label>
                                 <input
                                     type="number"
-                                    className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-white/20"
+                                    className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus:border-white/20"
                                     placeholder="e.g. 35000"
                                     value={annualSalary}
                                     onChange={(e) => setAnnualSalary(e.target.value)}

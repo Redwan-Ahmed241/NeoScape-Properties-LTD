@@ -242,11 +242,12 @@ export default function ChatWindow({ channelId }: ChatWindowProps) {
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           placeholder="Type message here..."
-          className="h-10 flex-1 px-4 bg-white/[0.04] border border-white/10 rounded-xl text-xs text-white placeholder:text-white/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/50"
+          className="h-10 flex-1 px-4 bg-white/[0.04] border border-white/10 rounded-xl text-xs text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-1 focus:ring-emerald-500/50"
         />
 
         <button
           type="submit"
+          aria-label="Send message"
           className="p-2.5 bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-[#052e16] rounded-xl transition-all shrink-0"
         >
           <Send className="w-4 h-4" />

@@ -2,8 +2,15 @@
 
 import type React from "react";
 import { useState } from "react";
-import { X, CheckCircle, Send, AlertCircle } from "lucide-react";
+import { CheckCircle, Send, AlertCircle } from "lucide-react";
 import { publicApi } from "../lib/tenantApi";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "./ui/dialog";
 
 interface InterestFormModalProps {
   isOpen: boolean;
@@ -30,8 +37,6 @@ export default function InterestFormModal({
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
 
-  if (!isOpen) return null;
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -42,7 +47,7 @@ export default function InterestFormModal({
         email: form.email,
         phone: form.phone || undefined,
         message: form.message || undefined,
-        roomId: roomId,
+        roomId,
         property_name: propertyName,
       });
       setSuccess(true);
@@ -54,36 +59,28 @@ export default function InterestFormModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div
-        className="fixed inset-0"
-        onClick={() => {
-          if (!loading && !success) onClose();
-        }}
-      />
-      <div
-        className="relative w-full max-w-md rounded-2xl overflow-hidden border border-white/10 shadow-2xl transition-all"
-        style={{
-          background: "rgba(18,18,18,0.96)",
-          backdropFilter: "blur(20px)",
-        }}
-      >
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open && !loading) {
+          if (success) {
+            setSuccess(false);
+            setForm({ name: "", email: "", phone: "", message: "" });
+          }
+          onClose();
+        }
+      }}
+    >
+      <DialogContent className="w-full max-w-md rounded-2xl overflow-hidden border border-white/10 bg-[#121212]/95 text-white p-0 shadow-2xl backdrop-blur-xl sm:rounded-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-white/5">
-          <div>
-            <h3 className="text-lg font-semibold text-white">Express Booking Interest</h3>
-            <p className="text-xs text-white/70 mt-0.5">
-              {roomName ? `Inquire about: ${roomName}` : `Inquire about: ${propertyName}`}
-            </p>
-          </div>
-          <button
-            onClick={onClose}
-            disabled={loading}
-            className="text-white/70 hover:text-white p-1 rounded-lg hover:bg-white/5 transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
+        <DialogHeader className="p-6 pr-14 border-b border-white/5 text-left space-y-1">
+          <DialogTitle className="text-lg font-semibold text-white">
+            Express Booking Interest
+          </DialogTitle>
+          <DialogDescription className="text-xs text-white/70">
+            {roomName ? `Inquire about: ${roomName}` : `Inquire about: ${propertyName}`}
+          </DialogDescription>
+        </DialogHeader>
 
         {/* Content */}
         <div className="p-6">
@@ -93,7 +90,7 @@ export default function InterestFormModal({
                 <CheckCircle className="w-6 h-6 text-emerald-400" />
               </div>
               <h4 className="text-lg font-medium text-white">Thank You!</h4>
-              <p className="text-sm text-white/50 leading-relaxed max-w-xs mx-auto">
+              <p className="text-sm text-white/70 leading-relaxed max-w-xs mx-auto">
                 Your booking inquiry has been submitted. Our property manager will reach out to you shortly.
               </p>
               <button
@@ -128,7 +125,7 @@ export default function InterestFormModal({
                   placeholder="John Doe"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="h-10 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
+                  className="h-10 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-emerald-500/30 transition-all"
                 />
               </div>
 
@@ -144,7 +141,7 @@ export default function InterestFormModal({
                   placeholder="you@example.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="h-10 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
+                  className="h-10 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-emerald-500/30 transition-all"
                 />
               </div>
 
@@ -159,7 +156,7 @@ export default function InterestFormModal({
                   placeholder="+1 (555) 000-0000"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="h-10 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
+                  className="h-10 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3.5 text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-emerald-500/30 transition-all"
                 />
               </div>
 
@@ -174,7 +171,7 @@ export default function InterestFormModal({
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   rows={3}
-                  className="w-full rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all resize-none"
+                  className="w-full rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-emerald-500/30 transition-all resize-none"
                 />
               </div>
 
@@ -198,7 +195,7 @@ export default function InterestFormModal({
             </form>
           )}
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

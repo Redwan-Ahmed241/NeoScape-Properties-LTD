@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { uploadApi, propertyImagesApi } from "../lib/api";
 import type { PropertyImageRecord } from "../lib/api";
+import { Dialog, DialogContent, DialogTitle } from "./ui/dialog";
 
 interface Props {
   propertyName: string;
@@ -153,12 +154,18 @@ const PropertyImageManager: React.FC<Props> = ({ propertyName }) => {
               className="group relative rounded-xl overflow-hidden aspect-[4/3]"
               style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }}
             >
-              <img
-                src={img.image_url}
-                alt={img.caption || propertyName}
-                className="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-500"
+              <button
+                type="button"
                 onClick={() => setPreviewUrl(img.image_url)}
-              />
+                aria-label={`Preview ${img.caption || propertyName}`}
+                className="w-full h-full block text-left"
+              >
+                <img
+                  src={img.image_url}
+                  alt={img.caption || propertyName}
+                  className="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-500"
+                />
+              </button>
               {/* Primary badge */}
               {img.is_primary && (
                 <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-xs font-medium text-amber-300 flex items-center gap-1" style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)" }}>
@@ -190,27 +197,18 @@ const PropertyImageManager: React.FC<Props> = ({ propertyName }) => {
       )}
 
       {/* Image Preview Modal */}
-      {previewUrl && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80"
-          onClick={() => setPreviewUrl(null)}
-        >
-          <div className="relative max-w-4xl max-h-[90vh] mx-4">
-            <button
-              onClick={() => setPreviewUrl(null)}
-              className="absolute -top-3 -right-3 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
-            >
-              <X className="w-5 h-5" />
-            </button>
+      <Dialog open={Boolean(previewUrl)} onOpenChange={(open) => { if (!open) setPreviewUrl(null); }}>
+        <DialogContent className="max-w-4xl w-fit border-white/10 bg-[#121212]/95 p-3 text-white sm:rounded-2xl">
+          <DialogTitle className="sr-only">Property image preview</DialogTitle>
+          {previewUrl && (
             <img
               src={previewUrl}
               alt="Preview"
-              className="max-w-full max-h-[85vh] rounded-2xl object-contain"
-              onClick={(e) => e.stopPropagation()}
+              className="max-w-full max-h-[82vh] rounded-xl object-contain"
             />
-          </div>
-        </div>
-      )}
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

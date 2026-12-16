@@ -107,7 +107,7 @@ const VillaRoomsPage: React.FC = () => {
                   value={newRoom.name || ""}
                   onChange={(e) => setNewRoom({ ...newRoom, name: e.target.value })}
                   placeholder="e.g. Room 101"
-                  className="w-full h-10 rounded-xl px-4 text-sm text-white focus:outline-none focus:ring-2 focus:ring-white/20"
+                  className="w-full h-10 rounded-xl px-4 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus:ring-white/20"
                   style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }}
                 />
               </div>
@@ -118,7 +118,7 @@ const VillaRoomsPage: React.FC = () => {
                   value={newRoom.price || ""}
                   onChange={(e) => setNewRoom({ ...newRoom, price: Number(e.target.value) })}
                   placeholder="e.g. 750"
-                  className="w-full h-10 rounded-xl px-4 text-sm text-white focus:outline-none focus:ring-2 focus:ring-white/20"
+                  className="w-full h-10 rounded-xl px-4 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus:ring-white/20"
                   style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }}
                 />
               </div>
@@ -128,7 +128,7 @@ const VillaRoomsPage: React.FC = () => {
                   type="number"
                   value={newRoom.maxGuests || 1}
                   onChange={(e) => setNewRoom({ ...newRoom, maxGuests: Number(e.target.value) })}
-                  className="w-full h-10 rounded-xl px-4 text-sm text-white focus:outline-none focus:ring-2 focus:ring-white/20"
+                  className="w-full h-10 rounded-xl px-4 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus:ring-white/20"
                   style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }}
                 />
               </div>

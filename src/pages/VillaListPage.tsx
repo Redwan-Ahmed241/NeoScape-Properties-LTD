@@ -124,7 +124,7 @@ const VillaListPage: React.FC = () => {
                 onChange={(e) => setNewVillaName(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleAddVilla()}
                 placeholder="e.g. Manchester Villa Block A"
-                className="flex-1 h-10 rounded-xl px-4 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all"
+                className="flex-1 h-10 rounded-xl px-4 text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-white/20 transition-all"
                 style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }}
               />
               <button

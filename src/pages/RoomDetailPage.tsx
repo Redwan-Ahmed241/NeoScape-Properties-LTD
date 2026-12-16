@@ -394,7 +394,7 @@ const RoomDetailPage: React.FC = () => {
                     <label htmlFor={id} className="text-xs font-medium text-white/70 mb-1.5 block">{label}</label>
                     <input id={id} type={type} min={type === "number" ? "0" : undefined} value={value}
                       onChange={(e) => setter(e.target.value)}
-                      className="h-10 w-full rounded-xl px-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all"
+                      className="h-10 w-full rounded-xl px-3 text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-white/20 transition-all"
                       style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }} />
                   </div>
                 ))}
@@ -407,7 +407,7 @@ const RoomDetailPage: React.FC = () => {
                     <div key={id}>
                       <label htmlFor={id} className="text-xs font-medium text-white/70 mb-1.5 block">{label}</label>
                       <input id={id} type="number" min="0" value={value} onChange={(e) => setter(Number(e.target.value))}
-                        className="h-10 w-full rounded-xl px-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-white/20 transition-all"
+                        className="h-10 w-full rounded-xl px-3 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus:ring-white/20 transition-all"
                         style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }} />
                     </div>
                   ))}
@@ -415,7 +415,7 @@ const RoomDetailPage: React.FC = () => {
                 <div>
                   <label htmlFor="edit-desc" className="text-xs font-medium text-white/70 mb-1.5 block">Description</label>
                   <textarea id="edit-desc" rows={3} value={editDesc} onChange={(e) => setEditDesc(e.target.value)}
-                    className="w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all resize-none"
+                    className="w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-white/20 transition-all resize-none"
                     style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }} />
                 </div>
                 <button onClick={handleSave} disabled={isSaving}
@@ -436,7 +436,7 @@ const RoomDetailPage: React.FC = () => {
                   value={newAmenity}
                   onChange={(e) => setNewAmenity(e.target.value)}
                   onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); handleAddAmenity(); } }}
-                  className="flex-1 h-10 rounded-xl px-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all"
+                  className="flex-1 h-10 rounded-xl px-3 text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-white/20 transition-all"
                   style={{ background: "var(--surface-3)", border: "1px solid var(--border-subtle)" }}
                 />
                 <button onClick={handleAddAmenity} disabled={!newAmenity.trim()}

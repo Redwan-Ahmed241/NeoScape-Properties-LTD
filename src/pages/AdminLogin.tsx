@@ -89,7 +89,7 @@ function InputGroup({
           onChange={onChange}
           required={required}
           autoComplete={autoComplete}
-          className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all duration-200"
+          className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-white/20 transition-all duration-200"
         />
         {rightElement && (
           <div className="absolute inset-y-0 right-3 flex items-center">

@@ -221,7 +221,7 @@ const ResetPasswordPage: React.FC = () => {
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
                                         autoComplete="new-password"
-                                        className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all duration-200"
+                                        className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-white/20 transition-all duration-200"
                                     />
                                     <button type="button" onClick={() => setShowPassword(v => !v)} className="absolute inset-y-0 right-3 flex items-center text-white/70 hover:text-white/70 transition-colors" aria-label="Toggle password">
                                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -242,7 +242,7 @@ const ResetPasswordPage: React.FC = () => {
                                         value={confirm}
                                         onChange={(e) => setConfirm(e.target.value)}
                                         autoComplete="new-password"
-                                        className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/20 transition-all duration-200"
+                                        className="h-11 w-full rounded-xl bg-[#1A1A1A] px-4 text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-white/20 transition-all duration-200"
                                     />
                                     <button type="button" onClick={() => setShowConfirm(v => !v)} className="absolute inset-y-0 right-3 flex items-center text-white/70 hover:text-white/70 transition-colors" aria-label="Toggle confirm password">
                                         {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

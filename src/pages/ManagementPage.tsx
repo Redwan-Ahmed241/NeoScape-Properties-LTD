@@ -108,7 +108,7 @@ const ManagementPage: React.FC = () => {
                                         <div className="relative">
                                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/65" />
                                             <input
-                                                className="w-full h-9 pl-9 pr-3 rounded-lg text-sm text-white placeholder:text-white/50 focus:outline-none"
+                                                className="w-full h-9 pl-9 pr-3 rounded-lg text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                                                 style={{ background: "rgba(255,255,255,0.05)" }}
                                                 placeholder="Search properties…"
                                                 value={propertySearch}

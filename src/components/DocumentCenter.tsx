@@ -24,6 +24,13 @@ import type { PropertyDocument } from "../lib/documentTypes";
 import { documentsApi, roomsApi } from "../lib/api";
 import { tenantAssignmentApi } from "../lib/tenantApi";
 import type { TenantAssignment } from "../lib/tenantApi";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "./ui/dialog";
 
 interface DocumentCenterProps {
   propertyName?: string;
@@ -358,7 +365,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
   };
 
   const inputCls =
-    "h-10 w-full rounded-xl px-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/10 transition-all";
+    "h-10 w-full rounded-xl px-3 text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-white/10 transition-all";
   const inputStyle = {
     background: "var(--surface-3)",
     border: "1px solid var(--border-subtle)",
@@ -684,7 +691,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
             </Label>
             <Textarea
               rows={2}
-              className="w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/10 transition-all resize-none"
+              className="w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-white/10 transition-all resize-none"
               style={inputStyle}
               value={form.description}
               onChange={(e) =>
@@ -792,7 +799,7 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
             </Label>
             <Textarea
               rows={2}
-              className="w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/10 transition-all resize-none"
+              className="w-full rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus:ring-white/10 transition-all resize-none"
               style={inputStyle}
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
@@ -830,101 +837,105 @@ const DocumentCenter: React.FC<DocumentCenterProps> = ({ propertyName }) => {
       )}
 
       {/* Review Modal Dialog */}
-      {reviewingDoc && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div
-            className="rounded-2xl p-6 w-full max-w-md space-y-4 border border-white/10 shadow-2xl"
-            style={{ background: "var(--surface-2)" }}
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white">
-                Review Tenant Document
-              </h3>
-              <button
-                onClick={() => {
-                  setReviewingDoc(null);
-                  setReviewNotes("");
-                }}
-                className="text-white/70 hover:text-white"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+      <Dialog
+        open={Boolean(reviewingDoc)}
+        onOpenChange={(open) => {
+          if (!open) {
+            setReviewingDoc(null);
+            setReviewNotes("");
+          }
+        }}
+      >
+        <DialogContent
+          className="rounded-2xl p-6 w-full max-w-md space-y-4 border border-white/10 text-white shadow-2xl sm:rounded-2xl"
+          style={{ background: "var(--surface-2)" }}
+        >
+          <DialogHeader className="text-left pr-10">
+            <DialogTitle className="text-sm font-semibold text-white">
+              Review Tenant Document
+            </DialogTitle>
+            <DialogDescription className="text-xs text-white/70">
+              Inspect the uploaded file and approve or reject with optional tenant notes.
+            </DialogDescription>
+          </DialogHeader>
 
-            <div className="bg-white/5 rounded-xl p-3 border border-white/[0.05] space-y-1 text-xs">
-              <p className="text-white/70">
-                Tenant:{" "}
-                <span className="text-white font-medium">
-                  {getTenantPrimaryLabel(
-                    reviewingDoc.tenantUsername,
-                    reviewingDoc.tenantEmail,
-                  ) || reviewingDoc.tenantUsername}
-                </span>
-              </p>
-              <p className="text-white/70">
-                Document Name:{" "}
-                <span className="text-white font-medium">
-                  {reviewingDoc.name}
-                </span>
-              </p>
-              <p className="text-white/70">
-                Description:{" "}
-                <span className="text-white">
-                  {reviewingDoc.description || "No description provided."}
-                </span>
-              </p>
-              <p className="pt-2">
-                <a
-                  href={reviewingDoc.fileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-emerald-400 hover:underline"
+          {reviewingDoc && (
+            <>
+              <div className="bg-white/5 rounded-xl p-3 border border-white/[0.05] space-y-1 text-xs">
+                <p className="text-white/70">
+                  Tenant:{" "}
+                  <span className="text-white font-medium">
+                    {getTenantPrimaryLabel(
+                      reviewingDoc.tenantUsername,
+                      reviewingDoc.tenantEmail,
+                    ) || reviewingDoc.tenantUsername}
+                  </span>
+                </p>
+                <p className="text-white/70">
+                  Document Name:{" "}
+                  <span className="text-white font-medium">
+                    {reviewingDoc.name}
+                  </span>
+                </p>
+                <p className="text-white/70">
+                  Description:{" "}
+                  <span className="text-white">
+                    {reviewingDoc.description || "No description provided."}
+                  </span>
+                </p>
+                <p className="pt-2">
+                  <a
+                    href={reviewingDoc.fileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-400 hover:underline"
+                  >
+                    Click to view/download file
+                  </a>
+                </p>
+              </div>
+
+              <div>
+                <Label className="text-xs text-white/70 block mb-1.5">
+                  Review Notes / Admin Notes
+                </Label>
+                <Textarea
+                  rows={3}
+                  value={reviewNotes}
+                  onChange={(e) => setReviewNotes(e.target.value)}
+                  placeholder="Explain the reasons for approval or rejection. Notes will be sent to the tenant."
+                  className="w-full rounded-xl px-3 py-2 text-xs text-white resize-none"
+                  style={inputStyle}
+                />
+              </div>
+
+              <div className="flex gap-2 pt-2">
+                <button
+                  onClick={() => handleReviewSubmit("approved")}
+                  className="flex-1 py-2 bg-white text-black hover:bg-white/95 active:scale-95 font-semibold text-xs rounded-xl transition-all"
                 >
-                  Click to view/download file
-                </a>
-              </p>
-            </div>
-
-            <div>
-              <Label className="text-xs text-white/70 block mb-1.5">
-                Review Notes / Admin Notes
-              </Label>
-              <Textarea
-                rows={3}
-                value={reviewNotes}
-                onChange={(e) => setReviewNotes(e.target.value)}
-                placeholder="Explain the reasons for approval or rejection. Notes will be sent to the tenant."
-                className="w-full rounded-xl px-3 py-2 text-xs text-white resize-none"
-                style={inputStyle}
-              />
-            </div>
-
-            <div className="flex gap-2 pt-2">
-              <button
-                onClick={() => handleReviewSubmit("approved")}
-                className="flex-1 py-2 bg-white text-black hover:bg-white/95 active:scale-95 font-semibold text-xs rounded-xl transition-all"
-              >
-                Approve
-              </button>
-              <button
-                onClick={() => handleReviewSubmit("rejected")}
-                className="flex-1 py-2 bg-red-500 hover:bg-red-600 active:scale-95 text-white font-semibold text-xs rounded-xl transition-all"
-              >
-                Reject
-              </button>
-              <button
-                onClick={() => {
-                  setReviewingDoc(null);
-                  setReviewNotes("");
-                }}
-                className="px-4 py-2 rounded-xl text-xs text-white/50 hover:bg-white/5"
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+                  Approve
+                </button>
+                <button
+                  onClick={() => handleReviewSubmit("rejected")}
+                  className="flex-1 py-2 bg-red-500 hover:bg-red-600 active:scale-95 text-white font-semibold text-xs rounded-xl transition-all"
+                >
+                  Reject
+                </button>
+                <button
+                  onClick={() => {
+                    setReviewingDoc(null);
+                    setReviewNotes("");
+                  }}
+                  className="px-4 py-2 rounded-xl text-xs text-white/75 hover:bg-white/5"
+                >
+                  Cancel
+                </button>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* Main List */}
       {loading ? (

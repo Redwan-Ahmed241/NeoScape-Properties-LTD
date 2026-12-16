@@ -460,7 +460,7 @@ export default function TenantManagementPage() {
               placeholder={`Search ${activeTab}...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-10 w-full pl-10 pr-4 bg-white/[0.04] border border-white/[0.08] hover:border-white/20 focus:border-emerald-500/50 rounded-xl text-sm text-white placeholder:text-white/50 focus:outline-none transition-all duration-200"
+              className="h-10 w-full pl-10 pr-4 bg-white/[0.04] border border-white/[0.08] hover:border-white/20 focus:border-emerald-500/50 rounded-xl text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 transition-all duration-200"
             />
           </div>
         </div>
@@ -779,7 +779,7 @@ export default function TenantManagementPage() {
                               onChange={(e) =>
                                 handleRoleSelectChange(u, e.target.value)
                               }
-                              className="px-2 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-white focus:outline-none focus:ring-1 focus:ring-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                              className="px-2 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-white focus-visible:outline-none focus-visible:ring-1 focus:ring-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                               <option
                                 value="customer"
@@ -865,25 +865,23 @@ export default function TenantManagementPage() {
       </Dialog>
 
       {/* ── Assign Tenant Modal ── */}
-      {showAssignModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-          <div
-            className="w-full max-w-lg rounded-2xl overflow-hidden border border-white/10"
-            style={{ background: "rgba(18,18,18,0.98)" }}
-          >
-            <div className="flex items-center justify-between p-6 border-b border-white/5">
-              <h3 className="text-xl font-semibold text-white">
-                Assign Tenant to Room
-              </h3>
-              <button
-                onClick={() => setShowAssignModal(false)}
-                className="text-white/70 hover:text-white transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+      <Dialog
+        open={showAssignModal}
+        onOpenChange={(open) => {
+          if (!open && !isAssigning) setShowAssignModal(false);
+        }}
+      >
+        <DialogContent className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#121212] text-white p-0 sm:rounded-2xl">
+          <DialogHeader className="p-6 pr-14 border-b border-white/5 text-left">
+            <DialogTitle className="text-xl font-semibold text-white">
+              Assign Tenant to Room
+            </DialogTitle>
+            <DialogDescription className="text-xs text-white/70">
+              Select a tenant account, room, and lease terms to create an active assignment.
+            </DialogDescription>
+          </DialogHeader>
 
-            <form onSubmit={handleAssignSubmit} className="p-6 space-y-4">
+          <form onSubmit={handleAssignSubmit} className="p-6 space-y-4">
               {/* Select Tenant User */}
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-medium text-white/70 uppercase">
@@ -895,7 +893,7 @@ export default function TenantManagementPage() {
                     setAssignForm({ ...assignForm, tenant_id: e.target.value })
                   }
                   required
-                  className="h-11 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                  className="h-11 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3 text-white focus-visible:outline-none focus-visible:ring-2 focus:ring-emerald-500/30"
                 >
                   <option value="" className="bg-[#111] text-white/70">
                     -- Choose User --
@@ -923,7 +921,7 @@ export default function TenantManagementPage() {
                     setAssignForm({ ...assignForm, room_id: e.target.value })
                   }
                   required
-                  className="h-11 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                  className="h-11 w-full rounded-xl bg-white/[0.04] border border-white/10 px-3 text-white focus-visible:outline-none focus-visible:ring-2 focus:ring-emerald-500/30"
                 >
                   <option value="" className="bg-[#111] text-white/70">
                     -- Choose Room --
@@ -957,7 +955,7 @@ export default function TenantManagementPage() {
                         monthly_rent: e.target.value,
                       })
                     }
-                    className="h-11 w-full rounded-xl bg-white/[0.04] border border-white/10 px-4 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                    className="h-11 w-full rounded-xl bg-white/[0.04] border border-white/10 px-4 text-white focus-visible:outline-none focus-visible:ring-2 focus:ring-emerald-500/30"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -972,7 +970,7 @@ export default function TenantManagementPage() {
                     onChange={(e) =>
                       setAssignForm({ ...assignForm, deposit: e.target.value })
                     }
-                    className="h-11 w-full rounded-xl bg-white/[0.04] border border-white/10 px-4 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                    className="h-11 w-full rounded-xl bg-white/[0.04] border border-white/10 px-4 text-white focus-visible:outline-none focus-visible:ring-2 focus:ring-emerald-500/30"
                   />
                 </div>
               </div>
@@ -993,7 +991,7 @@ export default function TenantManagementPage() {
                         start_date: e.target.value,
                       })
                     }
-                    className="h-11 w-full rounded-xl bg-white/[0.04] border border-white/10 px-4 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                    className="h-11 w-full rounded-xl bg-white/[0.04] border border-white/10 px-4 text-white focus-visible:outline-none focus-visible:ring-2 focus:ring-emerald-500/30"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -1006,7 +1004,7 @@ export default function TenantManagementPage() {
                     onChange={(e) =>
                       setAssignForm({ ...assignForm, end_date: e.target.value })
                     }
-                    className="h-11 w-full rounded-xl bg-white/[0.04] border border-white/10 px-4 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                    className="h-11 w-full rounded-xl bg-white/[0.04] border border-white/10 px-4 text-white focus-visible:outline-none focus-visible:ring-2 focus:ring-emerald-500/30"
                   />
                 </div>
               </div>
@@ -1023,7 +1021,7 @@ export default function TenantManagementPage() {
                   }
                   placeholder="e.g. includes utilities, parking space #4"
                   rows={2}
-                  className="w-full rounded-xl bg-white/[0.04] border border-white/10 p-3 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 text-sm"
+                  className="w-full rounded-xl bg-white/[0.04] border border-white/10 p-3 text-white focus-visible:outline-none focus-visible:ring-2 focus:ring-emerald-500/30 text-sm"
                 />
               </div>
 
@@ -1044,29 +1042,27 @@ export default function TenantManagementPage() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+        </DialogContent>
+      </Dialog>
 
       {/* ── Document Review Modal ── */}
-      {selectedDoc && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-          <div
-            className="w-full max-w-lg rounded-2xl overflow-hidden border border-white/10"
-            style={{ background: "rgba(18,18,18,0.98)" }}
-          >
-            <div className="flex items-center justify-between p-6 border-b border-white/5">
-              <h3 className="text-xl font-semibold text-white">
-                Review Tenant Document
-              </h3>
-              <button
-                onClick={() => setSelectedDoc(null)}
-                className="text-white/70 hover:text-white transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+      <Dialog
+        open={Boolean(selectedDoc)}
+        onOpenChange={(open) => {
+          if (!open && !isReviewing) setSelectedDoc(null);
+        }}
+      >
+        <DialogContent className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#121212] text-white p-0 sm:rounded-2xl">
+          <DialogHeader className="p-6 pr-14 border-b border-white/5 text-left">
+            <DialogTitle className="text-xl font-semibold text-white">
+              Review Tenant Document
+            </DialogTitle>
+            <DialogDescription className="text-xs text-white/70">
+              Review the submitted tenant file and approve or reject it.
+            </DialogDescription>
+          </DialogHeader>
 
+          {selectedDoc && (
             <div className="p-6 space-y-4">
               <div>
                 <div className="text-xs font-medium text-white/70 uppercase">
@@ -1109,7 +1105,7 @@ export default function TenantManagementPage() {
                   onChange={(e) => setReviewNotes(e.target.value)}
                   placeholder="e.g. Verified. / Please upload a clearer copy showing the signature page."
                   rows={3}
-                  className="w-full rounded-xl bg-white/[0.04] border border-white/10 p-3 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 text-sm"
+                  className="w-full rounded-xl bg-white/[0.04] border border-white/10 p-3 text-white focus-visible:outline-none focus-visible:ring-2 focus:ring-emerald-500/30 text-sm"
                 />
               </div>
 
@@ -1132,47 +1128,46 @@ export default function TenantManagementPage() {
                 </button>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* ── Admin Chat & Agreement Modal ── */}
-      {activeChatChannelId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-          <div
-            className="w-full max-w-6xl rounded-2xl overflow-hidden border border-white/10 flex flex-col h-[90vh]"
-            style={{ background: "rgba(18,18,18,0.98)" }}
-          >
-            <div className="flex items-center justify-between p-6 border-b border-white/5 shrink-0">
-              <h3 className="text-xl font-semibold text-white flex items-center gap-2.5">
-                <MessageSquare className="w-5 h-5 text-emerald-400 animate-pulse" />
-                Tenancy Workspace - Chat & Contract for {chatTenantUsername}
-              </h3>
-              <button
-                onClick={() => {
-                  setActiveChatChannelId(null);
-                  setChatTenantUsername("");
-                }}
-                className="text-white/70 hover:text-white transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+      <Dialog
+        open={Boolean(activeChatChannelId)}
+        onOpenChange={(open) => {
+          if (!open) {
+            setActiveChatChannelId(null);
+            setChatTenantUsername("");
+          }
+        }}
+      >
+        <DialogContent className="w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121212] text-white p-0 sm:rounded-2xl">
+          <DialogHeader className="p-6 pr-14 border-b border-white/5 shrink-0 text-left">
+            <DialogTitle className="text-xl font-semibold text-white flex items-center gap-2.5">
+              <MessageSquare className="w-5 h-5 text-emerald-400 animate-pulse" />
+              Tenancy Workspace - Chat & Contract for {chatTenantUsername}
+            </DialogTitle>
+            <DialogDescription className="text-xs text-white/70">
+              Communicate with the tenant and generate or sign the tenancy agreement.
+            </DialogDescription>
+          </DialogHeader>
 
-            <div className="flex-1 overflow-hidden p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-0">
+          {activeChatChannelId && (
+            <div className="flex-1 overflow-y-auto lg:overflow-hidden p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-0">
               {/* Chat column */}
-              <div className="lg:col-span-5 h-full min-h-0 flex flex-col">
+              <div className="lg:col-span-5 h-full min-h-[400px] flex flex-col">
                 <ChatWindow channelId={activeChatChannelId} />
               </div>
               
               {/* Agreement column */}
-              <div className="lg:col-span-7 h-full min-h-0 flex flex-col font-sans">
+              <div className="lg:col-span-7 h-full min-h-[400px] flex flex-col font-sans">
                 <AgreementPanel channelId={activeChatChannelId} />
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

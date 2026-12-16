@@ -2,6 +2,13 @@ import type React from "react";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { referencingApi, roomsApi, type ReferencingApplication } from "../lib/api";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+} from "./ui/dialog";
 import { 
     Users, 
     Mail, 
@@ -192,7 +199,8 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                 <div className="flex items-center gap-3">
                     <button 
                         onClick={fetchData} 
-                        className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/60 hover:text-white transition-all border border-white/5"
+                        aria-label="Refresh referencing applications"
+                        className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-all border border-white/5"
                     >
                         <RefreshCw className="w-4 h-4" />
                     </button>
@@ -265,91 +273,97 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
             )}
 
             {/* Invite Modal */}
-            {showInviteModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-                    <div className="w-full max-w-md rounded-2xl p-6 border border-white/10 shadow-2xl relative" style={{ background: "rgba(18,18,18,0.98)" }}>
-                        <h3 className="text-lg font-semibold text-white mb-4">Invite Tenant for Referencing</h3>
-                        <form onSubmit={handleSendInvite} className="space-y-4">
-                            <div>
-                                <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Select Property / Room</label>
-                                <select
-                                    className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus:outline-none"
-                                    value={selectedRoomId}
-                                    onChange={(e) => setSelectedRoomId(e.target.value)}
-                                    required
-                                >
-                                    <option value="" className="bg-[#121212]">Select a room...</option>
-                                    {rooms.map((room) => (
-                                        <option key={room.id} value={room.id} className="bg-[#121212]">
-                                            {room.name} - {room.location} (£{room.price}/m)
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
-                            <div>
-                                <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Applicant Name</label>
-                                <input
-                                    type="text"
-                                    className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder:text-white/50 focus:outline-none"
-                                    placeholder="Enter applicant name"
-                                    value={inviteName}
-                                    onChange={(e) => setInviteName(e.target.value)}
-                                    required
-                                />
-                            </div>
-                            <div>
-                                <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Applicant Email</label>
-                                <input
-                                    type="email"
-                                    className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder:text-white/50 focus:outline-none"
-                                    placeholder="applicant@example.com"
-                                    value={inviteEmail}
-                                    onChange={(e) => setInviteEmail(e.target.value)}
-                                    required
-                                />
-                            </div>
-                            <div>
-                                <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Applicant Phone (Optional)</label>
-                                <input
-                                    type="text"
-                                    className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder:text-white/50 focus:outline-none"
-                                    placeholder="+44 7700 900077"
-                                    value={invitePhone}
-                                    onChange={(e) => setInvitePhone(e.target.value)}
-                                />
-                            </div>
-                            <div className="flex gap-3 justify-end pt-2">
-                                <button
-                                    type="button"
-                                    onClick={() => setShowInviteModal(false)}
-                                    className="px-4 py-2.5 bg-white/5 hover:bg-white/10 text-white/70 text-sm font-semibold rounded-xl transition-all"
-                                >
-                                    Cancel
-                                </button>
-                                <button
-                                    type="submit"
-                                    disabled={inviting}
-                                    className="px-4 py-2.5 bg-white hover:bg-white/95 text-black text-sm font-semibold rounded-xl transition-all flex items-center gap-2"
-                                >
-                                    {inviting ? <Loader2 className="w-4 h-4 animate-spin" /> : "Send Invite"}
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            )}
+            <Dialog open={showInviteModal} onOpenChange={(open) => { if (!open && !inviting) setShowInviteModal(false); }}>
+                <DialogContent className="w-full max-w-md rounded-2xl p-6 border border-white/10 bg-[#121212] text-white shadow-2xl sm:rounded-2xl">
+                    <DialogHeader className="text-left pr-10 mb-2">
+                        <DialogTitle className="text-lg font-semibold text-white">Invite Tenant for Referencing</DialogTitle>
+                        <DialogDescription className="text-xs text-white/70">
+                            Send an application and credit check invitation link to a prospective tenant.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <form onSubmit={handleSendInvite} className="space-y-4">
+                        <div>
+                            <label htmlFor="ref-invite-room" className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Select Property / Room</label>
+                            <select
+                                id="ref-invite-room"
+                                className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                                value={selectedRoomId}
+                                onChange={(e) => setSelectedRoomId(e.target.value)}
+                                required
+                            >
+                                <option value="" className="bg-[#121212]">Select a room...</option>
+                                {rooms.map((room) => (
+                                    <option key={room.id} value={room.id} className="bg-[#121212]">
+                                        {room.name} - {room.location} (£{room.price}/m)
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                        <div>
+                            <label htmlFor="ref-invite-name" className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Applicant Name</label>
+                            <input
+                                id="ref-invite-name"
+                                type="text"
+                                className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                                placeholder="Enter applicant name"
+                                value={inviteName}
+                                onChange={(e) => setInviteName(e.target.value)}
+                                required
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="ref-invite-email" className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Applicant Email</label>
+                            <input
+                                id="ref-invite-email"
+                                type="email"
+                                className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                                placeholder="applicant@example.com"
+                                value={inviteEmail}
+                                onChange={(e) => setInviteEmail(e.target.value)}
+                                required
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="ref-invite-phone" className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Applicant Phone (Optional)</label>
+                            <input
+                                id="ref-invite-phone"
+                                type="text"
+                                className="w-full h-11 px-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                                placeholder="+44 7700 900077"
+                                value={invitePhone}
+                                onChange={(e) => setInvitePhone(e.target.value)}
+                            />
+                        </div>
+                        <div className="flex gap-3 justify-end pt-2">
+                            <button
+                                type="button"
+                                onClick={() => setShowInviteModal(false)}
+                                className="px-4 py-2.5 bg-white/5 hover:bg-white/10 text-white/80 text-sm font-semibold rounded-xl transition-all"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="submit"
+                                disabled={inviting}
+                                className="px-4 py-2.5 bg-white hover:bg-white/95 text-black text-sm font-semibold rounded-xl transition-all flex items-center gap-2"
+                            >
+                                {inviting ? <Loader2 className="w-4 h-4 animate-spin" /> : "Send Invite"}
+                            </button>
+                        </div>
+                    </form>
+                </DialogContent>
+            </Dialog>
 
             {/* Review/Override Modal */}
-            {selectedApp && (
-                <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex justify-center items-start p-4 sm:p-8 md:p-12">
-                    <div className="w-full max-w-2xl rounded-2xl p-6 border border-white/10 shadow-2xl relative my-auto md:my-8" style={{ background: "rgba(18,18,18,0.98)" }}>
-                        <button
-                            onClick={() => setSelectedApp(null)}
-                            className="absolute top-4 right-4 text-white/70 hover:text-white transition-colors"
-                        >
-                            ✕
-                        </button>
-                        <h3 className="text-lg font-semibold text-white mb-4">Referencing Application Details</h3>
+            <Dialog open={Boolean(selectedApp)} onOpenChange={(open) => { if (!open && !updating) setSelectedApp(null); }}>
+                <DialogContent className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl p-6 border border-white/10 bg-[#121212] text-white shadow-2xl sm:rounded-2xl">
+                    <DialogHeader className="text-left pr-10 mb-2">
+                        <DialogTitle className="text-lg font-semibold text-white">Referencing Application Details</DialogTitle>
+                        <DialogDescription className="text-xs text-white/70">
+                            Review credit verification checks, documents, and override the tenancy outcome.
+                        </DialogDescription>
+                    </DialogHeader>
+                    {selectedApp && (
 
                         <div className="space-y-6">
                             {/* Base details */}
@@ -526,10 +540,11 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Decision Notes & Rationale</label>
+                                    <label htmlFor="ref-override-notes" className="text-xs text-white/70 uppercase tracking-wider block mb-1.5">Decision Notes & Rationale</label>
                                     <textarea
+                                        id="ref-override-notes"
                                         rows={3}
-                                        className="w-full p-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder:text-white/50 focus:outline-none"
+                                        className="w-full p-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                                         placeholder="Add notes explaining manual override decision or additional checks..."
                                         value={overrideNotes}
                                         onChange={(e) => setOverrideNotes(e.target.value)}
@@ -539,7 +554,7 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                                     <button
                                         type="button"
                                         onClick={() => setSelectedApp(null)}
-                                        className="px-4 py-2.5 bg-white/5 hover:bg-white/10 text-white/70 text-sm font-semibold rounded-xl transition-all"
+                                        className="px-4 py-2.5 bg-white/5 hover:bg-white/10 text-white/80 text-sm font-semibold rounded-xl transition-all"
                                     >
                                         Cancel
                                     </button>
@@ -554,9 +569,9 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-            )}
+                    )}
+                </DialogContent>
+            </Dialog>
         </div>
     );
 };

@@ -117,7 +117,7 @@ export default function PublicPropertyListPage() {
               placeholder="Search properties by name..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="h-12 w-full pl-10 pr-4 bg-white/[0.04] border border-white/15 hover:border-white/25 focus:border-white/40 rounded-xl text-sm text-white placeholder:text-white/50 focus:outline-none transition-all"
+              className="h-12 w-full pl-10 pr-4 bg-white/[0.04] border border-white/15 hover:border-white/25 focus:border-white/40 rounded-xl text-sm text-white placeholder:text-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 transition-all"
             />
           </div>
         </section>
