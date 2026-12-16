@@ -19,6 +19,18 @@ interface ReferencingManagerProps {
     propertyName?: string;
 }
 
+const normalizeSignatureSrc = (sig: string): string => {
+    const trimmed = sig.trim();
+    if (trimmed.startsWith("<svg")) {
+        let normalized = trimmed.replace(/currentColor/gi, "#ffffff");
+        if (!/xmlns\s*=/i.test(normalized)) {
+            normalized = normalized.replace(/<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+        }
+        return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(normalized)}`;
+    }
+    return sig;
+};
+
 const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName }) => {
     const [applications, setApplications] = useState<ReferencingApplication[]>([]);
     const [rooms, setRooms] = useState<any[]>([]);
@@ -64,7 +76,7 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
     const handleSendInvite = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!selectedRoomId || !inviteName || !inviteEmail) {
-            alert("Please fill in all required fields.");
+            toast.error("Please fill in all required fields.");
             return;
         }
 
@@ -82,10 +94,10 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
             setInviteEmail("");
             setInvitePhone("");
             setSelectedRoomId("");
-            alert("Invitation sent successfully!");
+            toast.success("Invitation sent successfully!");
         } catch (err: any) {
             console.error("Failed to send invite:", err);
-            alert(err.message || "Failed to send invitation.");
+            toast.error(err.message || "Failed to send invitation.");
         } finally {
             setInviting(false);
         }
@@ -421,13 +433,12 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                                         {/* Tenant Signature */}
                                         {selectedApp.application_data?.signature_image && (
                                             <div className="space-y-2">
-                                                <div className="text-xs text-white/40 uppercase font-semibold">Applicant Signature</div>
-                                                <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 flex justify-center">
+                                                <div className="text-xs text-white/60 uppercase font-semibold">Applicant Signature</div>
+                                                <div className="p-4 rounded-xl bg-black/60 border border-white/15 flex justify-center">
                                                     <img
-                                                        src={selectedApp.application_data.signature_image}
+                                                        src={normalizeSignatureSrc(selectedApp.application_data.signature_image)}
                                                         alt="Tenant Signature"
-                                                        className="max-h-24 w-auto"
-                                                        style={{ filter: "invert(1)" }}
+                                                        className="max-h-24 w-auto object-contain"
                                                     />
                                                 </div>
                                             </div>
@@ -447,12 +458,12 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                                                 try {
                                                     setUpdating(true);
                                                     const res = await referencingApi.generateReport(selectedApp.id);
-                                                    alert("Referencing PDF report generated successfully!");
+                                                    toast.success("Referencing PDF report generated successfully!");
                                                     // Update currently selected app
                                                     setSelectedApp(res.data);
                                                     setApplications(prev => prev.map(a => a.id === res.data.id ? res.data : a));
                                                 } catch (err: any) {
-                                                    alert("Failed to generate report: " + err.message);
+                                                    toast.error("Failed to generate report: " + err.message);
                                                 } finally {
                                                     setUpdating(false);
                                                 }
@@ -478,7 +489,7 @@ const ReferencingManager: React.FC<ReferencingManagerProps> = ({ propertyName })
                                                 try {
                                                     await referencingApi.downloadReport(selectedApp.id);
                                                 } catch (err: any) {
-                                                    alert("Failed to download PDF: " + err.message);
+                                                    toast.error("Failed to download PDF: " + err.message);
                                                 }
                                             }}
                                             className="flex items-center gap-1 px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold rounded-lg transition-all cursor-pointer"
