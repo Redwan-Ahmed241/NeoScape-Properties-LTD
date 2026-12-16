@@ -37,23 +37,68 @@ const ResetPasswordPage: React.FC = () => {
     const [error, setError] = useState("");
     const [done, setDone] = useState(false);
     // Whether Supabase has established a recovery session from the email link
-    const [sessionReady, setSessionReady] = useState(false);
+    const [linkStatus, setLinkStatus] = useState<"verifying" | "ready" | "invalid">("verifying");
+    const [linkError, setLinkError] = useState("");
     const navigate = useNavigate();
 
     // Supabase sends a RECOVERY event via onAuthStateChange when the user
     // clicks the reset link. detectSessionInUrl:true handles the token
-    // extraction automatically — we just need to wait for the event.
+    // extraction automatically — we wait briefly, surface errors immediately,
+    // and fall back to an invalid/expired state instead of spinning forever.
     useEffect(() => {
-        const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
-            if (event === "PASSWORD_RECOVERY") {
-                setSessionReady(true);
+        let settled = false;
+        const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+        const searchParams = new URLSearchParams(window.location.search);
+        const urlError =
+            hashParams.get("error_description") ||
+            searchParams.get("error_description") ||
+            hashParams.get("error") ||
+            searchParams.get("error");
+
+        if (urlError) {
+            setLinkStatus("invalid");
+            setLinkError(urlError.replace(/\+/g, " "));
+            return;
+        }
+
+        const hasRecoveryParams =
+            hashParams.has("access_token") ||
+            searchParams.has("code") ||
+            hashParams.get("type") === "recovery" ||
+            searchParams.get("type") === "recovery";
+
+        const markReady = () => {
+            if (settled) return;
+            settled = true;
+            setLinkStatus("ready");
+        };
+
+        const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+            if (event === "PASSWORD_RECOVERY" || (event === "SIGNED_IN" && session)) {
+                markReady();
             }
         });
-        // Also check if there's already an active session (user navigated back)
+
+        // Also check if there's already an active session
         supabase.auth.getSession().then(({ data: { session } }) => {
-            if (session) setSessionReady(true);
+            if (session) {
+                markReady();
+            }
         });
-        return () => subscription.unsubscribe();
+
+        const timeoutMs = hasRecoveryParams ? 6000 : 1500;
+        const timeoutId = window.setTimeout(() => {
+            if (!settled) {
+                settled = true;
+                setLinkStatus("invalid");
+                setLinkError("This password reset link is invalid or has expired. Please request a new one.");
+            }
+        }, timeoutMs);
+
+        return () => {
+            window.clearTimeout(timeoutId);
+            subscription.unsubscribe();
+        };
     }, []);
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -110,8 +155,8 @@ const ResetPasswordPage: React.FC = () => {
                         <p className="text-sm text-white/40">Enter and confirm your new password below.</p>
                     </div>
 
-                    {!sessionReady && (
-                        <div className="flex items-center gap-3 rounded-xl border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-400">
+                    {linkStatus === "verifying" && (
+                        <div className="flex items-center gap-3 rounded-xl border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
                             <svg className="h-4 w-4 shrink-0 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
@@ -120,7 +165,39 @@ const ResetPasswordPage: React.FC = () => {
                         </div>
                     )}
 
-                    {done ? (
+                    {linkStatus === "invalid" ? (
+                        <div className="space-y-5 rounded-2xl border border-red-500/20 bg-red-500/10 p-6">
+                            <div className="space-y-1.5">
+                                <h3 className="text-lg font-semibold text-white">Reset Link Invalid or Expired</h3>
+                                <p className="text-sm text-red-200/90 leading-relaxed">
+                                    {linkError || "This password reset link is invalid or has expired. Please request a new one."}
+                                </p>
+                            </div>
+                            <div className="flex flex-col sm:flex-row gap-3">
+                                <button
+                                    type="button"
+                                    onClick={() => navigate("/admin/forgot-password")}
+                                    className="px-5 py-2.5 rounded-xl bg-white text-black text-sm font-semibold hover:bg-white/90 transition-colors"
+                                >
+                                    Request a New Reset Link
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => navigate("/admin/login")}
+                                    className="px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-white text-sm font-medium hover:bg-white/10 transition-colors"
+                                >
+                                    Admin Sign In
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => navigate("/tenant/login")}
+                                    className="px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-white text-sm font-medium hover:bg-white/10 transition-colors"
+                                >
+                                    Tenant Sign In
+                                </button>
+                            </div>
+                        </div>
+                    ) : done ? (
                         <div className="flex flex-col items-center gap-4 py-8 text-center">
                             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-green-500/10 border border-green-500/20">
                                 <Check className="h-6 w-6 text-green-400" strokeWidth={2.5} />
@@ -184,7 +261,7 @@ const ResetPasswordPage: React.FC = () => {
 
                             <button
                                 type="submit"
-                                disabled={isLoading || !sessionReady}
+                                disabled={isLoading || linkStatus !== "ready"}
                                 className="mt-4 h-14 w-full rounded-xl bg-white font-semibold text-black transition-all hover:bg-white/90 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                             >
                                 {isLoading ? (
