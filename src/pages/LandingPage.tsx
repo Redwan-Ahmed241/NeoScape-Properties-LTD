@@ -512,7 +512,7 @@ export default function LandingPage() {
               flex: "none",
             }}
           >
-            <Logo size="md" height="3.2rem" color="#10b981" />
+            <Logo size="md" height="3.2rem" />
           </a>
 
           {/* Nav links */}
@@ -1346,7 +1346,7 @@ export default function LandingPage() {
           <div className="grid md:grid-cols-3 gap-12 mb-16">
             <div>
               <div style={{ display: "flex", alignItems: "center", marginBottom: 16 }}>
-                <Logo size="md" height="3rem" color="#10b981" />
+                <Logo size="md" height="3rem" />
               </div>
               <p style={{ fontSize: "13.5px", lineHeight: 1.6, maxWidth: "36ch" }}>
                 Rooms, documents, rent and messages
