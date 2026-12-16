@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 
 import { supabase } from "../services/supabaseClient";
+import { refreshAccessTokenOnce } from "./sessionRefresh";
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ||
@@ -28,20 +29,20 @@ async function apiRequest(
   try {
     let response = await fetch(url, { ...options, headers });
     if (response.status === 401) {
-      const {
-        data: { session },
-        error,
-      } = await supabase.auth.refreshSession();
-      if (error || !session) {
-        await supabase.auth.signOut();
+      const refreshedToken = await refreshAccessTokenOnce();
+      if (!refreshedToken) {
         throw new Error("Session expired. Please sign in again.");
       }
-      headers["Authorization"] = `Bearer ${session.access_token}`;
+      headers["Authorization"] = `Bearer ${refreshedToken}`;
       response = await fetch(url, { ...options, headers });
     }
     return response;
   } catch (err: any) {
-    throw new Error(`${err.message || "Network Error"} while fetching ${url}`);
+    console.error(`[tenantApi] FETCH ERROR for ${url}:`, err);
+    if (err instanceof Error && err.message === "Session expired. Please sign in again.") {
+      throw err;
+    }
+    throw new Error("Unable to reach the server. Please check your connection and try again.");
   }
 }
 

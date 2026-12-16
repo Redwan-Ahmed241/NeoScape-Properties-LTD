@@ -2,6 +2,7 @@
 /// <reference types="vite/client" />
 
 import { supabase } from "../services/supabaseClient";
+import { refreshAccessTokenOnce } from "./sessionRefresh";
 import type { PropertyDocument, RentSchedule, RentPayment, RentReminder, BookingInterest } from "./documentTypes";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://neo-scape-properties-ltd-nine.vercel.app/api"
@@ -178,14 +179,12 @@ async function apiRequest(url: string, options: RequestInit = {}): Promise<Respo
     // If unauthorized, try to refresh the Supabase session and retry once
     if (response.status === 401) {
       console.warn(`[apiRequest] 401 on ${url}, attempting session refresh…`);
-      const { data: { session }, error } = await supabase.auth.refreshSession();
-      if (error || !session) {
-        console.error('[apiRequest] Session refresh failed:', error);
-        await supabase.auth.signOut();
+      const refreshedToken = await refreshAccessTokenOnce();
+      if (!refreshedToken) {
         throw new Error("Session expired. Please sign in again.");
       }
       console.debug('[apiRequest] Session refreshed, retrying…');
-      headers['Authorization'] = `Bearer ${session.access_token}`;
+      headers['Authorization'] = `Bearer ${refreshedToken}`;
       response = await fetch(url, { ...options, headers });
       console.debug(`[apiRequest] Retry ${url} → ${response.status}`);
     }
@@ -193,7 +192,10 @@ async function apiRequest(url: string, options: RequestInit = {}): Promise<Respo
     return response;
   } catch (err: any) {
     console.error(`[apiRequest] FETCH ERROR for ${url}:`, err);
-    throw new Error(`${err.message || "Network Error"} while fetching ${url}`);
+    if (err instanceof Error && err.message === "Session expired. Please sign in again.") {
+      throw err;
+    }
+    throw new Error("Unable to reach the server. Please check your connection and try again.");
   }
 }
 
