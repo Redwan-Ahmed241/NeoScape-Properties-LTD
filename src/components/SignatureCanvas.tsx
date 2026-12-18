@@ -105,7 +105,7 @@ export default function SignatureCanvas({
     const canvasWidth = canvasRef.current?.width || 500;
     const canvasHeight = canvasRef.current?.height || 200;
 
-    return `<svg viewBox="0 0 ${canvasWidth} ${canvasHeight}" xmlns="http://www.w3.org/2000/svg" style="fill:none;stroke:#ffffff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"><path d="${pathD.trim()}" /></svg>`;
+    return `<svg viewBox="0 0 ${canvasWidth} ${canvasHeight}" xmlns="http://www.w3.org/2000/svg"><path d="${pathD.trim()}" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>`;
   };
 
   const stopDrawing = () => {
